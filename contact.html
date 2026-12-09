@@ -22,12 +22,12 @@
 <link rel="stylesheet" href="style.css">
 <script src="/site.js"></script>
 <script>
-(function(){var f=document.getElementById('lectureForm');if(!f)return;var m=document.getElementById('formMsg');var b=f.querySelector('.submit');
+document.addEventListener('DOMContentLoaded',function(){var f=document.getElementById('lectureForm');if(!f)return;var m=document.getElementById('formMsg');var b=f.querySelector('.submit');
 function show(ok,t){m.style.display='block';m.style.background=ok?'#e8f5ef':'#fdecea';m.style.color=ok?'#16755a':'#b42318';m.textContent=t;}
 f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;b.disabled=true;b.textContent='보내는 중...';
 fetch(f.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(function(){f.reset();show(true,'✅ 문의가 잘 접수됐어요. 확인하고 곧 연락드릴게요. 급하시면 010-4424-0974로 전화 주세요.');})
 .catch(function(){show(false,'보내지 못했어요. 잠시 뒤 다시 누르시거나 010-4424-0974로 전화 주세요.');})
-.finally(function(){b.disabled=false;b.textContent='강의 문의 보내기';});});})();
+.finally(function(){b.disabled=false;b.textContent='강의 문의 보내기';});});});
 </script>
 </head>
 <body>
