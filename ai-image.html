@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 사진 실습 교실 (AI 중급반) | 손정숙 디지털세상</title>
-<meta name="description" content="ChatGPT로 내 사진을 프로필·카톡 스티커·여행 사진·인사 카드로 바꿔 보는 스마트폰 실습 교재. 문장 25개를 누르면 복사되고, 나만의 문장 만들기와 고쳐 달라고 하기까지.">
+<title>AI 사진 실습 교실 · 프롬프트 모음 (AI 중급반) | 손정숙 디지털세상</title>
+<meta name="description" content="ChatGPT로 내 사진을 정장 프로필·카톡 스티커·승마·골프·여행 사진으로! 누르면 복사되는 어르신용 AI 사진 프롬프트 29개와 고쳐 달라고 하기, 나만의 프롬프트 만들기.">
 <!-- 공유 썸네일 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="손정숙 디지털세상">
 <meta property="og:title" content="AI 사진 실습 교실 | 손정숙 디지털세상">
-<meta property="og:description" content="ChatGPT로 내 사진을 프로필·스티커·여행 사진으로. 누르면 복사되는 실습 문장 25개.">
+<meta property="og:description" content="누르면 복사되는 어르신용 AI 사진 프롬프트 29개. 프로필·스티커·체험·상상 사진까지.">
 <meta property="og:url" content="https://sonjs.com/ai-image">
 <meta property="og:image" content="https://sonjs.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,36 +23,64 @@
 <script src="/site.js"></script>
 
 <style>
-.ai-wrap{max-width:860px;margin:0 auto}
-.ai-toc{position:sticky;top:74px;z-index:5;background:rgba(247,245,240,.96);backdrop-filter:blur(6px);padding:10px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-.ai-toc a{flex:none;font-size:17px;font-weight:800;color:var(--green);background:#fff;border:2px solid var(--green-soft);border-radius:999px;padding:8px 14px;text-decoration:none}
-.ai-sec{background:#fff;border-radius:24px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(15,60,45,.06);padding:24px 22px;margin:20px 0;scroll-margin-top:140px}
-.ai-sec h2{font-size:27px;margin:0 0 6px;color:var(--navy);line-height:1.35}
-.ai-sec .tm{display:inline-block;font-size:15px;font-weight:800;color:#fff;background:var(--coral);border-radius:999px;padding:2px 10px;margin-bottom:8px}
-.ai-sec>p{font-size:20px;line-height:1.6;color:var(--ink);margin:4px 0 14px}
+.ai-wrap{max-width:880px;margin:0 auto}
+.ai-hero{background:linear-gradient(135deg,#0f5a45 0%,#1f7a5c 55%,#2f8f6f 100%);color:#fff;padding:34px 0 30px}
+.ai-hero .crumb,.ai-hero .crumb a{color:#d7f0e5}
+.ai-hero h1{font-size:34px;line-height:1.3;margin:10px 0 10px;color:#fff}
+.ai-hero .lead{font-size:21px;line-height:1.6;margin:0 0 14px;color:#f2fbf7}
+.ai-flow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.ai-flow span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;font-size:19px;font-weight:800}
+.ai-goal{background:#fff;color:#17324d;border-radius:18px;padding:14px 18px;font-size:20px;line-height:1.6;box-shadow:0 8px 22px rgba(0,0,0,.15)}
+.ai-goal b{color:#e0582b}
+.ai-hero .ai-dl{display:inline-flex;gap:8px;align-items:center;margin-top:16px;font-size:19px;font-weight:800;background:#ffd84d;color:#17324d;border-radius:999px;padding:12px 22px;text-decoration:none}
+.ai-toc{position:sticky;top:74px;z-index:6;background:rgba(247,245,240,.97);backdrop-filter:blur(6px);padding:10px 2px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #ecebe6}
+.ai-toc::-webkit-scrollbar{display:none}
+.ai-toc a{flex:none;font-size:18px;font-weight:800;color:#fff;background:var(--c,#1f7a5c);border-radius:999px;padding:9px 15px;text-decoration:none}
+.ai-sec{background:#fff;border-radius:26px;border:1px solid #ecebe6;box-shadow:0 6px 20px rgba(15,60,45,.06);padding:0 0 18px;margin:22px 0;scroll-margin-top:140px;overflow:hidden}
+.ai-sh{background:var(--bg,#f3f7f5);border-bottom:4px solid var(--c,#1f7a5c);padding:20px 20px 16px}
+.ai-sh .tag{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:var(--c,#1f7a5c);border-radius:999px;padding:4px 12px}
+.ai-sh h2{font-size:28px;margin:10px 0 6px;color:#17324d;line-height:1.35}
+.ai-sh p{font-size:20px;line-height:1.6;margin:0;color:#333}
+.ai-body{padding:6px 18px 0}
+.ai-body>p{font-size:20px;line-height:1.6}
+.ai-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;margin-top:12px}
+.pc{border:2px solid #ecebe6;border-radius:20px;background:#fff;padding:14px 16px 16px;display:flex;flex-direction:column;border-top:6px solid var(--c)}
+.pc-h{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.pc-n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.pc-i{font-size:34px;line-height:1}
+.pc h3{font-size:22px;margin:0;color:#17324d;line-height:1.3}
+.pc .pt{font-size:19px;line-height:1.7;color:#2b3138;background:var(--bg);border-radius:14px;padding:12px 14px;word-break:keep-all;flex:1}
+.pc-b{display:flex;gap:8px;margin-top:12px}
+.cp{flex:1;font:inherit;font-size:21px;font-weight:800;padding:15px 10px;border-radius:999px;border:0;background:var(--c);color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.cp:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.cp.done{background:#0f5a45}
+.bg{flex:none;font:inherit;font-size:18px;font-weight:800;padding:15px 14px;border-radius:999px;border:2px solid var(--c);background:#fff;color:var(--c);cursor:pointer}
+.ai-note{margin:14px 0 0;background:#fff8e6;border:2px solid #f3cf7a;border-radius:16px;padding:14px 16px;font-size:18px;line-height:1.6}
 .ai-steps{list-style:none;padding:0;margin:0;counter-reset:s}
-.ai-steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;font-size:20px;line-height:1.55;padding:12px 0;border-top:1px dashed var(--line)}
-.ai-steps li::before{content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:19px}
-.ai-card{border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0;background:#fbfbf8}
-.ai-card h3{font-size:22px;margin:0 0 8px;color:var(--navy)}
-.ai-card .pt{font-size:19px;line-height:1.65;color:#2b3138;background:#fff;border-radius:12px;padding:12px 14px;border:1px solid #ecebe6;word-break:keep-all}
-.ai-copy{display:block;width:100%;margin-top:10px;font:inherit;font-size:21px;font-weight:800;padding:14px;border-radius:999px;border:0;background:var(--green);color:#fff;cursor:pointer}
-.ai-copy.done{background:#0f5a45}
-.ai-note{margin-top:12px;background:#fff4e5;border:2px solid #f5c58a;border-radius:16px;padding:14px 16px;font-size:18px;line-height:1.6}
-.ai-rules li{font-size:19px;line-height:1.6;margin:8px 0}
-.ai-build label{display:block;font-size:19px;font-weight:800;margin:14px 0 6px;color:var(--navy)}
-.ai-build select{width:100%;font:inherit;font-size:19px;padding:12px;border-radius:12px;border:2px solid #d9ded9;background:#fff}
-.ai-out{margin-top:16px;font-size:19px;line-height:1.65;background:var(--green-soft);border-radius:14px;padding:14px 16px;border:2px solid #b8e0cf}
-.ai-fix{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.ai-fix .ai-card{margin:0}
-.ai-check label{display:flex;gap:12px;align-items:center;font-size:20px;padding:10px 0;border-top:1px dashed var(--line);cursor:pointer}
-.ai-check input{width:28px;height:28px;accent-color:var(--green)}
-.ai-prog{font-size:20px;font-weight:800;color:var(--green);margin-top:10px}
-.ai-toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#17324d;color:#fff;font-size:19px;font-weight:700;padding:14px 20px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:50;display:none;max-width:90%;text-align:center;line-height:1.5}
-.ai-faq details{border-top:1px dashed var(--line);padding:12px 0}.ai-faq summary{font-size:20px;font-weight:800;cursor:pointer;color:var(--navy)}.ai-faq p{font-size:19px;line-height:1.6;margin:8px 0 0}
-.ai-dl{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font-size:19px;font-weight:800;background:#fff;color:var(--green);border-radius:999px;padding:12px 20px;text-decoration:none}
-@media (max-width:640px){.ai-sec{padding:20px 16px}.ai-sec h2{font-size:24px}.ai-toc{top:118px}}
-@media print{header,footer,.mobile-bar,.ai-toc,.ai-copy,.ai-dl,.ai-toast,.band,#bigfont,.a11y-btn,.bigtoggle{display:none!important}body{background:#fff}.sub-hero{padding:16px 0!important}.ai-sec{break-inside:auto;box-shadow:none;padding:14px 16px;margin:10px 0;border-radius:14px}.ai-sec h2{font-size:21px}.ai-sec>p,.ai-steps li,.ai-rules li,.ai-check label,.ai-faq p{font-size:15px}.ai-steps li{padding:7px 0}.ai-card{break-inside:avoid;padding:10px 12px;margin:8px 0}.ai-card h3{font-size:16px;margin-bottom:5px}.ai-card .pt{font-size:14px;padding:8px 10px}.ai-note{font-size:14px;padding:10px 12px}.ai-fix{grid-template-columns:1fr 1fr}.ai-build select{font-size:14px;padding:6px}.ai-faq details{padding:6px 0}.ai-faq details p{display:block}}
+.ai-steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;font-size:20px;line-height:1.55;padding:12px 0;border-top:1px dashed #e5e2da}
+.ai-steps li:first-child{border-top:0}
+.ai-steps li::before{content:counter(s);flex:none;width:40px;height:40px;border-radius:50%;background:#1f7a5c;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:20px}
+.ai-what{background:#eef6ff;border-radius:16px;padding:14px 16px;font-size:19px;line-height:1.6;margin-top:10px}
+.ai-rules{padding-left:22px;margin:8px 0}.ai-rules li{font-size:19px;line-height:1.6;margin:8px 0}
+.ai-build label{display:block;font-size:20px;font-weight:800;margin:16px 0 6px;color:#17324d}
+.ai-build select{width:100%;font:inherit;font-size:20px;padding:13px;border-radius:14px;border:2px solid #d6d1e8;background:#fff}
+.ai-out{margin-top:16px;font-size:20px;line-height:1.7;background:#f5f0ff;border-radius:16px;padding:16px;border:2px dashed #7c3aed}
+.ai-check label{display:flex;gap:14px;align-items:center;font-size:21px;padding:12px 0;border-top:1px dashed #e5e2da;cursor:pointer}
+.ai-check input{width:30px;height:30px;accent-color:#1f7a5c;flex:none}
+.ai-bar{height:18px;background:#eceae4;border-radius:999px;overflow:hidden;margin-top:12px}.ai-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#16a34a);transition:width .3s}
+.ai-prog{font-size:21px;font-weight:800;color:#1f7a5c;margin-top:8px}
+.ai-faq details{border-top:1px dashed #e5e2da;padding:12px 0}.ai-faq summary{font-size:20px;font-weight:800;cursor:pointer;color:#17324d}.ai-faq p{font-size:19px;line-height:1.6;margin:8px 0 0}
+.ai-toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#17324d;color:#fff;font-size:20px;font-weight:700;padding:14px 22px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:60;display:none;max-width:92%;text-align:center;line-height:1.5}
+.ai-big{position:fixed;inset:0;z-index:80;background:rgba(10,25,40,.88);display:none;align-items:center;justify-content:center;padding:18px}
+.ai-big.on{display:flex}
+.ai-big .box{background:#fff;border-radius:24px;max-width:900px;width:100%;max-height:92vh;overflow:auto;padding:22px;border-top:10px solid var(--c,#1f7a5c)}
+.ai-big h3{font-size:28px;margin:0 0 12px;color:#17324d}
+.ai-big .bt{font-size:30px;line-height:1.65;color:#111;word-break:keep-all}
+.ai-big .row{display:flex;gap:10px;margin-top:18px}
+.ai-big .row button{flex:1;font:inherit;font-size:22px;font-weight:800;padding:16px;border-radius:999px;border:0;cursor:pointer}
+.ai-top{position:fixed;right:14px;bottom:150px;z-index:40;width:54px;height:54px;border-radius:50%;border:0;background:#17324d;color:#fff;font-size:22px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.25);display:none;cursor:pointer}
+@media (max-width:640px){.ai-hero h1{font-size:29px}.ai-grid{grid-template-columns:1fr}.ai-sh h2{font-size:25px}.ai-toc{top:118px}.ai-body{padding:6px 14px 0}}
+@media print{header,footer,.mobile-bar,.ai-toc,.pc-b,.ai-dl,.ai-toast,.ai-big,.ai-top,.band,.bigtoggle,#bcopy{display:none!important}body{background:#fff}.ai-hero{padding:14px 0}.ai-hero h1{font-size:24px}.ai-hero .lead,.ai-goal,.ai-flow span{font-size:14px}.ai-sec{box-shadow:none;margin:10px 0;border-radius:14px;break-inside:auto}.ai-sh{padding:10px 14px}.ai-sh h2{font-size:20px}.ai-sh p,.ai-steps li,.ai-rules li,.ai-check label,.ai-faq p,.ai-what,.ai-body>p{font-size:14px}.ai-grid{grid-template-columns:1fr 1fr;gap:8px}.pc{break-inside:avoid;padding:8px 10px}.pc h3{font-size:15px}.pc-i{font-size:20px}.pc-n{width:24px;height:24px;font-size:13px}.pc .pt{font-size:12.5px;padding:7px 9px}.ai-note{font-size:13px;padding:8px 10px}.ai-build select{font-size:13px;padding:5px}.ai-out{font-size:13px}.ai-steps li::before{width:26px;height:26px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -77,72 +105,67 @@
 </header>
 
 <main>
-  <div class="sub-hero"><div class="wrap">
+  <div class="ai-hero"><div class="wrap ai-wrap">
     <div class="crumb"><a href='/'>홈</a> › <a href='/courses'>교육과정</a> › AI 사진 실습 교실</div>
-    <h1>🎨 AI 사진 실습 교실</h1>
-    <p>내 사진 한 장으로 멋진 프로필, 나를 닮은 카톡 스티커, 가 보고 싶던 여행 사진까지.<br>✅ 읽고 → ✅ 복사하고 → ✅ 붙여넣으면 → ✅ 완성! (AI 중급반 실습 교재 · 스마트폰용)</p>
+    <h1>🎨 내 손으로 만드는<br>AI 사진 실습 교실</h1>
+    <p class="lead">정장 프로필부터 카톡 스티커, 승마·골프·여행 사진까지!<br>AI 중급반 · 스마트폰 실습 교재</p>
+    <div class="ai-flow"><span>① 사진 첨부</span><span>② 📋 복사</span><span>③ 붙여넣기</span><span>④ 보내기 ↑</span></div>
+    <div class="ai-goal">🎯 <b>오늘의 목표</b> · 프로필 1장 + 스티커 1장 + 체험 사진 2장 만들기!</div>
     <a class="ai-dl" href="/ai-image.pdf" download>📄 인쇄용 교재(PDF) 받기</a>
   </div></div>
   <div class="wrap ai-wrap">
-    <nav class="ai-toc" aria-label="교재 목차"><a href="#start">시작하기</a><a href="#rules">약속</a><a href="#profile">프로필</a><a href="#sticker">스티커</a><a href="#travel">여행</a><a href="#dream">꿈</a><a href="#card">카드</a><a href="#build">내 문장</a><a href="#fix">고치기</a><a href="#save">저장·카톡</a><a href="#check">확인</a></nav>
-    <section class="ai-sec" id="start"><h2>📱 1. 시작하기</h2><p>오늘은 그림을 직접 그리지 않고, <b>AI에게 말(글)로 설명해서</b> 사진과 그림을 만들어요.</p>
-      <ol class="ai-steps">
-        <li><span>휴대폰에서 <b>ChatGPT</b> 앱을 열어요. (없으면 Play 스토어에서 만든 곳이 <b>OpenAI</b>인 앱을 설치해요)</span></li>
-        <li><span>입력칸 왼쪽 <b>＋</b> 단추를 눌러 <b>내 사진</b>을 골라요. 정면을 보고, 밝은 곳에서, 얼굴이 크게 나온 사진이 가장 잘 돼요.</span></li>
-        <li><span>이 교재에서 마음에 드는 문장의 <b>📋 이 문장 복사하기</b>를 눌러요.</span></li>
-        <li><span>ChatGPT 입력칸을 <b>길게 눌러 ‘붙여넣기’</b> 한 뒤 <b>↑ 보내기</b>를 눌러요.</span></li>
-        <li><span>1~2분 기다리면 사진이 나와요. 마음에 안 들면 <a href="#fix">고쳐 달라고 하기</a>를 써요.</span></li>
+    <nav class="ai-toc" aria-label="교재 목차"><a href="#start" style="--c:#1f7a5c">시작하기</a><a href="#profile" style="--c:#2563eb">📸 프로필</a><a href="#sticker" style="--c:#db2777">😊 스티커</a><a href="#travel" style="--c:#16a34a">🐎 체험</a><a href="#dream" style="--c:#7c3aed">✨ 상상</a><a href="#card" style="--c:#ea580c">💌 카드</a><a href="#build" style="--c:#7c3aed">🪄 내 프롬프트</a><a href="#fix" style="--c:#0e7490">🔧 고치기</a><a href="#save" style="--c:#1f7a5c">💾 저장</a><a href="#check" style="--c:#b45309">🏆 확인</a></nav>
+    <section class="ai-sec" id="start" style="--c:#1f7a5c;--bg:#eef8f3"><div class="ai-sh"><span class="tag">준비 · 10분</span><h2>📱 1. 시작하기</h2><p>오늘은 그림을 직접 그리지 않고, <b>AI에게 글로 설명해서</b> 사진과 그림을 만들어요.</p></div>
+      <div class="ai-body"><ol class="ai-steps">
+        <li><span>휴대폰에서 <b>ChatGPT</b> 앱을 열어요.<br><small style="color:#555">없으면 Play 스토어에서 만든 곳이 <b>OpenAI</b>인 앱을 설치해요.</small></span></li>
+        <li><span>입력칸 왼쪽 <b>＋</b> 를 눌러 <b>내 사진</b>을 골라요.<br><small style="color:#555">정면을 보고, 밝은 곳에서, 얼굴이 크게 나온 사진이 제일 잘 돼요.</small></span></li>
+        <li><span>이 교재에서 마음에 드는 카드의 <b>📋 복사하기</b>를 눌러요.</span></li>
+        <li><span>ChatGPT 입력칸을 <b>꾹 길게 눌러 ‘붙여넣기’</b> 한 뒤 <b>↑ 보내기</b>를 눌러요.</span></li>
+        <li><span>1~2분 기다린 뒤 사진을 눌러 <b>저장</b>해요. 마음에 안 들면 <a href="#fix">🔧 고쳐 달라고 하기</a>!</span></li>
       </ol>
-      <div class="ai-note">💡 무료로 쓰면 하루에 만들 수 있는 그림 수가 정해져 있어요. “잠시 후 다시”라는 안내가 나오면 내일 이어서 하면 돼요.</div>
-    </section>
-    <section class="ai-sec" id="rules"><h2>🤝 2. 시작 전에 꼭 지켜요</h2>
-      <ul class="ai-rules">
-        <li><b>다른 사람 얼굴</b>은 꼭 허락을 받고 써요. 손주 사진도 부모에게 먼저 물어봐요.</li>
-        <li>사진 속 <b>주소·이름표·자동차 번호·통장·신분증</b>이 보이면 빼고 올려요.</li>
-        <li>AI로 만든 사진은 <b>실제 사진처럼 속이지 않아요.</b> 단톡방·SNS에 올릴 때는 “AI로 만들었어요”라고 함께 써요.</li>
-        <li>연예인 얼굴, 회사 로고는 쓰지 않아요.</li>
-        <li>신분증·여권·이력서 제출용 증명사진은 AI 사진을 쓰지 않아요.</li>
-      </ul>
-    </section>
-    <section class="ai-sec" id="profile"><span class="tm">⏱ 30분</span><h2>📸 실습 A · 멋진 프로필 사진</h2><p>카톡 프로필, 모임 소개, 강사 소개에 쓸 사진이에요. 먼저 ①번부터 해 보세요.</p><div class="ai-card"><h3>① 카톡 프로필용 환한 미소</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 카카오톡 프로필에 어울리는 밝은 인물 사진으로 만들어 주세요. 환하게 웃는 얼굴, 단정한 니트 차림, 부드러운 햇살, 연한 크림색 배경, 실제 사진처럼 자연스럽게, 정사각형 1:1 비율.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>② 단정한 정장 프로필</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 사진관에서 찍은 듯한 단정한 정장 프로필 사진으로 만들어 주세요. 남색 재킷과 흰 셔츠(또는 블라우스), 어깨 위 상반신, 편안한 미소, 은은한 조명, 밝은 회색 배경, 실제 사진처럼, 세로 3:4 비율.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>③ 명절 한복 사진</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 고운 한복을 입고 기와집 마당에 서 있는 명절 기념사진으로 만들어 주세요. 단아한 자세, 따뜻한 오후 햇살, 뒤로 보이는 장독대와 감나무, 실제 사진처럼, 세로 3:4 비율.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>④ 무심천 벚꽃길 산책</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 봄날 청주 무심천 벚꽃길을 산책하는 모습으로 만들어 주세요. 하늘을 덮은 분홍 벚꽃, 가벼운 봄 외투, 자연스럽게 걷는 전신 모습, 뒤 배경은 부드럽게 흐리게, 실제 사진처럼, 세로 3:4 비율.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>⑤ 옛날 사진관 흑백 인물 사진</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 옛날 사진관에서 찍은 품격 있는 흑백 인물 사진으로 만들어 주세요. 단정한 옷차림, 의자에 앉은 반신 모습, 고전적인 조명, 은은한 필름 질감, 세로 3:4 비율.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-note">⚠️ 주민등록증·여권·운전면허증 사진은 규격과 본인 확인 기준이 있어요. AI로 만든 사진은 쓰지 말고 사진관에서 찍으세요.</div></section>
-    <section class="ai-sec" id="sticker"><span class="tm">⏱ 25분</span><h2>😊 실습 B · 나를 닮은 카톡 인사 스티커</h2><p>내 얼굴을 닮은 귀여운 캐릭터로 인사 그림을 만들어요. 단톡방 인사에 딱이에요.</p><div class="ai-card"><h3>⑥ 나를 닮은 3D 캐릭터</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 귀여운 3D 애니메이션 캐릭터로 만들어 주세요. 머리는 크고 몸은 작게, 내 머리 모양과 안경 같은 특징은 살리고, 손을 흔들며 웃는 모습, 깨끗한 흰 배경, 정사각형 1:1.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>⑦ 표정 스티커 6개 한 장에</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 귀여운 3D 캐릭터 스티커 6개를 한 장에 만들어 주세요. 웃음, 고마움, 사랑, 깜짝 놀람, 응원, 꾸벅 인사를 표정과 손동작으로 각각 다르게, 스티커 사이 간격은 넉넉하게, 흰 배경, 정사각형 1:1.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>⑧ “좋은 아침이에요” 인사</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 귀여운 3D 캐릭터가 따뜻한 차 한 잔을 들고 인사하는 그림을 만들어 주세요. 옆에 노란 들꽃, 위쪽에 “좋은 아침이에요” 글자를 크고 또박또박 정확하게 넣어 주세요. 정사각형 1:1.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>⑨ “고맙습니다” 꽃다발</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 귀여운 3D 캐릭터가 알록달록한 꽃다발을 두 손으로 건네며 고개 숙여 인사하는 그림을 만들어 주세요. “고맙습니다” 글자를 크고 정확하게 넣어 주세요. 흰 배경, 정사각형 1:1.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>⑩ “건강하세요” 응원</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 귀여운 3D 캐릭터가 운동복을 입고 엄지를 척 들어 응원하는 그림을 만들어 주세요. 밝은 색감, “늘 건강하세요” 글자를 크고 정확하게 넣어 주세요. 정사각형 1:1.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>⑪ “축하해요” 꽃가루</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 귀여운 3D 캐릭터가 꽃가루를 뿌리며 손뼉 치는 축하 그림을 만들어 주세요. 풍선과 리본, “축하해요!” 글자를 크고 정확하게 넣어 주세요. 정사각형 1:1.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div></section>
-    <section class="ai-sec" id="travel"><span class="tm">⏱ 25분</span><h2>🧳 실습 C · 가 보고 싶은 곳으로 여행</h2><p>가까운 청주부터 먼 나라까지, 가 보고 싶던 곳에 서 있는 나를 만들어요.</p><div class="ai-card"><h3>⑫ 상당산성 가을 성곽길</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 청주 상당산성의 돌로 쌓은 성곽길을 가을에 걷는 모습으로 만들어 주세요. 붉고 노란 단풍, 가벼운 등산복과 모자, 맑은 하늘, 여행 기념사진처럼 자연스럽게, 세로 9:16.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>⑬ 청남대 호숫가 산책</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 청주 청남대의 잔잔한 호숫가 산책길을 걷는 모습으로 만들어 주세요. 초록 나무와 반짝이는 물빛, 편안한 외출복, 여유로운 미소, 실제 사진처럼, 세로 9:16.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>⑭ 제주 유채꽃밭</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 봄날 제주도 노란 유채꽃밭 한가운데서 두 팔을 벌리고 웃는 모습으로 만들어 주세요. 멀리 보이는 바다와 오름, 밝은 햇살, 화사한 봄옷, 실제 여행 사진처럼, 세로 9:16.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>⑮ 스위스 알프스 산악열차</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 스위스 알프스의 빨간 산악열차 창가에 앉아 바깥 설산을 바라보며 웃는 모습으로 만들어 주세요. 따뜻한 겨울 외투, 창밖의 눈 덮인 봉우리, 여행 화보처럼, 세로 9:16.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>⑯ 하와이 해변 노을</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 하와이 해변에서 붉은 노을을 바라보며 서 있는 모습으로 만들어 주세요. 꽃무늬 셔츠(또는 원피스), 야자수, 잔잔한 파도, 영화 장면처럼 따뜻한 색감, 세로 9:16.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div></section>
-    <section class="ai-sec" id="dream"><span class="tm">⏱ 15분</span><h2>✨ 실습 D · 꿈꾸던 내 모습</h2><p>한 번쯤 해 보고 싶었던 일, 상상 속 내 모습을 만들어요.</p><div class="ai-card"><h3>⑰ 오케스트라 지휘자</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 웅장한 공연장 무대에서 오케스트라를 지휘하는 모습으로 만들어 주세요. 검은 연미복(또는 드레스), 지휘봉을 든 힘찬 손, 따뜻한 무대 조명, 실제 공연 사진처럼, 가로 16:9.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>⑱ 텃밭 정원의 화가</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 꽃과 채소가 가득한 시골 정원에서 이젤 앞에 앉아 그림을 그리는 모습을 따뜻한 유화 그림으로 만들어 주세요. 밀짚모자, 편안한 앞치마, 오후 햇살, 세로 3:4.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>⑲ 요리 방송의 셰프</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 텔레비전 요리 방송에서 하얀 셰프복을 입고 김치전을 부치며 웃는 모습으로 만들어 주세요. 밝은 스튜디오 주방, 김이 모락모락 나는 음식, 실제 방송 화면처럼, 가로 16:9.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>⑳ 손주에게 읽어 주는 그림책</h3><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 아늑한 거실 소파에서 아이에게 그림책을 읽어 주는 장면을 따뜻한 그림책 삽화로 만들어 주세요. 아이는 뒷모습으로만, 노란 스탠드 불빛, 포근한 담요, 세로 3:4.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>㉑ 젊은 날의 나 (상상)</h3><div class="pt">첨부한 내 사진을 참고해서 1970년대 한국 거리에서 찍은 듯한 젊은 시절 상상 사진을 만들어 주세요. 실제 옛 사진이 아니라 상상으로 그린 이미지로, 복고풍 옷차림, 필름 카메라 색감, 수줍은 미소, 세로 3:4.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div></section>
-    <section class="ai-sec" id="card"><span class="tm">⏱ 15분</span><h2>💌 실습 E · 사진 없이 카드 만들기</h2><p>내 사진을 넣지 않아도 돼요. 명절·생일 인사 카드를 바로 만들어요.</p><div class="ai-card"><h3>㉒ 설날 인사 카드</h3><div class="pt">설날 인사 카드를 만들어 주세요. 복주머니, 매화꽃, 떡국 그릇을 단아한 한국화 느낌으로 그리고, 가운데에 “새해 복 많이 받으세요” 글자를 크고 정확하게 넣어 주세요. 정사각형 1:1.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>㉓ 생신 축하 카드</h3><div class="pt">어르신 생신을 축하하는 카드를 만들어 주세요. 커다란 케이크와 카네이션 꽃바구니, 따뜻한 수채화 느낌, “생신 축하드려요” 글자를 크고 정확하게 넣어 주세요. 정사각형 1:1.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>㉔ 손주 생일 카드</h3><div class="pt">어린 손주에게 보낼 귀여운 생일 카드를 만들어 주세요. 풍선을 든 아기 곰과 무지개, 밝은 색감의 동화풍 그림, “생일 축하해, 사랑해!” 글자를 크고 정확하게 넣어 주세요. 정사각형 1:1.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>㉕ 모임 안내 그림</h3><div class="pt">복지관 모임 안내에 쓸 밝은 그림을 만들어 주세요. 둥근 탁자에 둘러앉아 웃으며 스마트폰을 배우는 어르신들, 따뜻한 일러스트 느낌, 글자는 넣지 말아 주세요. 가로 16:9.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-note">💡 AI는 한글 글자를 가끔 틀리게 써요. 글자는 짧게 넣고, 틀리면 아래 ‘고쳐 달라고 하기’의 글자 고치기 문장을 쓰세요.</div></section>
-    <section class="ai-sec ai-build" id="build"><h2>🪄 8. 나만의 문장 만들기</h2><p>네 가지를 고르면 문장이 저절로 만들어져요.</p>
-      <label for="b1">① 누구로 만들까요?</label><select id="b1"><option>내 사진 속 나</option><option>나를 닮은 귀여운 3D 캐릭터</option><option>사진 없이, 다정한 할머니·할아버지 그림</option></select>
-      <label for="b2">② 무엇을 하고 있을까요?</label><select id="b2"><option>꽃밭을 천천히 산책하는 모습</option><option>손주와 함께 연을 날리는 모습</option><option>무대에서 노래를 부르는 모습</option><option>바닷가에서 낚시를 하는 모습</option><option>텃밭에서 고추를 따는 모습</option><option>기차 창가에서 차를 마시는 모습</option></select>
-      <label for="b3">③ 어떤 느낌으로 할까요?</label><select id="b3"><option>실제 사진처럼 자연스럽게</option><option>따뜻한 수채화 그림처럼</option><option>귀여운 3D 애니메이션처럼</option><option>영화 한 장면처럼 멋지게</option></select>
-      <label for="b4">④ 어디에 쓸까요?</label><select id="b4"><option>카톡 프로필 (정사각형 1:1)</option><option>휴대폰 배경화면 (세로 9:16)</option><option>액자 사진 (세로 3:4)</option><option>컴퓨터·TV 화면 (가로 16:9)</option></select>
+      <div class="ai-what">💡 <b>프롬프트</b>란? AI에게 “이런 그림을 만들어 주세요” 하고 부탁하는 <b>문장</b>이에요. 복사 단추를 누르면 문장이 그대로 복사돼요. 글씨가 작으면 <b>🔍 크게</b>를 눌러 보세요.</div>
+      <div class="ai-note">🔒 <b>꼭 지켜요</b><ul class="ai-rules"><li>내 사진, 또는 <b>허락받은 사진</b>만 첨부해요. 손주 사진은 부모에게 먼저 물어봐요.</li><li>사진 속 주소·이름표·자동차 번호·신분증이 보이면 빼고 올려요.</li><li>AI 사진은 실제 사진처럼 속이지 않아요. 연예인 얼굴은 쓰지 않아요.</li><li>무료로 쓰면 하루에 만들 수 있는 수가 정해져 있어요. “나중에 다시”가 나오면 내일 이어서 해요.</li></ul></div>
+      </div></section>
+    <section class="ai-sec" id="profile" style="--c:#2563eb;--bg:#eef4ff"><div class="ai-sh"><span class="tag">실습 A · 35분</span><h2>📸 멋진 프로필·증명사진</h2><p>제일 먼저 정장 프로필 한 장을 만들어 보세요. 남성·여성용과 증명사진 느낌도 있어요.</p></div><div class="ai-body"><div class="ai-grid"><article class="pc"><div class="pc-h"><span class="pc-n">1</span><span class="pc-i">🤵</span><h3>품격 있는 정장 프로필</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 전문 사진관에서 찍은 듯한 프로필 사진으로 만들어 주세요. 남색 재킷과 흰 셔츠, 편안한 미소, 부드러운 조명, 밝은 회색 배경, 실제 사진처럼, 세로 3:4 비율.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">2</span><span class="pc-i">👔</span><h3>남성 정장 프로필</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 믿음직한 남성 정장 프로필 사진으로 만들어 주세요. 짙은 남색이나 회색 정장, 흰 셔츠와 차분한 넥타이, 단정하게 빗은 머리, 듬직한 미소, 가슴 위 상반신, 스튜디오 조명, 밝은 회색 배경, 실제 사진처럼, 세로 3:4 비율.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">3</span><span class="pc-i">👩‍💼</span><h3>여성 정장 프로필</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 세련된 여성 정장 프로필 사진으로 만들어 주세요. 남색이나 베이지색 재킷과 깔끔한 블라우스, 작은 진주 귀걸이, 단정한 머리, 우아한 미소, 가슴 위 상반신, 스튜디오 조명, 밝은 회색 배경, 실제 사진처럼, 세로 3:4 비율.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">4</span><span class="pc-i">🪪</span><h3>증명사진 느낌 (참고용)</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 증명사진처럼 만들어 주세요. 정면을 보는 어깨 위 상반신, 단정한 정장 상의, 이마와 귀가 보이게 정리한 머리, 눈은 뜨고 입은 편하게 다문 표정, 그림자 없는 고른 조명, 흰색 배경, 과한 보정 없이 실제 사진처럼, 세로 3:4 비율. 얼굴 모양과 피부는 바꾸지 마세요.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">5</span><span class="pc-i">🌷</span><h3>꽃밭 정원 프로필</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 꽃이 활짝 핀 정원에서 찍은 화사한 인물 사진으로 만들어 주세요. 고운 봄 외출복, 따뜻한 햇살, 환한 미소, 뒤 배경은 부드럽게 흐리게, 실제 사진처럼, 세로 3:4 비율.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">6</span><span class="pc-i">👘</span><h3>고운 한복 프로필</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 고운 한복을 입고 한옥 마당에 서 있는 사진으로 만들어 주세요. 기와지붕과 장독대, 따뜻한 오후 햇살, 단아한 자세와 온화한 표정, 실제 사진처럼, 세로 3:4 비율.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">7</span><span class="pc-i">🌸</span><h3>청주 무심천 벚꽃길</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 봄날 청주 무심천 벚꽃길을 걷는 모습으로 만들어 주세요. 하늘을 덮은 분홍 벚꽃, 가벼운 봄 외투, 자연스럽게 걷는 전신 모습, 뒤 배경은 부드럽게 흐리게, 실제 사진처럼, 세로 3:4 비율.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article></div><div class="ai-note">⚠️ 주민등록증·여권·운전면허증 사진은 정해진 규격이 있어요. AI 사진은 카톡·모임 소개용으로만 쓰고, 신분증 사진은 사진관에서 찍으세요.</div></div></section>
+<section class="ai-sec" id="sticker" style="--c:#db2777;--bg:#fff0f6"><div class="ai-sh"><span class="tag">실습 B · 25분</span><h2>😊 나를 닮은 카톡 스티커</h2><p>먼저 내 사진을 첨부하고, 마음에 드는 스티커 단추를 누르세요.</p></div><div class="ai-body"><div class="ai-grid"><article class="pc"><div class="pc-h"><span class="pc-n">8</span><span class="pc-i">🧸</span><h3>나를 닮은 3D 캐릭터</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 귀여운 3D 캐릭터로 만들어 주세요. 내 머리 모양을 살리고, 머리는 크고 몸은 작게, 활짝 웃으며 손을 흔드는 모습, 깨끗한 흰 배경, 정사각형 1:1.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">9</span><span class="pc-i">🎭</span><h3>표정 스티커 6개 한 장에</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 3D 캐릭터 스티커 6개를 한 장에 만들어 주세요. 웃음, 고마움, 사랑, 깜짝 놀람, 응원, 꾸벅 인사를 표정과 손동작으로 각각 다르게, 스티커 사이는 넉넉히 띄우고, 흰 배경, 정사각형 1:1.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">10</span><span class="pc-i">❤️</span><h3>“사랑해요” 하트</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 귀여운 3D 캐릭터가 두 손으로 커다란 빨간 하트를 안고 있는 스티커를 만들어 주세요. “사랑해요” 글자를 크고 정확하게 넣어 주세요. 흰 배경, 정사각형 1:1.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">11</span><span class="pc-i">☀️</span><h3>“좋은 아침이에요” 인사</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 귀여운 3D 캐릭터가 따뜻한 차 한 잔을 들고 활짝 웃으며 인사하는 스티커를 만들어 주세요. 옆에 노란 들꽃, “좋은 아침이에요” 글자를 크고 정확하게 넣어 주세요. 정사각형 1:1.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">12</span><span class="pc-i">💐</span><h3>“고맙습니다” 꽃다발</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 귀여운 3D 캐릭터가 알록달록한 꽃다발을 건네며 고개 숙여 인사하는 스티커를 만들어 주세요. “고맙습니다” 글자를 크고 정확하게 넣어 주세요. 흰 배경, 정사각형 1:1.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">13</span><span class="pc-i">💪</span><h3>“힘내세요!” 응원</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 귀여운 3D 캐릭터가 주먹을 불끈 쥐고 응원하는 스티커를 만들어 주세요. 밝고 경쾌한 색감, “힘내세요!” 글자를 크고 정확하게 넣어 주세요. 정사각형 1:1.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article></div><div class="ai-note">💡 AI는 한글 글자를 가끔 틀려요. 글자는 짧게 넣고, 틀리면 아래 ‘고쳐 달라고 하기’의 <b>글자 고치기</b>를 쓰세요.</div></div></section>
+<section class="ai-sec" id="travel" style="--c:#16a34a;--bg:#effbf3"><div class="ai-sh"><span class="tag">실습 C · 35분</span><h2>🐎 해 보고 싶던 체험 사진</h2><p>승마·골프·등산·여행처럼 평소 해 보고 싶던 것을 골라 2장 이상 만들어 보세요.</p></div><div class="ai-body"><div class="ai-grid"><article class="pc"><div class="pc-h"><span class="pc-n">14</span><span class="pc-i">🐎</span><h3>승마 체험</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 푸른 초원에서 갈색 말을 타고 달리는 모습으로 만들어 주세요. 멋진 승마복과 안전모, 맑은 하늘과 먼 산, 여행 기념사진처럼 자연스럽게, 세로 9:16.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">15</span><span class="pc-i">⛳</span><h3>골프 스윙</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 잘 가꾼 골프장에서 힘차게 스윙하는 모습으로 만들어 주세요. 산뜻한 골프복과 모자, 푸른 잔디와 맑은 하늘, 자연스러운 전신 자세, 스포츠 화보 같은 실제 사진처럼, 세로 9:16.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">16</span><span class="pc-i">⛰️</span><h3>단풍 산 정상 등산</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 붉게 물든 단풍 산 정상에서 기념사진을 찍는 모습으로 만들어 주세요. 등산복과 등산화, 배낭과 등산 지팡이, 뒤로 펼쳐진 산줄기와 가을 햇살, 실제 사진처럼, 세로 9:16.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">17</span><span class="pc-i">🗼</span><h3>프랑스 파리 여행</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 프랑스 파리 에펠탑이 보이는 거리에서 즐겁게 여행하는 모습으로 만들어 주세요. 멋스러운 여행복, 화창한 날씨, 꽃 장식이 있는 카페 거리, 여행 기념사진처럼, 세로 9:16.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">18</span><span class="pc-i">🛥️</span><h3>바다 위 요트 여행</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 푸른 바다 위 하얀 요트 갑판에서 여유를 즐기는 모습으로 만들어 주세요. 시원한 여름 여행복과 선글라스, 붉은 노을, 여행 잡지 화보처럼, 세로 9:16.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">19</span><span class="pc-i">🏯</span><h3>청주 상당산성 성곽길</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 청주 상당산성의 돌로 쌓은 성곽길을 가을에 걷는 모습으로 만들어 주세요. 붉고 노란 단풍, 가벼운 등산복과 모자, 맑은 하늘, 여행 기념사진처럼, 세로 9:16.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article></div><div class="ai-note">🔒 AI로 만든 체험 사진은 실제로 다녀온 사진이 아니에요. 단톡방에 올릴 때는 “AI로 만들었어요”라고 함께 적어 주세요.</div></div></section>
+<section class="ai-sec" id="dream" style="--c:#7c3aed;--bg:#f5f0ff"><div class="ai-sh"><span class="tag">실습 D · 15분</span><h2>✨ 상상 속 주인공 되기</h2><p>누구나 주인공이 될 수 있어요. 마음에 드는 장면 하나를 골라 보세요.</p></div><div class="ai-body"><div class="ai-grid"><article class="pc"><div class="pc-h"><span class="pc-n">20</span><span class="pc-i">🎹</span><h3>공연장 피아니스트</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 화려한 공연장 무대에서 그랜드 피아노를 연주하는 모습으로 만들어 주세요. 격식 있는 공연 의상, 따뜻한 무대 조명, 객석의 박수, 실제 공연 사진처럼, 가로 16:9.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">21</span><span class="pc-i">👨‍🚀</span><h3>달 위의 우주비행사</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 달 표면에 선 우주비행사로 만들어 주세요. 얼굴이 잘 보이는 투명한 헬멧, 하얀 우주복, 멀리 떠 있는 파란 지구, 영화 한 장면처럼 웅장하게, 세로 9:16.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">22</span><span class="pc-i">📷</span><h3>추억의 젊은 날 (상상)</h3></div><div class="pt">첨부한 내 사진을 참고해서 1970년대 한국 거리에서 찍은 듯한 젊은 시절 상상 사진을 만들어 주세요. 실제 옛 사진이 아니라 상상으로 만든 이미지로, 복고풍 옷차림, 필름 카메라 색감, 수줍은 미소, 세로 3:4.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">23</span><span class="pc-i">🧚</span><h3>동화 나라 주인공</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 꽃과 나비가 가득한 동화 나라 정원의 주인공으로 만들어 주세요. 화사한 옷, 반짝이는 햇빛, 귀여운 3D 애니메이션 그림처럼, 세로 9:16.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">24</span><span class="pc-i">📰</span><h3>나만의 잡지 표지</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 멋진 생활 잡지의 표지 모델로 만들어 주세요. 세련된 옷차림과 자신감 있는 미소, 위쪽에 큰 제목 “오늘이 가장 젊은 날”을 정확하게 넣어 주세요. 세로 3:4.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">25</span><span class="pc-i">👩‍🍳</span><h3>요리 방송 셰프</h3></div><div class="pt">첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, 텔레비전 요리 방송에서 하얀 셰프복을 입고 김치전을 부치며 웃는 모습으로 만들어 주세요. 밝은 스튜디오 주방, 김이 모락모락 나는 음식, 실제 방송 화면처럼, 가로 16:9.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article></div></div></section>
+<section class="ai-sec" id="card" style="--c:#ea580c;--bg:#fff5ec"><div class="ai-sh"><span class="tag">보너스 · 사진 없이</span><h2>💌 사진 없이 인사 카드</h2><p>내 사진을 넣지 않아도 돼요. 가족·친구에게 보낼 카드를 바로 만들어요.</p></div><div class="ai-body"><div class="ai-grid"><article class="pc"><div class="pc-h"><span class="pc-n">26</span><span class="pc-i">🎄</span><h3>크리스마스 카드</h3></div><div class="pt">따뜻한 크리스마스 카드를 만들어 주세요. 눈 내리는 시골 마을, 반짝이는 트리와 빨간 선물 상자, 포근한 수채화 그림, “메리 크리스마스” 글자를 크고 정확하게 넣어 주세요. 정사각형 1:1.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">27</span><span class="pc-i">🧧</span><h3>새해 인사 카드</h3></div><div class="pt">새해 인사 카드를 만들어 주세요. 복주머니와 매화꽃, 떡국 한 그릇을 단아한 한국화 느낌으로 그리고, “새해 복 많이 받으세요” 글자를 크고 정확하게 넣어 주세요. 정사각형 1:1.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">28</span><span class="pc-i">🎂</span><h3>생신 축하 카드</h3></div><div class="pt">어르신 생신을 축하하는 카드를 만들어 주세요. 커다란 케이크와 카네이션 꽃바구니, 따뜻한 수채화 느낌, “생신 축하드려요” 글자를 크고 정확하게 넣어 주세요. 정사각형 1:1.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-n">29</span><span class="pc-i">🎈</span><h3>손주 생일 카드</h3></div><div class="pt">어린 손주에게 보낼 귀여운 생일 카드를 만들어 주세요. 풍선을 든 아기 곰과 무지개, 밝은 동화풍 그림, “생일 축하해, 사랑해!” 글자를 크고 정확하게 넣어 주세요. 정사각형 1:1.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article></div></div></section>
+    <section class="ai-sec ai-build" id="build" style="--c:#7c3aed;--bg:#f5f0ff"><div class="ai-sh"><span class="tag">응용</span><h2>🪄 나만의 프롬프트 만들기</h2><p>네 가지를 고르면 <b>나만의 문장</b>이 저절로 만들어져요.</p></div>
+      <div class="ai-body">
+      <label for="b1">① 무엇을 하고 있을까요?</label><select id="b1"><option>골프장에서 힘차게 스윙하는 모습</option><option>초원에서 말을 타고 달리는 모습</option><option>단풍 든 산 정상에 선 모습</option><option>유럽 골목을 여행하는 모습</option><option>무대에서 노래하는 가수의 모습</option><option>꽃밭을 웃으며 산책하는 모습</option><option>바닷가에서 낚시하는 모습</option><option>텃밭에서 채소를 따는 모습</option></select>
+      <label for="b2">② 배경은 어디일까요?</label><select id="b2"><option>푸른 잔디와 맑은 하늘</option><option>붉은 단풍과 높은 산</option><option>노을 지는 바다</option><option>오래된 유럽 거리</option><option>꽃이 가득한 정원</option><option>눈 내리는 겨울 마을</option></select>
+      <label for="b3">③ 어떤 느낌으로 할까요?</label><select id="b3"><option>실제 사진처럼 자연스럽게</option><option>영화 한 장면처럼 멋지게</option><option>귀여운 3D 캐릭터처럼</option><option>따뜻한 수채화 그림처럼</option></select>
+      <label for="b4">④ 어디에 쓸까요?</label><select id="b4"><option>휴대폰 배경화면 (세로 9:16)</option><option>카톡 프로필 (정사각형 1:1)</option><option>액자 사진 (세로 3:4)</option><option>TV·컴퓨터 화면 (가로 16:9)</option></select>
       <div class="ai-out" id="bout"></div>
-      <button class="ai-copy" type="button" id="bcopy">📋 내가 만든 문장 복사하기</button>
-    </section>
-    <section class="ai-sec" id="fix"><h2>🔧 9. 고쳐 달라고 하기</h2><p>처음 결과가 아쉬우면 <b>같은 대화창에서</b> 이어서 말하면 돼요. 처음부터 다시 할 필요 없어요.</p>
-      <div class="ai-fix"><div class="ai-card"><h3>🏞️ 배경만 바꾸기</h3><div class="pt">사람은 그대로 두고 배경만 노을 지는 바닷가로 바꿔 주세요.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>👕 옷만 바꾸기</h3><div class="pt">얼굴과 자세는 그대로 두고 옷만 연분홍 카디건으로 바꿔 주세요.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>😊 더 환하게 웃기</h3><div class="pt">얼굴 생김새는 그대로 두고 조금 더 환하게 웃는 표정으로 바꿔 주세요.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>🙂 얼굴 더 닮게</h3><div class="pt">얼굴이 원래 사진과 조금 달라요. 첨부한 사진의 눈매·코·입 모양을 더 비슷하게 살려 주세요.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>✏️ 글자 고치기</h3><div class="pt">그림 속 글자가 틀렸어요. 다른 건 그대로 두고 글자만 “늘 건강하세요”로 정확하게 고쳐 주세요.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>⬛ 카톡용 정사각형</h3><div class="pt">카카오톡 프로필에 맞게 얼굴이 가운데 오도록 정사각형 1:1로 다시 만들어 주세요.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div><div class="ai-card"><h3>🖐️ 어색한 곳 고치기</h3><div class="pt">손가락, 얼굴, 주변 물건 중 어색한 부분을 찾아 자연스럽게 고쳐 주세요.</div><button class="ai-copy" type="button">📋 이 문장 복사하기</button></div></div>
-    </section>
-    <section class="ai-sec" id="save"><h2>💾 10. 저장하고 카톡 프로필로 쓰기</h2>
-      <ol class="ai-steps">
-        <li><span>만들어진 사진을 눌러 크게 연 뒤, <b>⬇ 저장</b> 단추를 누르거나 사진을 <b>길게 눌러 저장</b>해요.</span></li>
-        <li><span>저장된 사진은 <b>갤러리</b>에서 찾을 수 있어요.</span></li>
-        <li><span>카카오톡 › 친구 › 맨 위 <b>내 이름</b> › <b>프로필 편집</b> › 사진의 카메라 모양 › <b>앨범에서 선택</b>으로 바꿔요.</span></li>
-      </ol>
-      <div class="ai-note">💡 카톡 메뉴 이름은 버전에 따라 조금 달라요. 혼자 하기 어려우면 <a href="/learn#kakaophotos">혼자 배우기</a>나 수업 시간에 함께 해요.</div>
-    </section>
-    <section class="ai-sec ai-check" id="check"><h2>🏆 11. 오늘의 실습 확인</h2><p>해 본 것에 체크해 보세요. 이 휴대폰에 기억돼요.</p>
-      <label><input type="checkbox" data-k="c1"> 프로필 사진 1장 만들기</label>
-      <label><input type="checkbox" data-k="c2"> 나를 닮은 캐릭터·스티커 만들기</label>
-      <label><input type="checkbox" data-k="c3"> 가 보고 싶은 곳 여행 사진 만들기</label>
-      <label><input type="checkbox" data-k="c4"> 고쳐 달라고 한 번 해 보기</label>
-      <label><input type="checkbox" data-k="c5"> 마음에 드는 사진 저장해서 가족에게 보내기</label>
-      <div class="ai-prog" id="cprog">0 / 5 해 봤어요</div>
-      <p style="font-size:19px;margin-top:12px">💬 가장 마음에 드는 사진을 옆 사람에게 보여 주고, 어떤 문장으로 만들었는지 이야기해 보세요.</p>
-    </section>
-    <section class="ai-sec ai-faq" id="faq"><h2>❓ 자주 묻는 질문</h2>
-      <details><summary>얼굴이 저랑 안 닮았어요.</summary><p>정면을 보고 밝은 곳에서 찍은, 얼굴이 크게 나온 사진을 써 보세요. 그래도 다르면 ‘얼굴 더 닮게’ 문장으로 고쳐 달라고 해요. AI라서 100% 똑같지는 않아요.</p></details>
+      <div class="pc-b" style="--c:#7c3aed"><button class="cp" type="button" id="bcopy">📋 내가 만든 문장 복사하기</button></div>
+      </div></section>
+    <section class="ai-sec" id="fix" style="--c:#0e7490;--bg:#ecfbfd"><div class="ai-sh"><span class="tag">고치기</span><h2>🔧 고쳐 달라고 하기</h2><p>처음 결과가 아쉬우면 <b>같은 대화창에서</b> 이어서 말하면 돼요. 처음부터 다시 안 해도 돼요.</p></div>
+      <div class="ai-body"><div class="ai-grid"><article class="pc"><div class="pc-h"><span class="pc-i">🏞️</span><h3>배경만 바꾸기</h3></div><div class="pt">사람은 그대로 두고 배경만 노을 지는 바닷가로 바꿔 주세요.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-i">👕</span><h3>옷 색만 바꾸기</h3></div><div class="pt">얼굴과 자세는 그대로 두고 옷만 빨간 등산복으로 바꿔 주세요.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-i">😊</span><h3>더 환하게 웃기</h3></div><div class="pt">얼굴 생김새는 그대로 두고 조금 더 환하게 웃는 표정으로 바꿔 주세요.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-i">🙂</span><h3>얼굴 더 닮게</h3></div><div class="pt">얼굴이 원래 사진과 조금 달라요. 첨부한 사진의 눈매·코·입 모양을 더 비슷하게 살려 주세요.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-i">✏️</span><h3>글자 고치기</h3></div><div class="pt">그림 속 글자가 틀렸어요. 다른 건 그대로 두고 글자만 “고맙습니다”로 정확하게 고쳐 주세요.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-i">⬛</span><h3>카톡용 정사각형</h3></div><div class="pt">카카오톡 프로필에 맞게 얼굴이 가운데 오도록 정사각형 1:1로 다시 만들어 주세요.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article><article class="pc"><div class="pc-h"><span class="pc-i">🖐️</span><h3>어색한 곳 고치기</h3></div><div class="pt">손가락, 얼굴, 주변 물건 중 어색한 부분을 찾아 자연스럽게 고쳐 주세요.</div><div class="pc-b"><button class="cp" type="button">📋 복사하기</button><button class="bg" type="button" aria-label="크게 보기">🔍 크게</button></div></article></div></div></section>
+    <section class="ai-sec" id="save" style="--c:#1f7a5c;--bg:#eef8f3"><div class="ai-sh"><span class="tag">저장·공유</span><h2>💾 저장하고 카톡 프로필로 쓰기</h2></div>
+      <div class="ai-body"><ol class="ai-steps">
+        <li><span>만들어진 사진을 눌러 크게 연 뒤, <b>⬇ 저장</b>을 누르거나 사진을 <b>길게 눌러 저장</b>해요.</span></li>
+        <li><span>저장된 사진은 <b>갤러리</b> 앱에서 찾을 수 있어요.</span></li>
+        <li><span>카카오톡 › 친구 › 맨 위 <b>내 이름</b> › <b>프로필 편집</b> › 사진의 카메라 모양 › <b>앨범에서 사진 선택</b>.</span></li>
+        <li><span>가족 단톡방에 보낼 때는 “AI로 만들었어요” 한마디도 함께!</span></li>
+      </ol><div class="ai-note">💡 카톡 메뉴 이름은 버전에 따라 조금 달라요. 어려우면 수업 시간에 손 들어 주세요.</div></div></section>
+    <section class="ai-sec ai-check" id="check" style="--c:#b45309;--bg:#fff7e8"><div class="ai-sh"><span class="tag">마무리</span><h2>🏆 오늘의 실습 확인</h2><p>해 본 것에 체크해 보세요. 이 휴대폰에 기억돼요.</p></div>
+      <div class="ai-body">
+      <label><input type="checkbox" data-k="c1"> 📸 정장 프로필(또는 증명사진 느낌) 1장</label>
+      <label><input type="checkbox" data-k="c2"> 😊 나를 닮은 캐릭터·스티커 1장</label>
+      <label><input type="checkbox" data-k="c3"> 🐎 승마·골프 중 하나</label>
+      <label><input type="checkbox" data-k="c4"> ⛰️ 등산·여행 중 하나</label>
+      <label><input type="checkbox" data-k="c5"> 💾 마음에 드는 사진 저장하고 가족에게 보내기</label>
+      <div class="ai-bar"><i id="cbar"></i></div><div class="ai-prog" id="cprog">0 / 5 해 봤어요</div>
+      <p style="font-size:19px;margin:12px 0 0">💬 가장 마음에 드는 사진을 옆 사람에게 보여 주고, 어떤 문장으로 만들었는지 이야기해 보세요.</p>
+      <button type="button" id="creset" style="margin-top:12px;font:inherit;font-size:17px;padding:10px 16px;border-radius:999px;border:2px solid #b45309;background:#fff;color:#b45309;font-weight:800;cursor:pointer">체크 다시 시작하기</button>
+      </div></section>
+    <section class="ai-sec ai-faq" id="faq" style="--c:#17324d;--bg:#f2f5f9"><div class="ai-sh"><h2>❓ 자주 묻는 질문</h2></div><div class="ai-body">
+      <details><summary>얼굴이 저랑 안 닮았어요.</summary><p>정면을 보고 밝은 곳에서 찍은, 얼굴이 크게 나온 사진을 써 보세요. 그래도 다르면 ‘얼굴 더 닮게’로 고쳐 달라고 해요. AI라서 100% 똑같지는 않아요.</p></details>
       <details><summary>돈을 내야 하나요?</summary><p>무료로도 만들 수 있어요. 다만 하루에 만들 수 있는 수가 정해져 있어요. 결제 창이 뜨면 닫으면 돼요.</p></details>
-      <details><summary>복사 단추를 눌렀는데 붙여넣기가 안 돼요.</summary><p>ChatGPT 입력칸을 1초쯤 꾹 누르면 ‘붙여넣기’가 나와요. 그래도 안 되면 문장을 손가락으로 길게 눌러 직접 선택해 복사해요.</p></details>
-      <details><summary>만든 사진을 다른 사람이 써도 되나요?</summary><p>내 얼굴이 들어간 사진은 내 소중한 개인정보예요. 믿을 수 있는 가족·지인에게만 보내고, 모르는 곳에는 올리지 마세요.</p></details>
-    </section>
+      <details><summary>복사했는데 붙여넣기가 안 돼요.</summary><p>ChatGPT 입력칸을 1초쯤 꾹 누르면 ‘붙여넣기’가 나와요. 그래도 안 되면 🔍 크게를 눌러 문장을 보고 말로 불러 줘도 돼요(마이크 단추).</p></details>
+      <details><summary>만든 사진을 아무 데나 올려도 되나요?</summary><p>내 얼굴이 들어간 사진은 소중한 개인정보예요. 믿을 수 있는 가족·지인에게만 보내고, 모르는 곳에는 올리지 마세요.</p></details>
+    </div></section>
     <div style="margin:8px 0 30px"><a class='band c' href='/courses'><span class="e">🚀</span><span><b>AI 중급반에서 함께 배워요</b><p>ChatGPT로 글·그림·여행 계획·영상까지. 기관·소모임 출강도 해요.</p></span><span class="btn gold">교육과정 보기 →</span></a></div>
   </div>
 </main>
@@ -162,28 +185,38 @@
 
 <div class="mobile-bar"><a href="tel:010-4424-0974">☎ 전화하기</a><a href='/contact'>✉️ 강의 문의</a></div>
 <div class="ai-toast" id="aiToast" role="status" aria-live="polite"></div>
+<div class="ai-big" id="aiBig" role="dialog" aria-modal="true" aria-label="프롬프트 크게 보기"><div class="box"><h3 id="bigT"></h3><div class="bt" id="bigX"></div><div class="row"><button type="button" id="bigCp" style="background:#1f7a5c;color:#fff">📋 복사하기</button><button type="button" id="bigX2" style="background:#eceae4;color:#17324d">✕ 닫기</button></div></div></div>
+<button class="ai-top" id="aiTop" type="button" aria-label="맨 위로">▲</button>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
 var toast=document.getElementById('aiToast'),tt;
 function show(m){toast.textContent=m;toast.style.display='block';clearTimeout(tt);tt=setTimeout(function(){toast.style.display='none'},3200)}
-function copy(t,btn){function ok(){show('✅ 복사됐어요! ChatGPT 입력칸을 길게 눌러 ‘붙여넣기’ 하세요.');if(btn){var o=btn.textContent;btn.textContent='✅ 복사됐어요';btn.classList.add('done');setTimeout(function(){btn.textContent=o;btn.classList.remove('done')},2500)}}
- if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){fb()})}else fb();
- function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){show('문장을 길게 눌러 직접 복사해 주세요.')}document.body.removeChild(a)}}
-document.querySelectorAll('.ai-card .ai-copy').forEach(function(b){b.onclick=function(){copy(b.parentNode.querySelector('.pt').textContent,b)}});
-var who=document.getElementById('b1'),what=document.getElementById('b2'),how=document.getElementById('b3'),use=document.getElementById('b4'),out=document.getElementById('bout');
-function build(){var w=who.value,s;
- if(w.indexOf('내 사진')===0)s='첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, '+what.value+'으로 만들어 주세요.';
- else if(w.indexOf('3D')>-1)s='첨부한 내 사진 속 얼굴 특징을 살린 귀여운 3D 캐릭터가 '+what.value.replace(/모습$/,'')+'장면을 만들어 주세요.';
- else s='다정한 할머니와 할아버지가 '+what.value.replace(/모습$/,'')+'장면을 만들어 주세요.';
- var r=use.value.match(/\((.*)\)/)[1];
- s+=' 계절과 배경, 옷차림과 자세는 장면에 어울리게 하고, '+how.value+' 표현해 주세요. '+use.value.replace(/ \(.*\)/,'')+'에 쓸 거라서 '+r+' 비율로 만들어 주세요.';
- out.textContent=s}
-[who,what,how,use].forEach(function(e){e.onchange=build});build();
+function copy(t,btn){function ok(){show('✅ 복사됐어요! ChatGPT 입력칸을 꾹 눌러 ‘붙여넣기’ 하세요.');if(btn){var o=btn.textContent;btn.textContent='✅ 복사됐어요';btn.classList.add('done');setTimeout(function(){btn.textContent=o;btn.classList.remove('done')},2500)}}
+ function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='0';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,99999);var r=false;try{r=document.execCommand('copy')}catch(e){}document.body.removeChild(a);if(r)ok();else show('문장을 길게 눌러 직접 복사해 주세요.')}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else fb()}
+var big=document.getElementById('aiBig'),bigT=document.getElementById('bigT'),bigX=document.getElementById('bigX'),cur='';
+function openBig(title,text,color){bigT.textContent=title;bigX.textContent=text;cur=text;big.style.setProperty('--c',color||'#1f7a5c');big.classList.add('on');document.body.style.overflow='hidden'}
+function closeBig(){big.classList.remove('on');document.body.style.overflow=''}
+document.getElementById('bigX2').onclick=closeBig;big.onclick=function(e){if(e.target===big)closeBig()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBig()});
+document.getElementById('bigCp').onclick=function(){copy(cur,this)};
+document.querySelectorAll('.pc').forEach(function(c){var pt=c.querySelector('.pt'),h=c.querySelector('h3'),cp=c.querySelector('.cp'),bg=c.querySelector('.bg');
+ if(cp)cp.onclick=function(){copy(pt.textContent,cp)};
+ if(bg)bg.onclick=function(){openBig(h.textContent,pt.textContent,getComputedStyle(c).getPropertyValue('--c'))}});
+var b1=document.getElementById('b1'),b2=document.getElementById('b2'),b3=document.getElementById('b3'),b4=document.getElementById('b4'),out=document.getElementById('bout');
+function build(){var r=b4.value.match(/\((.*)\)/)[1],use=b4.value.replace(/ \(.*\)/,'');
+ var st=b3.value.indexOf('3D')>-1?'첨부한 내 사진 속 얼굴 특징을 살린 귀여운 3D 캐릭터가 ':'첨부한 내 사진 속 얼굴 생김새와 인상은 그대로 살려서, ';
+ var s=st+(b3.value.indexOf('3D')>-1?b1.value.replace(/모습$/,'장면')+'을 만들어 주세요. ':b1.value+'으로 만들어 주세요. ');
+ s+='배경은 '+b2.value+'(으)로 하고, 옷차림과 자세는 장면에 어울리게 해 주세요. '+(b3.value.indexOf('3D')>-1?'':b3.value+' 표현하고, ')+use+'에 쓸 거라서 '+r+' 비율로 만들어 주세요.';
+ out.textContent=s.replace('(으)로','로')}
+[b1,b2,b3,b4].forEach(function(e){e.onchange=build});build();
 document.getElementById('bcopy').onclick=function(){copy(out.textContent,this)};
-var K='sjAiImgCheck',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+var K='sjAiImgCheck2',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 var cbs=[].slice.call(document.querySelectorAll('.ai-check input'));
-function paint(){var n=cbs.filter(function(c){return c.checked}).length;document.getElementById('cprog').textContent=n+' / 5 해 봤어요'+(n===5?' 🎉 오늘 실습 완주!':'')}
+function paint(){var n=cbs.filter(function(c){return c.checked}).length;document.getElementById('cprog').textContent=n+' / 5 해 봤어요'+(n===5?' 🎉 오늘 실습 완주!':'');document.getElementById('cbar').style.width=(n*20)+'%'}
 cbs.forEach(function(c){c.checked=!!st[c.dataset.k];c.onchange=function(){st[c.dataset.k]=c.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}paint()}});paint();
+document.getElementById('creset').onclick=function(){st={};cbs.forEach(function(c){c.checked=false});try{localStorage.removeItem(K)}catch(e){}paint()};
+var top=document.getElementById('aiTop');window.addEventListener('scroll',function(){top.style.display=scrollY>900?'block':'none'},{passive:true});top.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
 });
 </script>
 </body>
