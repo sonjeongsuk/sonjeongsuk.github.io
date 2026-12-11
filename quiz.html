@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스마트폰 퀴즈 | 손정숙 디지털세상</title>
+<meta name="description" content="문제를 풀면서 스마트폰을 배워요. 스마트폰 기본·카톡·생활 앱·AI·사기 문자 대처까지 30문제, 큰 글씨, 읽어 주기, 틀리면 따라 하기로 바로 연결.">
+<!-- 공유 썸네일 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="손정숙 디지털세상">
+<meta property="og:title" content="스마트폰 퀴즈 | 손정숙 디지털세상">
+<meta property="og:description" content="문제를 풀면서 스마트폰을 배워요. 30문제, 큰 글씨, 읽어 주기.">
+<meta property="og:url" content="https://sonjs.com/quiz">
+<meta property="og:image" content="https://sonjs.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="손정숙 디지털세상 - 청주 스마트폰·AI 교육, 손정숙 강사">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sonjs.com/og-image.jpg">
+<!-- /공유 썸네일 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="/site.js"></script>
+<meta name="robots" content="noindex">
+<style>
+.qz-wrap{max-width:860px;margin:0 auto}
+.qz-topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.qz-topic{display:flex;gap:14px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:18px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.04);transition:transform .1s,border-color .1s}
+.qz-topic:hover,.qz-topic:focus-visible{border-color:var(--green);transform:translateY(-2px)}
+.qz-topic .ic{flex:none;width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:34px}
+.qz-topic b{display:block;font-size:23px;font-weight:800}
+.qz-topic small{display:block;color:var(--muted);font-size:17px;line-height:1.4;margin-top:2px}
+.qz-topic .best{display:inline-block;margin-top:6px;font-size:16px;font-weight:800;color:var(--green);background:var(--green-soft);border-radius:999px;padding:2px 10px}
+.qz-topic.mix{background:linear-gradient(135deg,#fff6e9,#fde9d6);border-color:#f3c9a5}
+.qz-stamps{margin:22px 0 0;background:#fff;border-radius:var(--r);padding:16px 18px;border:2px dashed var(--gold);font-size:19px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.qz-stamps .st{font-size:30px;filter:grayscale(1);opacity:.35}.qz-stamps .st.on{filter:none;opacity:1}
+.qz-card{background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(15,60,45,.10);padding:26px 26px 30px;border:1px solid var(--line)}
+.qz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:19px;font-weight:800;color:var(--green)}
+.qz-bar{height:14px;background:#eef1ee;border-radius:999px;margin:12px 0 20px;overflow:hidden}.qz-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#2fa57f);border-radius:999px;transition:width .3s}
+.qz-q{font-size:27px;font-weight:800;line-height:1.45;color:var(--navy);margin:0 0 8px;word-break:keep-all}
+.qz-say{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--green);color:var(--green);background:#fff;border-radius:999px;padding:6px 16px;cursor:pointer;margin-bottom:18px}
+.qz-opts{display:grid;gap:12px}
+.qz-opts.ox{grid-template-columns:1fr 1fr}
+.qz-opt{font:inherit;font-size:23px;font-weight:700;text-align:left;min-height:70px;padding:14px 20px;border-radius:18px;border:3px solid #d9ded9;background:#fbfbf8;color:var(--ink);cursor:pointer;word-break:keep-all;display:flex;align-items:center;gap:12px}
+.qz-opts.ox .qz-opt{justify-content:center;flex-direction:column;gap:2px;font-size:26px;min-height:104px;text-align:center}
+.qz-opt:hover:not(:disabled){border-color:var(--green);background:var(--green-soft)}
+.qz-opt .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-size:19px;display:flex;align-items:center;justify-content:center}
+.qz-opt.right{border-color:#16a34a;background:#e7f7ec}.qz-opt.wrong{border-color:#dc2626;background:#fdecec}
+.qz-opt:disabled{cursor:default}.qz-opt.dim{opacity:.55}
+.qz-fb{margin-top:18px;border-radius:18px;padding:18px 20px;font-size:21px;line-height:1.6;word-break:keep-all}
+.qz-fb.ok{background:#e7f7ec;border:2px solid #9bd8ad}.qz-fb.no{background:#fff4e5;border:2px solid #f5c58a}
+.qz-fb b.h{display:block;font-size:25px;margin-bottom:4px}
+.qz-fb a{display:inline-block;margin-top:10px;font-weight:800;color:var(--green);font-size:19px}
+.qz-next{display:block;width:100%;margin-top:18px;font:inherit;font-size:24px;font-weight:800;padding:18px;border-radius:999px;border:0;background:var(--coral);color:#fff;cursor:pointer}
+.qz-res{text-align:center}
+.qz-res .big{font-size:64px;line-height:1}.qz-res h2{font-size:30px;margin:12px 0 4px;color:var(--navy)}
+.qz-res .score{font-size:46px;font-weight:900;color:var(--green)}
+.qz-res p{font-size:20px;color:var(--muted)}
+.qz-miss{text-align:left;margin-top:18px;background:#fbfbf8;border-radius:18px;padding:14px 18px;font-size:19px;line-height:1.6}
+.qz-miss li{margin:6px 0}
+.qz-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.qz-btns button,.qz-btns a{font:inherit;font-size:20px;font-weight:800;padding:14px 22px;border-radius:999px;border:2px solid var(--green);background:#fff;color:var(--green);cursor:pointer;text-decoration:none}
+.qz-btns .pri{background:var(--green);color:#fff}
+.qz-note{margin-top:18px;color:var(--muted);font-size:17px;text-align:center}
+@media (max-width:640px){.qz-card{padding:20px 16px 24px}.qz-q{font-size:24px}.qz-opt{font-size:21px;min-height:64px}.qz-opts.ox .qz-opt{font-size:25px;min-height:84px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class='logo' href='/'><span class="mark">📱</span><span><b>손정숙 디지털세상</b><small>청주 스마트폰·AI 교육</small></span></a>
+    <ul class="menu">
+      <li><a href='/courses'><span class="i" style="background:#e3f5ec">🎓</span>교육과정</a></li>
+      <li><a href='/learn'><span class="i" style="background:#fdeaea">📚</span>혼자 배우기</a></li>
+      <li><a href='/books'><span class="i" style="background:#fff3cf">📖</span>북인사이트</a></li>
+      <li><a href='/news'><span class="i" style="background:#fff0dd">📰</span>강의 소식</a></li>
+      <li><a href='/files'><span class="i" style="background:#efe8fb">📄</span>자료실</a></li>
+      <li><a href='/about'><span class="i" style="background:#e3f1fb">👩‍🏫</span>강사 소개</a></li>
+    </ul>
+    <div class="cta-top">
+      <a class="btn line" href="tel:010-4424-0974">☎ 전화</a>
+      <a class='btn green' href='/contact'>강의 문의</a>
+    </div>
+    <a class="admin-link" href="/admin" target="_blank" rel="nofollow noopener" title="관리자 게시판 (정숙님 계정으로만 열려요)">🔒 관리자</a>
+  </div>
+  <nav class="mnav"><a href='/'>🏠 홈</a><a href='/courses'>🎓 교육과정</a><a href='/learn'>📚 혼자 배우기</a><a href='/books'>📖 북인사이트</a><a href='/news'>📰 강의 소식</a><a href='/files'>📄 자료실</a><a href='/about'>👩‍🏫 강사 소개</a><a href='/contact'>✉️ 강의 문의</a></nav>
+</header>
+
+<main>
+  <div class="sub-hero"><div class="wrap">
+    <div class="crumb"><a href='/'>홈</a> › <a href='/learn'>혼자 배우기</a> › 스마트폰 퀴즈</div>
+    <h1>퀴즈로 배우는 스마트폰</h1>
+    <p>문제를 풀면서 자연스럽게 익혀요. 틀려도 괜찮아요. 정답 설명과 ‘따라 해 보기’가 바로 나와요.</p>
+    <div class="chips"><a href="#quiz">🧩 주제 5가지 · 30문제</a><a href="#quiz">🔊 읽어 주기</a><a href="/learn">📚 혼자 배우기</a></div>
+  </div></div>
+  <section id="quiz">
+    <div class="wrap qz-wrap">
+      <div class="head"><div class="en">QUIZ</div><h2>풀고 싶은 주제를 골라 보세요</h2><p>한 주제에 6문제예요. 내 휴대폰을 옆에 두고 풀면 더 좋아요.</p></div>
+      <div id="qzApp"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>손정숙 디지털세상</b> · 청주 스마트폰·AI 교육 · 강사 손정숙 · ☎ <a href="tel:010-4424-0974">010-4424-0974</a><br>
+    <a href='/courses'>교육과정</a> · <a href='/learn'>혼자 배우기</a> · <a href='/books'>북인사이트</a> · <a href='/news'>강의 소식</a> · <a href='/files'>자료실</a> · <a href='/about'>강사 소개</a> · <a href='/contact'>강의 문의</a><br>
+    <div class="sns">
+      <a class="sns-blog" href="https://blog.naver.com/jskamsa017" target="_blank" rel="noopener" aria-label="네이버 블로그 새 창 열기"><span class="ic">N</span>블로그</a>
+      <a class="sns-yt" href="https://www.youtube.com/@%EA%B0%90%EC%82%AC017" target="_blank" rel="noopener" aria-label="유튜브 새 창 열기"><span class="ic">▶</span>유튜브</a>
+      <a class="sns-ig" href="https://www.instagram.com/sonjs_digital/" target="_blank" rel="noopener" aria-label="인스타그램 새 창 열기"><span class="ic">◎</span>인스타그램</a>
+    </div>
+    © 2026 손정숙 디지털세상
+  </div>
+</footer>
+
+<div class="mobile-bar"><a href="tel:010-4424-0974">☎ 전화하기</a><a href='/contact'>✉️ 강의 문의</a></div>
+
+
+
+<script>
+var QZ=[{"t":"basic","q":"휴대폰 화면의 글자를 크게 하려면 어느 앱으로 들어가야 할까요?","a":["⚙️ 설정 (톱니바퀴)","🖼️ 갤러리","📷 카메라"],"c":0,"e":"설정 › 디스플레이 › 글자 크기와 스타일에서 동그라미를 오른쪽으로 밀면 글자가 커져요.","l":"font"},{"t":"basic","q":"지금 보이는 화면을 사진으로 저장(캡처)하려면 어떻게 누를까요?","a":["전원 버튼 + 볼륨 아래 버튼을 동시에 짧게","전원 버튼만 길게","볼륨 위 버튼을 두 번"],"c":0,"e":"두 버튼을 “톡” 하고 함께 짧게 눌러요. 길게 누르면 전원 끄기 메뉴가 나와요.","l":"capture"},{"t":"basic","q":"캡처한 화면 사진은 어디에서 다시 볼 수 있을까요?","a":["갤러리 앱의 스크린샷 앨범","문자 앱","전화 앱"],"c":0,"e":"캡처한 사진은 갤러리 앱의 ‘스크린샷’ 앨범에 모여 있어요.","l":"capture"},{"t":"basic","ox":1,"q":"와이파이 비밀번호는 영어 대문자와 소문자를 구분하지 않아도 된다.","a":["⭕ 맞아요","❌ 아니에요"],"c":1,"e":"대문자·소문자를 구분해요. 눈 모양 아이콘을 누르면 입력한 글자를 확인할 수 있어요.","l":"wifi"},{"t":"basic","q":"설정에서 메뉴를 못 찾겠을 때 가장 빠른 방법은 무엇일까요?","a":["설정 맨 위 🔍 돋보기에 찾는 말 쓰기","휴대폰을 껐다 켜기","처음 상태로 초기화하기"],"c":0,"e":"🔍 돋보기를 누르고 “글자 크기”처럼 찾는 말을 쓰면 바로 찾아 줘요.","l":"faq"},{"t":"basic","ox":1,"q":"설정을 이것저것 바꿔 보면 휴대폰이 고장 날 수 있다.","a":["⭕ 맞아요","❌ 아니에요"],"c":1,"e":"설정을 바꾸는 것만으로는 고장 나지 않아요. 바꾼 것은 같은 곳에서 되돌릴 수 있어요. 모르는 결제·설치 창만 조심하면 돼요.","l":"faq"},{"t":"kakao","q":"카톡으로 사진 여러 장을 보낼 때, 글 쓰는 칸 왼쪽의 어떤 버튼을 누를까요?","a":["➕ 더하기 버튼","🎤 마이크 버튼","☎ 전화 버튼"],"c":0,"e":"+ 버튼 › 앨범을 누르고 보낼 사진을 하나씩 체크한 뒤 전송을 눌러요.","l":"kakaophotos"},{"t":"kakao","q":"사진을 고를 때 동그라미에 무엇이 붙으면 선택된 걸까요?","a":["숫자 (1, 2, 3…)","별 모양","하트 모양"],"c":0,"e":"누른 순서대로 숫자가 붙어요. 숫자가 보이면 선택된 거예요.","l":"kakaophotos"},{"t":"kakao","q":"카톡 글씨만 크게 하고 싶어요. 카톡 설정(톱니바퀴)에서 어느 메뉴로 갈까요?","a":["화면","친구","알림"],"c":0,"e":"카카오톡 ⋯ 더보기 › 톱니바퀴 설정 › 화면 › 글자크기에서 골라요.","l":"kakaofont"},{"t":"kakao","q":"갤러리에서 사진을 지우면 먼저 어디로 갈까요?","a":["🗑️ 휴지통","바로 영원히 사라져요","카카오톡"],"c":0,"e":"먼저 휴지통으로 옮겨져요. 잘못 지웠으면 갤러리 ≡ 메뉴 › 휴지통에서 복원할 수 있어요.","l":"trash"},{"t":"kakao","q":"휴지통에 들어간 사진은 며칠이 지나면 저절로 완전히 지워질까요?","a":["30일","3일","1년"],"c":0,"e":"30일이 지나면 저절로 지워져요. 그 전에는 되살릴 수 있어요.","l":"trash"},{"t":"kakao","ox":1,"q":"휴지통에서 ‘비우기’를 누른 사진도 나중에 되살릴 수 있다.","a":["⭕ 맞아요","❌ 아니에요"],"c":1,"e":"‘비우기’는 되돌릴 수 없어요. 누르기 전에 한 번 더 확인하세요.","l":"trash"},{"t":"life","q":"식당 메뉴판의 QR코드는 어떤 앱으로 열 수 있을까요?","a":["📷 카메라","🧮 계산기","⏰ 시계"],"c":0,"e":"카메라로 QR코드를 비추고, 화면에 뜬 노란 글씨나 주소를 누르면 열려요.","l":"qr"},{"t":"life","ox":1,"q":"QR코드를 열려면 사진을 꼭 찍어야 한다.","a":["⭕ 맞아요","❌ 아니에요"],"c":1,"e":"찍지 않아도 돼요. 카메라로 비추기만 하면 돼요.","l":"qr"},{"t":"life","q":"길거리 전단지에 붙은 모르는 QR코드는 어떻게 할까요?","a":["조심해요 (함부로 열지 않기)","무조건 열어 봐요","친구에게 보내 줘요"],"c":0,"e":"모르는 곳의 QR코드는 가짜 사이트로 연결될 수 있어요. 조심하세요.","l":"qr"},{"t":"life","q":"네이버 지도에서 가고 싶은 곳을 찾은 뒤 먼저 누르는 단추는?","a":["도착","출발","저장"],"c":0,"e":"도착을 누르면 출발은 ‘내 위치’로 자동으로 정해져요. 그다음 대중교통·자동차·도보를 골라요.","l":"map"},{"t":"life","q":"키오스크에서 가게 안에서 먹고 갈 때는 무엇을 고를까요?","a":["매장","포장","배달"],"c":0,"e":"먹고 가면 ‘매장’, 가져가면 ‘포장’이에요.","l":"kiosk"},{"t":"life","q":"키오스크에서 잘못 눌렀어요. 어떻게 할까요?","a":["‘이전’이나 ‘처음으로’를 눌러요","기계 전원을 꺼요","그냥 결제해요"],"c":0,"e":"이전·처음으로를 누르면 돼요. 뒤에 줄이 있어도 괜찮아요. 천천히 해도 돼요.","l":"kiosk"},{"t":"ai","q":"ChatGPT 앱을 설치할 때 꼭 확인할 ‘만든 곳’은 어디일까요?","a":["OpenAI","아무 곳이나 괜찮아요","이름만 비슷하면 돼요"],"c":0,"e":"이름이 비슷한 가짜 앱이 많아요. 만든 곳이 OpenAI인지 꼭 확인하세요.","l":"gptvoice"},{"t":"ai","q":"타자가 어려울 때 ChatGPT에 말로 물어보려면 어떤 버튼을 누를까요?","a":["🎤 마이크","📷 카메라","🗑️ 휴지통"],"c":0,"e":"🎤 마이크를 누르고 평소 말하듯 질문하면 글자로 바뀌어요.","l":"gptvoice"},{"t":"ai","q":"AI에게 절대 말하면 안 되는 것은 무엇일까요?","a":["주민번호·계좌번호·비밀번호","오늘 저녁 반찬 고민","가까운 나들이 장소"],"c":0,"e":"개인정보는 AI에게 넣지 않는 것이 원칙이에요.","l":"gptvoice"},{"t":"ai","q":"AI에게 좋은 답을 받으려면 어떻게 물어보면 좋을까요?","a":["누구에게·무엇을·몇 줄로·어떤 느낌으로 자세히","한 단어만 짧게","아무 말 없이 기다리기"],"c":0,"e":"예: “칠순 친구에게 보낼 생일 문자를 따뜻하게 3줄로 써 줘.”","l":"gptmsg"},{"t":"ai","ox":1,"q":"AI가 알려 준 약·건강 정보는 그대로 믿어도 된다.","a":["⭕ 맞아요","❌ 아니에요"],"c":1,"e":"AI는 그럴듯하게 틀릴 때가 있어요. 약·건강·돈은 꼭 약사·의사·기관에 다시 확인하세요.","l":"gptphoto"},{"t":"ai","q":"ChatGPT에 사진을 보여 주고 물어보려면 입력칸 왼쪽의 어떤 버튼을 누를까요?","a":["➕ 더하기 버튼","🎤 마이크 버튼","↑ 보내기 버튼"],"c":0,"e":"+ 버튼 › 카메라나 사진을 고르고, 사진 아래에 질문을 써요.","l":"gptphoto"},{"t":"safe","q":"모르는 번호로 “택배 주소 불일치, 주소 수정 바랍니다 http://…” 문자가 왔어요.","a":["링크를 누르지 않아요","링크를 눌러 확인해요","답장을 보내요"],"c":0,"e":"택배 회사를 흉내 낸 사기 문자예요. 택배는 택배 회사 앱이나 판매처에서 직접 확인해요.","l":"scam"},{"t":"safe","q":"“엄마 나야, 폰이 깨져서 임시폰이야. 신분증 사진 보내 줘” 문자가 왔어요.","a":["원래 알던 자녀 번호로 직접 전화해 확인해요","얼른 사진을 보내 줘요","이 번호로 답장해서 물어봐요"],"c":0,"e":"가족을 사칭하는 대표적인 수법이에요. 신분증·카드 번호는 절대 보내지 마세요.","l":"scam"},{"t":"safe","q":"수상한 링크를 이미 눌렀거나 돈을 보냈다면 어디에 먼저 신고할까요?","a":["112 (경찰)","119 (소방)","114 (안내)"],"c":0,"e":"바로 112에 신고하고, 거래 은행 고객센터에 지급정지를 요청해요.","l":"scam"},{"t":"safe","q":"이 문자가 사기인지 궁금할 때 물어볼 수 있는 상담 번호는?","a":["118 (한국인터넷진흥원)","120","1330"],"c":0,"e":"118에 전화하면 수상한 문자·인터넷 피해를 상담해 줘요.","l":"scam"},{"t":"safe","q":"휴대폰을 잃어버리기 전에 미리 켜 두면 좋은 기능은?","a":["내 디바이스 찾기","절전 모드","비행기 탑승 모드"],"c":0,"e":"설정 › 보안 및 개인정보 보호 › 분실 디바이스 보호 › 내 디바이스 찾기를 켜 두세요.","l":"findmy"},{"t":"safe","ox":1,"q":"저장된 친구가 “내일 10시에 복지관 앞에서 만나자” 문자를 보냈어요. 링크도, 돈 이야기도 없어요. 안심해도 될까요?","a":["⭕ 괜찮아요","❌ 위험해요"],"c":0,"e":"아는 사람이 보냈고, 링크도 돈·개인정보 요구도 없어요. 이런 문자는 안심해도 돼요.","l":"scam"}];
+var TOPICS=[{"k":"basic","n":"스마트폰 기본","i":"📱","bg":"#e3f1fb","d":"글자 크게, 화면 캡처, 와이파이"},{"k":"kakao","n":"카톡·사진","i":"💬","bg":"#fff3cf","d":"사진 보내기, 카톡 글씨, 휴지통"},{"k":"life","n":"생활 앱","i":"🗺️","bg":"#e3f5ec","d":"QR코드, 네이버 지도, 키오스크"},{"k":"ai","n":"AI 첫걸음","i":"✨","bg":"#efe8fb","d":"ChatGPT 말로 묻기, 사진으로 묻기"},{"k":"safe","n":"디지털 안전","i":"🛡️","bg":"#fdeaea","d":"사기 문자, 112·118, 분실 대비"}];
+var LT={"font":"글자를 크게 보기","capture":"화면 캡처하기","wifi":"와이파이 연결하기","faq":"자주 묻는 질문","kakaophotos":"카톡으로 사진 여러 장 보내기","kakaofont":"카톡 글자만 크게 하기","trash":"사진 정리·되살리기","qr":"QR코드 카메라로 열기","map":"네이버 지도로 길 찾기","kiosk":"키오스크로 주문하기","gptvoice":"ChatGPT에게 말로 물어보기","gptmsg":"AI로 축하·안부 문자 만들기","gptphoto":"사진 보여 주고 AI에게 묻기","scam":"수상한 문자를 받았을 때","findmy":"내 디바이스 찾기 켜 두기"};
+document.addEventListener('DOMContentLoaded',function(){
+var app=document.getElementById('qzApp'),KEY='sjQuizBest',best={};try{best=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+var cur=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.9;speechSynthesis.speak(u)}catch(e){}}
+function top(){var y=document.getElementById('quiz').getBoundingClientRect().top+scrollY-90;scrollTo({top:y,behavior:'smooth'})}
+function home(){try{speechSynthesis.cancel()}catch(e){}
+ var h='<div class="qz-topics">';
+ TOPICS.forEach(function(t){var b=best[t.k];h+='<button class="qz-topic" data-k="'+t.k+'"><span class="ic" style="background:'+t.bg+'">'+t.i+'</span><span><b>'+t.n+'</b><small>'+t.d+'</small>'+(b!=null?'<span class="best">🏅 최고 '+b+' / 6</span>':'<small>문제 6개</small>')+'</span></button>'});
+ h+='<button class="qz-topic mix" data-k="mix"><span class="ic" style="background:#fff">🎲</span><span><b>섞어서 10문제</b><small>여러 주제에서 골고루 나와요</small>'+(best.mix!=null?'<span class="best">🏅 최고 '+best.mix+' / 10</span>':'')+'</span></button></div>';
+ var n=TOPICS.filter(function(t){return best[t.k]===6}).length;
+ h+='<div class="qz-stamps"><b>🎖️ 만점 도장</b>'+TOPICS.map(function(t){return '<span class="st'+(best[t.k]===6?' on':'')+'" title="'+t.n+'">'+t.i+'</span>'}).join('')+'<span>'+n+' / 5개 모았어요'+(n===5?' 🎉 모두 만점!':'')+'</span></div>';
+ h+='<p class="qz-note">점수와 도장은 이 휴대폰에만 기억돼요. 이름이나 연락처는 묻지 않아요.</p>';
+ app.innerHTML=h;
+ app.querySelectorAll('.qz-topic').forEach(function(b){b.onclick=function(){start(b.dataset.k)}});
+}
+function start(k){var list=k==='mix'?shuffle(QZ).slice(0,10):shuffle(QZ.filter(function(q){return q.t===k}));
+ cur={k:k,name:k==='mix'?'🎲 섞어서 10문제':TOPICS.filter(function(t){return t.k===k})[0].i+' '+TOPICS.filter(function(t){return t.k===k})[0].n,list:list,i:0,score:0,miss:[]};show();top()}
+function show(){var q=cur.list[cur.i],n=cur.list.length;
+ var order=q.ox?[0,1]:shuffle(q.a.map(function(_,i){return i}));
+ var h='<div class="qz-card"><div class="qz-top"><span>'+cur.name+'</span><span>'+(cur.i+1)+' / '+n+'</span></div><div class="qz-bar"><i style="width:'+(cur.i/n*100)+'%"></i></div>';
+ h+='<p class="qz-q">Q'+(cur.i+1)+'. '+esc(q.q)+'</p><button class="qz-say" type="button">🔊 읽어 주기</button>';
+ h+='<div class="qz-opts'+(q.ox?' ox':'')+'">'+order.map(function(oi,j){return '<button class="qz-opt" data-i="'+oi+'">'+(q.ox?'':'<span class="n">'+(j+1)+'</span>')+'<span>'+esc(q.a[oi])+'</span></button>'}).join('')+'</div><div id="qzFb"></div></div>';
+ app.innerHTML=h;
+ app.querySelector('.qz-say').onclick=function(){say(q.q+'. '+order.map(function(oi,j){return (q.ox?'':(j+1)+'번, ')+q.a[oi].replace(/[^\uAC00-\uD7A3\w\s·,.()\/+-]/g,'')}).join('. '))};
+ app.querySelectorAll('.qz-opt').forEach(function(b){b.onclick=function(){answer(+b.dataset.i)}});
+}
+function answer(pick){var q=cur.list[cur.i],ok=pick===q.c;if(ok)cur.score++;else cur.miss.push(q);
+ app.querySelectorAll('.qz-opt').forEach(function(b){var i=+b.dataset.i;b.disabled=true;if(i===q.c)b.classList.add('right');else if(i===pick)b.classList.add('wrong');else b.classList.add('dim')});
+ var last=cur.i===cur.list.length-1;
+ document.getElementById('qzFb').innerHTML='<div class="qz-fb '+(ok?'ok':'no')+'"><b class="h">'+(ok?'⭕ 맞았어요! 잘하셨어요':'💡 아쉬워요. 정답은 “'+esc(q.a[q.c].replace(/^[^\uAC00-\uD7A3A-Za-z0-9]+/,''))+'”')+'</b>'+esc(q.e)+'<br><a href="/learn#'+q.l+'" target="_blank" rel="noopener">📚 ‘'+LT[q.l]+'’ 따라 해 보기 →</a></div><button class="qz-next" type="button">'+(last?'🏁 결과 보기':'다음 문제 →')+'</button>';
+ app.querySelector('.qz-next').onclick=function(){if(last)result();else{cur.i++;show();top()}};
+ app.querySelector('.qz-next').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function result(){var n=cur.list.length,s=cur.score,r=s/n;
+ if(best[cur.k]==null||s>best[cur.k]){best[cur.k]=s;try{localStorage.setItem(KEY,JSON.stringify(best))}catch(e){}}
+ var face=r===1?'🏆':r>=0.7?'🌟':r>=0.4?'🌱':'🤗',msg=r===1?'만점이에요! 정말 대단하세요':r>=0.7?'참 잘하셨어요!':r>=0.4?'좋아요, 조금만 더 해 봐요':'괜찮아요, 배우는 중이니까요';
+ var h='<div class="qz-card qz-res"><div class="big">'+face+'</div><h2>'+msg+'</h2><div class="score">'+s+' / '+n+'</div><p>'+cur.name+'</p>';
+ if(cur.miss.length){h+='<div class="qz-miss"><b>📝 다시 보면 좋은 것</b><ul>'+cur.miss.map(function(q){return '<li>'+esc(q.q)+'<br><a href="/learn#'+q.l+'" target="_blank" rel="noopener">📚 '+LT[q.l]+' 따라 해 보기 →</a></li>'}).join('')+'</ul></div>'}
+ h+='<div class="qz-btns"><button class="pri" data-a="again">🔁 다시 풀기</button><button data-a="home">📋 다른 주제 고르기</button><button data-a="share">📤 가족에게 자랑하기</button></div></div>';
+ app.innerHTML=h;top();
+ app.querySelector('[data-a=again]').onclick=function(){start(cur.k)};
+ app.querySelector('[data-a=home]').onclick=function(){home();top()};
+ app.querySelector('[data-a=share]').onclick=function(){var t='스마트폰 퀴즈 '+cur.name.replace(/^\S+ /,'')+'에서 '+n+'문제 중 '+s+'개 맞혔어요! 같이 풀어 봐요';if(navigator.share){navigator.share({title:'스마트폰 퀴즈',text:t,url:'https://sonjs.com/quiz'}).catch(function(){})}else{try{navigator.clipboard.writeText(t+' https://sonjs.com/quiz');alert('글을 복사했어요. 카톡 입력칸을 길게 눌러 붙여넣기 하세요.')}catch(e){}}};
+}
+home();
+});
+</script>
+</body>
+</html>
