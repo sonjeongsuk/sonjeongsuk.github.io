@@ -533,3 +533,11 @@ html.big .bigtoggle{background:var(--coral)}
 
 /* 북인사이트 메뉴 아이콘 (2026-12-09) */
 .menu a[href*="books"] .i::before{content:"📖";font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center}
+
+/* 배움 놀이터 메뉴 추가 (2026-12-14): 메뉴 7개가 한 줄에 들어가도록 */
+.menu a[href*="game"] .i::before{content:"🎮";font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center}
+@media (min-width:1340px){header .wrap.nav{max-width:1300px}}
+@media (min-width:1500px){header .wrap.nav{max-width:1420px}}
+@media (max-width:1499px){.cta-top .btn.line{display:none}}
+@media (max-width:1339px){.menu .i{display:none}}
+@media (max-width:1100px){.menu a{padding:7px 5px}}
