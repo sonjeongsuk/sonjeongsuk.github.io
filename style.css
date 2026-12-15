@@ -243,7 +243,7 @@ footer a{color:#fff}
   .mobile-bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:40;box-shadow:0 -4px 20px rgba(0,0,0,.15)}
   .mobile-bar a{text-align:center;padding:17px 0;font-size:19px;font-weight:800;text-decoration:none;color:#fff}
   .mobile-bar a:first-child{background:var(--green)}
-  .mobile-bar a:last-child{background:var(--coral)}
+  .mobile-bar a:last-of-type{background:var(--coral)}
 }
 @media (max-width:480px){
   .weeks,.files{grid-template-columns:1fr}
@@ -541,3 +541,11 @@ html.big .bigtoggle{background:var(--coral)}
 @media (max-width:1499px){.cta-top .btn.line{display:none}}
 @media (max-width:1339px){.menu .i{display:none}}
 @media (max-width:1100px){.menu a{padding:7px 5px}}
+
+
+/* 큰 글씨 단추: 휴대폰에서는 아래 막대 안으로 넣어 본문(스피커 단추 등)을 가리지 않게 (2026-12-15) */
+@media (max-width:860px){
+  .mobile-bar.has-big{grid-template-columns:1fr 1fr 92px}
+  .mobile-bar .bigtoggle{position:static;right:auto;bottom:auto;width:auto;border-radius:0;box-shadow:none;padding:6px 8px;font-size:16px;line-height:1.25;white-space:normal;word-break:keep-all;background:var(--navy)}
+  html.big .mobile-bar .bigtoggle{background:#5b3cc4}
+}

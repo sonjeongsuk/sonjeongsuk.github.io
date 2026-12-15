@@ -9,6 +9,10 @@
     function sb(){ var on=h.classList.contains('big'); b.textContent=on?'가 보통 글씨':'가+ 큰 글씨'; b.setAttribute('aria-pressed',on?'true':'false'); }
     sb(); b.onclick=function(){ h.classList.toggle('big'); try{localStorage.setItem('bigText',h.classList.contains('big')?'1':'0');}catch(e){} sb(); };
     document.body.appendChild(b);
+    // 휴대폰 화면(아래 막대가 보일 때)에서는 단추를 아래 막대 안으로 옮겨 본문을 가리지 않게 함
+    var mbar=document.querySelector('.mobile-bar'), mq=window.matchMedia?window.matchMedia('(max-width:860px)'):null;
+    function place(){ if(mbar && mq && mq.matches){ if(b.parentNode!==mbar){ mbar.appendChild(b); mbar.classList.add('has-big'); } } else if(b.parentNode!==document.body){ document.body.appendChild(b); if(mbar) mbar.classList.remove('has-big'); } }
+    place(); if(mq){ if(mq.addEventListener) mq.addEventListener('change',place); else if(mq.addListener) mq.addListener(place); }
 
     // 따라 하기 '해 봤어요'
     var KEY='learnDone', done={};
