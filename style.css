@@ -617,3 +617,9 @@ html.lb-on{overflow:hidden}
 .lb-p{left:10px}.lb-n{right:10px}
 .lb-tip{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#cfd6df;font-size:15px;margin:0}
 .live-gal a{cursor:zoom-in}
+
+/* 회차별 배운 내용 (2026-12-18) */
+.learned{margin:14px 0 4px;padding:14px 16px;background:#fff8e6;border:2px solid #f2c14e;border-radius:14px}
+.learned b{display:block;font-size:19px;color:#8a4b00;margin-bottom:6px}
+.learned ol{margin:0;padding-left:24px}
+.learned li{font-size:18px;line-height:1.6;color:#2b2b2b}
