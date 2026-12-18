@@ -50,7 +50,8 @@
   <div class="sub-hero"><div class="wrap">
     <div class="crumb"><a href='/'>홈</a> › 강의 소식</div>
     <h1>강의 소식</h1>
-    <p>손정숙 강사가 그동안 어디서, 어떤 수업을 했는지 모았어요.</p>
+    <p>손정숙 강사가 지금 하고 있는 수업과, 그동안 어디서 어떤 수업을 했는지 모았어요.</p>
+    <div class="chips"><span>찾아간 기관·마을 4곳</span><span>회기·정규 수업 36회+</span><span>주제 특강 3가지</span></div>
     
   </div></div>
   <section>
@@ -63,7 +64,24 @@
       </div>
       <div class="feed">
 
-        <article class="post" data-cat="org"><div class="thumb" style="background:#e9f3ff">🧠</div><div><div class="when">2026년 11월 · 청주상당구치매안심센터<span style="display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:#eceef2;color:#5b6170;font-size:.85em;font-weight:700;vertical-align:1px">종료</span></div><h3>‘건강ON교실’ 강사</h3><p>어르신들과 함께한 ‘기억담기’ 회기 수업(총 8회). 회기마다 20문제로 된 두뇌 활동을 함께 풀며 기억력과 집중력을 깨웠어요.</p><div class="tags"><span>치매 예방</span><span>두뇌 활동</span><span>어르신</span></div></div></article>
+      <article class="live live-page post-live" data-cat="org" id="live-sugok">
+        <div class="live-photo"><img src="/news-sugok1.jpg" alt="수곡1리 경로당 스마트폰·키오스크 활용교실 현수막" loading="lazy" width="1400" height="684"><span class="live-badge"><i></i><b class="lv-state">지금 수업 중</b></span></div>
+        <div class="live-body">
+          <div class="when">2026년 12월 · 가덕면 수곡1리 경로당 · 찾아가는 문화복지</div>
+          <h3>「스마트폰·키오스크 활용교실」</h3>
+          <p>가덕면 기초생활거점조성(2단계) 사업으로 마을 경로당에 찾아가 어르신들과 스마트폰과 키오스크(무인 주문기) 쓰는 법을 함께 익히고 있어요.</p>
+          <ol class="steps">
+            <li data-d="2026-12-10"><b>1회</b><span>12.10 (목)</span></li>
+            <li data-d="2026-12-11"><b>2회</b><span>12.11 (금)</span></li>
+            <li data-d="2026-12-18"><b>3회</b><span>12.18 (금)</span></li>
+            <li data-d="2026-12-24"><b>4회</b><span>12.24 (목)</span></li>
+          </ol>
+          <div class="chips-s"><span>#스마트폰 활용</span><span>#키오스크 연습</span><span>#경로당 어르신</span><span>#찾아가는 수업</span></div>
+          <p class="org">주관 청주시활성화재단 · 주최 가덕면기초생활거점조성사업 주민위원회 · 시행 우리누리</p>
+        </div>
+      </article>
+
+        <article class="post" data-cat="org"><div class="thumb photo"><img src="/news-memory8.jpg" alt="치매안심센터 기억담기 수업 모습(얼굴 가림)" loading="lazy" width="1000" height="750"></div><div><div class="when">2026년 11월 · 청주상당구치매안심센터<span style="display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:#eceef2;color:#5b6170;font-size:.85em;font-weight:700;vertical-align:1px">종료</span></div><h3>‘건강ON교실’ 강사</h3><p>어르신들과 함께한 ‘기억담기’ 회기 수업(총 8회). 회기마다 20문제로 된 두뇌 활동을 함께 풀며 기억력과 집중력을 깨웠어요.</p><div class="tags"><span>치매 예방</span><span>두뇌 활동</span><span>어르신</span></div></div></article>
 
         <article class="post" data-cat="org"><div class="thumb" style="background:#e3f5ec">🤝</div><div><div class="when">2026년 7월~10월 · 청주시 복지관<span style="display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:#eceef2;color:#5b6170;font-size:.85em;font-weight:700;vertical-align:1px">종료</span></div><h3>ICT 해피에이징 서포터즈 보조강사</h3><p>시니어 스마트폰 활용 12회기 과정에서 보조강사로 수강생 한 분 한 분의 실습을 도왔어요.</p><ol><li>스마트폰과 친해지기, 화면 조작</li><li>기본 설정과 관리</li><li>기본 앱 활용</li><li>카메라와 갤러리</li><li>구글 계정과 구글 킵</li><li>지도와 교통 앱</li><li>생활정보 앱</li><li>카카오톡으로 소통하기</li><li>유튜브와 생활 콘텐츠</li><li>키오스크와 생활 디지털 서비스</li><li>디지털 범죄 예방</li></ol><div class="tags"><span>시니어</span><span>스마트폰 기초</span><span>보조강사</span></div></div></article>
 
@@ -102,8 +120,15 @@
 <script>
 document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('on',x===b)});
-  var f=b.dataset.f;document.querySelectorAll('.post').forEach(function(p){p.style.display=(f==='all'||p.dataset.cat===f)?'':'none'});
+  var f=b.dataset.f;document.querySelectorAll('.post,.post-live').forEach(function(p){p.style.display=(f==='all'||p.dataset.cat===f)?'':'none'});
 })});
+</script>
+
+<script>
+(function(){var t=new Date();var d=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+document.querySelectorAll('.live').forEach(function(card){var last='';card.querySelectorAll('.steps li').forEach(function(li){var x=li.dataset.d;last=x;var s=document.createElement('em');
+if(x<d){li.className='done';s.textContent='마침';}else if(x===d){li.className='today';s.textContent='오늘';}else{li.className='next';s.textContent='예정';}li.appendChild(s);});
+if(last&&d>last){card.classList.add('ended');var b=card.querySelector('.lv-state');if(b)b.textContent='수업 종료';}});})();
 </script>
 </body>
 </html>
