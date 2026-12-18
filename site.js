@@ -14,6 +14,26 @@
     function place(){ if(mbar && mq && mq.matches){ if(b.parentNode!==mbar){ mbar.appendChild(b); mbar.classList.add('has-big'); } } else if(b.parentNode!==document.body){ document.body.appendChild(b); if(mbar) mbar.classList.remove('has-big'); } }
     place(); if(mq){ if(mq.addEventListener) mq.addEventListener('change',place); else if(mq.addListener) mq.addListener(place); }
 
+  // 사진 모음 넘겨보기 (2026-12-18): .live-gal 사진을 누르면 크게 열리고 좌우로 넘겨 볼 수 있어요
+  (function(){
+    var gals=[].slice.call(document.querySelectorAll('.live-gal')); if(!gals.length) return;
+    var box=document.createElement('div'); box.className='lb'; box.setAttribute('role','dialog'); box.setAttribute('aria-label','사진 크게 보기'); box.hidden=true;
+    box.innerHTML='<button type="button" class="lb-x" aria-label="닫기">✕ 닫기</button><div class="lb-cnt"></div><img class="lb-img" alt=""><p class="lb-cap"></p><button type="button" class="lb-p" aria-label="이전 사진">‹</button><button type="button" class="lb-n" aria-label="다음 사진">›</button><p class="lb-tip">옆으로 밀거나 ‹ › 를 눌러 넘겨 보세요</p>';
+    document.body.appendChild(box);
+    var img=box.querySelector('.lb-img'), cap=box.querySelector('.lb-cap'), cnt=box.querySelector('.lb-cnt'), list=[], i=0;
+    function show(k){ i=(k+list.length)%list.length; var a=list[i]; img.src=a.getAttribute('href'); var im=a.querySelector('img'); img.alt=im?im.alt:''; cap.textContent=img.alt; cnt.textContent=(i+1)+' / '+list.length; var nx=new Image(); nx.src=list[(i+1)%list.length].getAttribute('href'); }
+    function open(g,k){ list=[].slice.call(g.querySelectorAll('a')); box.hidden=false; document.documentElement.classList.add('lb-on'); show(k); }
+    function close(){ box.hidden=true; document.documentElement.classList.remove('lb-on'); img.src=''; }
+    gals.forEach(function(g){ [].slice.call(g.querySelectorAll('a')).forEach(function(a,k){ a.addEventListener('click',function(e){ e.preventDefault(); open(g,k); }); }); });
+    box.querySelector('.lb-x').onclick=close; box.querySelector('.lb-p').onclick=function(e){e.stopPropagation();show(i-1)}; box.querySelector('.lb-n').onclick=function(e){e.stopPropagation();show(i+1)};
+    img.onclick=function(e){e.stopPropagation();show(i+1)};
+    box.addEventListener('click',function(e){ if(e.target===box) close(); });
+    document.addEventListener('keydown',function(e){ if(box.hidden) return; if(e.key==='Escape') close(); else if(e.key==='ArrowLeft') show(i-1); else if(e.key==='ArrowRight') show(i+1); });
+    var sx=null; box.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
+    box.addEventListener('touchend',function(e){ if(sx===null) return; var dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>40) show(dx<0?i+1:i-1); });
+  })();
+
+
     // 따라 하기 '해 봤어요'
     var KEY='learnDone', done={};
     try{ done=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){}
