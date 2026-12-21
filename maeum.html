@@ -117,7 +117,7 @@ p.ms-tip{font-size:17px;color:#7a5a3a;background:#fff3e6;border-radius:14px;padd
 .ms-cell.pop{animation:msStamp .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes msStamp{0%{transform:scale(2.4) rotate(-30deg);opacity:0}100%{transform:scale(1) rotate(-10deg);opacity:1}}
 .ms-mission{background:linear-gradient(135deg,#fff7ea,#fdebe2);border-radius:24px;padding:20px;border:2px solid #f3d9c2}
-.ms-mission .lb{font-weight:900;color:#c4561c;font-size:16px}
+.ms-mission .ms-lb{font-weight:900;color:#c4561c;font-size:16px}
 .ms-mission h3{font-family:var(--serif);font-size:28px;margin:2px 0 4px;color:#3b2a1a}
 .ms-mission .cq{font-family:var(--serif);font-size:20px;color:#6a4a2a;margin:0 0 12px;line-height:1.6}
 .ms-mission .ms-steps li{font-size:19px}
@@ -152,7 +152,7 @@ p.ms-tip{font-size:17px;color:#7a5a3a;background:#fff3e6;border-radius:14px;padd
 .ms-show .top{display:flex;align-items:center;gap:10px;padding:14px 18px;font-size:18px;color:#e9cfa8;font-weight:800}
 .ms-show .top button{margin-left:auto;background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:14px;padding:10px 16px;font-size:18px;cursor:pointer;font-family:inherit}
 .ms-slide{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 6vw;overflow:auto}
-.ms-slide .lb{font-size:clamp(18px,2.2vw,26px);color:#f5b041;font-weight:900;margin-bottom:18px;letter-spacing:1px}
+.ms-slide .ms-lb{font-size:clamp(18px,2.2vw,26px);color:#f5b041;font-weight:900;margin-bottom:18px;letter-spacing:1px}
 .ms-slide .tt{font-family:var(--serif);font-size:clamp(34px,5.6vw,76px);line-height:1.35;font-weight:700;word-break:keep-all}
 .ms-slide .tx{font-family:var(--serif);font-size:clamp(28px,4vw,54px);line-height:1.6;font-weight:700;word-break:keep-all;max-width:1200px}
 .ms-slide .sm{font-size:clamp(18px,2vw,26px);color:#e9cfa8;margin-top:18px;line-height:1.5}
@@ -322,7 +322,7 @@ function renderChal(popN){var c=cnt(),nx=nextN();$('#msCnt').innerHTML=c+'<small
  $('#msMsg').textContent=c===0?'오늘 1편부터 시작해 보세요. 하루 한 편이면 충분해요.':c<20?'잘하고 있어요! 다음은 '+nx+'편이에요. 쉬어도 괜찮아요, 다시 이어서 하면 돼요.':'20편 완주! 정말 대단하세요 🎉';
  var b='';for(var i=1;i<=20;i++)b+='<button type="button" class="ms-cell'+(S.st[i]?' done':i===nx?' next':'')+(popN===i?' pop':'')+'" data-n="'+i+'" title="'+(S.st[i]?S.st[i]+' 도장':i+'편')+'">'+i+'</button>';
  $('#msBoard').innerHTML=b;$$('#msBoard .ms-cell').forEach(function(x){x.onclick=function(){openEp(+x.dataset.n)}});
- var m=$('#msMission');if(nx){var e=D[nx-1];m.style.display='';m.innerHTML='<div class="lb">오늘의 미션 · '+nx+'일째</div><h3>'+esc(e.t)+'</h3><p class="cq">“'+esc(e.c)+'”</p><ol class="ms-steps" style="--pc:'+P(e).c+'">'+e.ss.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol><div class="ms-btns"><button type="button" class="ms-b g" data-ok>✅ 오늘 해냈어요 (도장 찍기)</button><button type="button" class="ms-b w" data-rd>📖 '+nx+'편 자세히 읽기</button></div>';
+ var m=$('#msMission');if(nx){var e=D[nx-1];m.style.display='';m.innerHTML='<div class="ms-lb">오늘의 미션 · '+nx+'일째</div><h3>'+esc(e.t)+'</h3><p class="cq">“'+esc(e.c)+'”</p><ol class="ms-steps" style="--pc:'+P(e).c+'">'+e.ss.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol><div class="ms-btns"><button type="button" class="ms-b g" data-ok>✅ 오늘 해냈어요 (도장 찍기)</button><button type="button" class="ms-b w" data-rd>📖 '+nx+'편 자세히 읽기</button></div>';
   $('[data-ok]',m).onclick=function(){stamp(nx)};$('[data-rd]',m).onclick=function(){openEp(nx)}}else m.style.display='none';
  $('#msCert').classList.toggle('on',c===20);
  $$('.ms-card').forEach(function(x){x.classList.toggle('done',!!S.st[+x.dataset.n])});
@@ -348,7 +348,7 @@ function openShow(n){var e=D[n-1];showSlides('오늘의 마음 산책 · '+n+'�
  {lb:e.sl,ol:e.ss},
  {lb:'내가 쓸 한 줄',tx:e.my,sm:'오늘도 수고하셨어요. 한 줄만 적어도 충분해요.'}])}
 function showSlides(title,sl){stopV();SL=sl;si=0;$('.top span',SW).textContent=title;SW.classList.add('on');document.body.style.overflow='hidden';drawS();try{if(SW.requestFullscreen&&window.innerWidth>900)SW.requestFullscreen()}catch(e){}}
-function drawS(){var s=SL[si],x='<div class="lb">'+esc(s.lb)+'</div>';if(s.tt)x+='<div class="tt">'+esc(s.tt)+'</div>';if(s.tx)x+='<div class="tx">'+esc(s.tx)+'</div>';if(s.vid)x+='<img class="th" src="'+thumb(s.vid)+'" alt=""><a class="vb" href="'+yurl(s.vid)+'" target="_blank" rel="noopener">▶ 영상 열기</a>';if(s.ol)x+='<ol>'+s.ol.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>';if(s.sm)x+='<div class="sm">'+esc(s.sm)+'</div>';
+function drawS(){var s=SL[si],x='<div class="ms-lb">'+esc(s.lb)+'</div>';if(s.tt)x+='<div class="tt">'+esc(s.tt)+'</div>';if(s.tx)x+='<div class="tx">'+esc(s.tx)+'</div>';if(s.vid)x+='<img class="th" src="'+thumb(s.vid)+'" alt=""><a class="vb" href="'+yurl(s.vid)+'" target="_blank" rel="noopener">▶ 영상 열기</a>';if(s.ol)x+='<ol>'+s.ol.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>';if(s.sm)x+='<div class="sm">'+esc(s.sm)+'</div>';
  $('.ms-slide',SW).innerHTML=x;$('[data-pv]',SW).disabled=si===0;$('[data-nx]',SW).textContent=si===SL.length-1?'끝 ✓':'다음 ▶';$('.dots',SW).innerHTML=SL.map(function(_,i){return '<i class="'+(i===si?'on':'')+'"></i>'}).join('')}
 function closeS(){SW.classList.remove('on');if(!SH.classList.contains('on'))document.body.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
 $('[data-pv]',SW).onclick=function(){if(si>0){si--;drawS()}};$('[data-nx]',SW).onclick=function(){if(si<SL.length-1){si++;drawS()}else closeS()};$('[data-cx]',SW).onclick=closeS;
