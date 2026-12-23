@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>청주 한 바퀴 파크골프 · 무료 파크골프 게임 | 손정숙 디지털세상</title>
+<meta name="description" content="휴대폰으로 즐기는 무료 파크골프 게임. 무심천에서 문의마을까지 9홀 파33, 혼자서도 네 명이서도 칠 수 있어요. 기본 자세와 규칙도 알려 드려요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="손정숙 디지털세상">
+<meta property="og:title" content="청주 한 바퀴 파크골프 | 손정숙 디지털세상">
+<meta property="og:description" content="설치 없이 바로 치는 9홀 파크골프. 휴대폰 한 대로 네 명까지!">
+<meta property="og:url" content="https://sonjs.com/parkgolf">
+<meta property="og:image" content="https://sonjs.com/pk-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sonjs.com/pk-og.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="/site.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/pk-hero.webp">
+<style>
+
+.pg-hero{position:relative;min-height:470px;display:flex;align-items:center;background:#cdeaff url(/pk-hero.webp) center right/cover no-repeat}
+.pg-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,253,240,.94) 0%,rgba(255,253,240,.75) 32%,rgba(255,253,240,0) 52%)}
+.pg-hero .wrap{position:relative;width:100%}
+.pg-in{max-width:440px;padding:36px 0}
+.pg-tag{display:inline-block;background:#1f8f4e;color:#fff;font-weight:800;font-size:17px;border-radius:999px;padding:6px 14px}
+.pg-hero h1{font-family:'Jua',Pretendard,sans-serif;font-weight:400;font-size:54px;line-height:1.12;margin:12px 0 8px;color:#175c36}
+.pg-hero p{font-size:21px;font-weight:700;line-height:1.55;margin:0 0 18px;color:#24303d;word-break:keep-all}
+.pg-a,.pk-b{display:inline-block;font:inherit;border:0;cursor:pointer;background:#e8590c;color:#fff;font-weight:900;font-size:21px;border-radius:16px;padding:14px 24px;text-decoration:none;box-shadow:0 5px 0 #a83f06}
+.pk-b.w{background:#fff;color:#175c36;box-shadow:0 5px 0 #c9d8cf;border:2px solid #c9d8cf}
+.pg-a:active,.pk-b:active{transform:translateY(3px);box-shadow:none}
+.pg-sec{padding:42px 0;background:#f3faee}.pg-sec.alt{background:#fff}
+.pg-w{max-width:860px}
+.pg-sec h2{font-family:'Jua',Pretendard,sans-serif;font-weight:400;font-size:34px;margin:0 0 8px;color:#175c36;text-align:center}
+.pg-lead{text-align:center;font-size:19px;color:#4c5661;margin:0 0 20px;word-break:keep-all}
+.pg-box{background:#fff;border:2px solid #d7ebcf;border-radius:26px;padding:22px;box-shadow:0 16px 40px -24px rgba(20,60,40,.5)}
+.pg-row{margin-bottom:18px}.pg-row>b{display:block;font-size:20px;margin-bottom:8px;color:#24303d}
+.pg-pick{display:flex;gap:8px}.pg-pick button{flex:1;font:inherit;font-size:20px;font-weight:800;padding:13px 4px;border-radius:14px;border:3px solid #d7e2da;background:#fff;color:#4c5661;cursor:pointer;white-space:nowrap}
+.pg-pick button[aria-pressed=true]{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+#pkBest{font-size:18px;color:#4c5661;margin:0 0 18px;min-height:28px;word-break:keep-all}
+.pg-go{display:flex;gap:12px;flex-wrap:wrap}.pg-go .pk-b{flex:1 1 220px;font-size:24px;padding:17px 12px}
+.pg-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.pg-steps li{background:#f8fbf4;border:2px solid #dcebd3;border-radius:20px;padding:16px 18px;font-size:18.5px;line-height:1.6;word-break:keep-all}
+.pg-steps b{display:block;font-size:21px;color:#175c36;margin-bottom:4px}
+.pg-tbw{overflow-x:auto}.pg-t{width:100%;border-collapse:collapse;font-size:18px;background:#fff}.pg-t th,.pg-t td{border:1px solid #d5e2d2;padding:10px 12px;text-align:left;word-break:keep-all;line-height:1.5}.pg-t th{background:#175c36;color:#fff}
+.pg-n{font-size:16.5px;color:#4c5661;line-height:1.65;margin:16px 0 0;word-break:keep-all}
+.pg-n a{color:#175c36}
+html.pk-lock,html.pk-lock body{overflow:hidden}
+#pk{position:fixed;inset:0;z-index:9999;background:#175c36;display:flex;flex-direction:column;height:100vh;height:100dvh;color:#24303d}
+#pk[hidden],#pkDlg[hidden]{display:none}
+.pk-hud{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:7px;max-width:760px;width:100%;margin:0 auto;box-sizing:border-box}
+.pk-hud div{background:#fff;border-radius:12px;text-align:center;padding:4px 2px}.pk-hud small{display:block;font-size:14px;font-weight:700;color:#5b6570}.pk-hud b{font-size:20px;font-weight:900;white-space:nowrap}
+#pkBox{position:relative;flex:1;min-height:0;overflow:hidden}
+#pkCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:crosshair}
+#pkPop{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%) scale(.5);opacity:0;pointer-events:none;color:#fff;font-family:'Jua',Pretendard,sans-serif;font-size:40px;line-height:1.2;text-align:center;border:4px solid #fff;border-radius:24px;padding:10px 26px;white-space:nowrap;transition:transform .25s,opacity .2s}
+#pkPop small{display:block;font-size:20px}#pkPop.on{transform:translate(-50%,-50%) scale(1);opacity:1}
+.pk-ctl{background:#fffdf4;padding:8px 10px 10px;border-radius:20px 20px 0 0}.pk-ctl>*{max-width:740px;margin-left:auto;margin-right:auto}
+#pkM{font-size:18px;font-weight:700;text-align:center;margin-top:0;margin-bottom:6px;min-height:27px;line-height:1.5;word-break:keep-all}
+.pk-bar{height:14px;background:#e4e9e0;border-radius:99px;overflow:hidden;margin-bottom:8px}.pk-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#39b56a,#ffd23d 65%,#ff5a2a)}
+.pk-keys{display:grid;grid-template-columns:1.2fr .85fr 1.4fr .85fr 1.2fr;gap:6px}.pk-keys button{font:inherit;white-space:nowrap;font-size:16px;font-weight:900;border:0;border-radius:14px;background:#e1f1e3;color:#175c36;padding:12px 0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.pk-keys #pkHit{background:#e8590c;color:#fff;font-size:22px}
+.pk-tl{display:flex;justify-content:center;gap:8px;margin-top:8px}.pk-tl button{font:inherit;font-size:16px;font-weight:800;border:0;background:#eceee6;color:#3f4852;border-radius:99px;padding:8px 16px;cursor:pointer}
+#pk button:focus-visible,.pg-box button:focus-visible{outline:4px solid #1e6fd6;outline-offset:2px}
+#pkDlg{position:absolute;inset:0;background:rgba(10,35,20,.6);display:flex;align-items:center;justify-content:center;padding:14px;z-index:3}
+.pk-in{background:#fffdf4;border-radius:26px;padding:22px 20px;max-width:520px;width:100%;box-sizing:border-box;max-height:100%;overflow:auto;text-align:center}
+.pk-in h3{font-family:'Jua',Pretendard,sans-serif;font-weight:400;font-size:32px;margin:8px 0;color:#175c36}.pk-in p{font-size:19px;line-height:1.55;margin:0 0 12px;word-break:keep-all}.pk-in .pk-big{font-size:23px;font-weight:900}
+.pk-chip{background:#e1f1e3;color:#175c36;font-weight:800;font-size:17px;border-radius:99px;padding:5px 14px}.pk-in .pk-rule{background:#eaf3ff;border-radius:16px;padding:12px 14px;font-size:18px}
+.pk-bs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;padding-bottom:6px}
+.pk-tw{overflow-x:auto}.pk-tb{border-collapse:collapse;width:100%;font-size:17px}.pk-tb th,.pk-tb td{border:1px solid #d5e2d2;padding:6px 3px;text-align:center;min-width:24px}.pk-tb th{background:#175c36;color:#fff}.pk-tb .u{color:#c92a2a;font-weight:900}.pk-tb .o{color:#1a62b8}
+@media(max-width:700px){.pg-hero{display:block;min-height:0;padding-top:min(68vw,400px);background-position:72% top;background-size:auto min(72vw,424px);background-color:#fffdf0}.pg-hero:before{background:linear-gradient(180deg,rgba(255,253,240,0) min(60vw,350px),#fffdf0 min(71vw,418px))}.pg-in{padding:0 0 26px}.pg-hero h1{font-size:42px}.pg-hero p{font-size:19px}.pg-sec h2{font-size:28px}.pg-box{padding:16px}.pk-hud b{font-size:17px}.pg-pick button{font-size:18px}}
+@media(max-height:620px){.pk-tl{margin-top:5px}.pk-tl button{padding:5px 14px}.pk-keys button{padding:8px 0}}
+@media(prefers-reduced-motion:reduce){#pkPop{transition:none}}
+
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class='logo' href='/'><span class="mark">📱</span><span><b>손정숙 디지털세상</b><small>청주 스마트폰·AI 교육</small></span></a>
+    <ul class="menu">
+      <li><a href='/courses'><span class="i" style="background:#e3f5ec">🎓</span>교육과정</a></li>
+      <li><a href='/learn'><span class="i" style="background:#fdeaea">📚</span>혼자 배우기</a></li>
+      <li><a class='on' href='/game'><span class="i" style="background:#e4f6d6">🎮</span>배움 놀이터</a></li>
+      <li><a href='/books'><span class="i" style="background:#fff3cf">📖</span>북인사이트</a></li>
+      <li><a href='/news'><span class="i" style="background:#fff0dd">📰</span>강의 소식</a></li>
+      <li><a href='/files'><span class="i" style="background:#efe8fb">📄</span>자료실</a></li>
+      <li><a href='/about'><span class="i" style="background:#e3f1fb">👩‍🏫</span>강사 소개</a></li>
+    </ul>
+    <div class="cta-top">
+      <a class="btn line" href="tel:010-4424-0974">☎ 전화</a>
+      <a class='btn green' href='/contact'>강의 문의</a>
+    </div>
+    <a class="admin-link" href="/admin" target="_blank" rel="nofollow noopener" title="관리자 게시판 (정숙님 계정으로만 열려요)">🔒 관리자</a>
+  </div>
+  <nav class="mnav"><a href='/'>🏠 홈</a><a href='/courses'>🎓 교육과정</a><a href='/learn'>📚 혼자 배우기</a><a class='on' href='/game'>🎮 배움 놀이터</a><a href='/books'>📖 북인사이트</a><a href='/news'>📰 강의 소식</a><a href='/files'>📄 자료실</a><a href='/about'>👩‍🏫 강사 소개</a><a href='/contact'>✉️ 강의 문의</a></nav>
+</header>
+
+<main>
+<section class="pg-hero"><div class="wrap"><div class="pg-in"><span class="pg-tag">⛳ 배움 놀이터 · 새 게임</span><h1>청주 한 바퀴<br>파크골프</h1><p>무심천에서 문의마을까지 9홀, 파 33.<br>손가락으로 끌었다 놓으면 공이 굴러가요.</p><a class="pg-a" href="#play">치러 가기</a></div></div></section>
+<section class="pg-sec" id="play"><div class="wrap pg-w"><h2>몇 명이 칠까요?</h2><p class="pg-lead">설치도 가입도 없어요. 휴대폰 한 대로 네 명까지 번갈아 칠 수 있어요.</p>
+<div class="pg-box"><div class="pg-row"><b>사람 수</b><div class="pg-pick" data-pk="n" role="group" aria-label="사람 수"><button type="button" data-v="1" aria-pressed="true">1명</button><button type="button" data-v="2" aria-pressed="false">2명</button><button type="button" data-v="3" aria-pressed="false">3명</button><button type="button" data-v="4" aria-pressed="false">4명</button></div></div>
+<div class="pg-row"><b>난이도</b><div class="pg-pick" data-pk="lv" role="group" aria-label="난이도"><button type="button" data-v="e" aria-pressed="true">쉬움</button><button type="button" data-v="n" aria-pressed="false">보통</button><button type="button" data-v="h" aria-pressed="false">어려움</button></div></div>
+<p id="pkBest"></p><div class="pg-go"><button type="button" class="pk-b" id="pkGo">9홀 시작</button><button type="button" class="pk-b w" id="pkDr">연습 먼저 (3홀)</button></div></div>
+</div></section>
+<section class="pg-sec alt"><div class="wrap pg-w"><h2>이렇게 쳐요</h2><p class="pg-lead">새총 쏘듯이, 보내고 싶은 쪽의 반대로 끌어요.</p><ul class="pg-steps"><li><b>1. 끌기</b>화면에 손가락을 대고 깃발 반대쪽으로 끌어요. 길게 끌수록 멀리 가요.</li><li><b>2. 보기</b>점선 끝 동그라미가 공이 멈출 자리예요. 빨간색이면 물이나 경계 밖이에요.</li><li><b>3. 놓기</b>손가락을 떼면 공이 굴러가요. 끌기가 어려우면 아래 단추로 방향과 힘을 맞추고 '치기'를 눌러요.</li></ul></div></section>
+<section class="pg-sec"><div class="wrap pg-w"><h2>진짜 파크골프 자세 다섯 가지</h2><p class="pg-lead">오른손잡이 기준이에요. 왼손잡이는 좌우를 바꿔 주세요.</p><ul class="pg-steps"><li><b>채 쥐기</b>달걀을 쥐듯 가볍게 잡아요. 꽉 쥔 힘이 10이면 3~4 정도예요.</li><li><b>발 벌리기</b>어깨너비로 벌리고 두 발을 11자로 놓아요.</li><li><b>방향 맞추기</b>공과 깃발을 잇는 선을 그리고, 발끝을 그 선과 나란히 놓아요.</li><li><b>거리 맞추기</b>힘을 더 주지 말고 채를 뒤로 빼는 크기를 바꿔요.</li><li><b>굴려 넣기</b>손목은 쓰지 않고 어깨를 시계추처럼 흔들어요.</li></ul></div></section>
+<section class="pg-sec alt"><div class="wrap pg-w"><h2>알고 가면 좋은 규칙</h2><div class="pg-tbw"><table class="pg-t"><tr><th>무엇</th><th>규칙</th></tr><tr><td>9홀 구성</td><td>파3 네 개, 파4 네 개, 파5 한 개. 모두 33타</td></tr><tr><td>홀 길이</td><td>파3 40~60m, 파4 60~100m, 파5 100~150m</td></tr><tr><td>벌타</td><td>모두 2타예요. 경계 밖(OB)도 2타</td></tr><tr><td>채와 공</td><td>채 하나, 공 하나. 성인용 채는 86cm·600g 이하, 공은 지름 6cm</td></tr><tr><td>깃대</td><td>뽑지 않고 그대로 두고 쳐요</td></tr></table></div>
+<p class="pg-n"><b>게임과 실제가 다른 점.</b> 홀 이름은 청주의 정겨운 곳에서 따왔지만 코스는 지어낸 것이에요. 홀도 치기 쉽게 실제보다 크게 만들었고, 물에 빠지면 바로 2벌타를 더하고 옆에 놓고 쳐요. 한 홀은 기준 타수의 3배까지만 적어요. 실제 구장에는 따로 정한 규칙이 있을 수 있으니 그 구장 안내를 따라 주세요. 자세는 강사님께 직접 배우는 것이 가장 정확해요.</p>
+<p class="pg-n">참고한 자료(2026년 12월 확인): 대한파크골프협회 규정을 정리한 <a href="https://korparkgolf.com/start/rules" target="_blank" rel="noopener">파크골프 코리아</a>, <a href="https://www.withanalog.com/posts/park-golf-hole-course-spec" target="_blank" rel="noopener">위드아날로그</a>, <a href="https://weparkgolf.com/guide/rules" target="_blank" rel="noopener">위파크골프</a> · 자세 <a href="https://www.golfjournal.co.kr/news/articleView.html?idxno=2973" target="_blank" rel="noopener">골프저널</a>, <a href="https://www.withanalog.com/posts/park-golf-swing-basics" target="_blank" rel="noopener">위드아날로그</a></p>
+<p class="pg-lead" style="margin:22px 0 0">다른 게임도 있어요. <a href="/golf">방구석 스크린골프</a> · <a href="/game">배움 놀이터</a></p></div></section>
+</main>
+<div id="pk" hidden><div class="pk-hud"><div><small>홀</small><b id="pkH"></b></div><div><small>기준</small><b id="pkP"></b></div><div><small>이번 홀</small><b id="pkS"></b></div><div><small>깃발까지</small><b id="pkD"></b></div><div><small>합계</small><b id="pkT"></b></div></div>
+<div id="pkBox"><canvas id="pkCv" role="img" aria-label="파크골프 코스. 끌었다 놓거나 아래 단추로 쳐요"></canvas><div id="pkPop" role="status"></div></div>
+<div class="pk-ctl"><p id="pkM" aria-live="polite"></p><div class="pk-bar"><i id="pkF"></i></div><div class="pk-keys"><button type="button" id="pkL">◀왼쪽</button><button type="button" id="pkDn">살살</button><button type="button" id="pkHit">치기</button><button type="button" id="pkUp">세게</button><button type="button" id="pkR">오른쪽▶</button></div><div class="pk-tl"><button type="button" id="pkSnd">🔊 소리 켬</button><button type="button" id="pkQuit">그만하기</button></div></div><div id="pkDlg" hidden></div></div>
+
+<footer>
+  <div class="wrap">
+    <b>손정숙 디지털세상</b> · 청주 스마트폰·AI 교육 · 강사 손정숙 · ☎ <a href="tel:010-4424-0974">010-4424-0974</a><br>
+    <a href='/courses'>교육과정</a> · <a href='/learn'>혼자 배우기</a> · <a href='/game'>배움 놀이터</a> · <a href='/books'>북인사이트</a> · <a href='/news'>강의 소식</a> · <a href='/files'>자료실</a> · <a href='/about'>강사 소개</a> · <a href='/contact'>강의 문의</a><br>
+    <div class="sns">
+      <a class="sns-blog" href="https://blog.naver.com/jskamsa017" target="_blank" rel="noopener" aria-label="네이버 블로그 새 창 열기"><span class="ic">N</span>블로그</a>
+      <a class="sns-yt" href="https://www.youtube.com/@%EA%B0%90%EC%82%AC017" target="_blank" rel="noopener" aria-label="유튜브 새 창 열기"><span class="ic">▶</span>유튜브</a>
+      <a class="sns-ig" href="https://www.instagram.com/sonjs_digital/" target="_blank" rel="noopener" aria-label="인스타그램 새 창 열기"><span class="ic">◎</span>인스타그램</a>
+    </div>
+    © 2026 손정숙 디지털세상
+  </div>
+</footer>
+
+<div class="mobile-bar"><a href="tel:010-4424-0974">☎ 전화하기</a><a href='/contact'>✉️ 강의 문의</a></div>
+<script>
+(function(){
+'use strict';
+/* 손정숙 디지털세상 · 청주 한 바퀴 파크골프 (길이 단위: 미터) */
+// p: 가운데 길(티 -> 홀), t: 나무[x,y,반지름], s: 모래[x,y,rx,ry], w: 물[x,y,rx,ry], h: 비탈[x,y,반지름,밀리는x,밀리는y]
+var ROUND=[
+ {n:'무심천 둑길',par:3,p:[[0,0],[0,44]],t:[[-7,20,1.5],[7.5,30,1.5]],s:[[5,38,2.2,1.6]],tip:'곧은 길이에요. 깃발을 보고 똑바로 굴려 보세요.'},
+ {n:'가로수길',par:4,p:[[0,0],[0,38],[7,72]],t:[[-6,16,1.4],[6,16,1.4],[-6,30,1.4],[6.5,30,1.4],[-3,50,1.4],[11,50,1.4]],s:[[2,66,2,1.5]],tip:'양쪽에 나무가 줄지어 있어요. 욕심내지 말고 두 번에 나눠 가요.'},
+ {n:'초정 약수터',par:3,p:[[0,0],[-4,52]],t:[[8,22,1.5]],s:[[-9.5,48,1.8,1.6]],w:[[2.5,30,3.4,2.6]],tip:'오른쪽에 약수터 물이 있어요. 왼쪽 길로 피해 가요.'},
+ {n:'상당산성 고갯길',par:4,p:[[0,0],[0,34],[-13,64],[-13,84]],t:[[-9,30,1.7],[-6,42,1.5],[1,60,1.6]],s:[[-9,80,1.8,1.6]],h:[[-4,46,7,2.2,-1.6]],tip:'왼쪽으로 꺾이는 고갯길이에요. 화살표 쪽으로 공이 밀려요.'},
+ {n:'수암골 언덕',par:3,p:[[0,0],[3,48]],t:[[-6,26,1.5]],s:[[7.5,44,1.8,1.6]],h:[[1,26,8,-2,0]],tip:'언덕이 왼쪽으로 기울었어요. 조금 오른쪽을 보고 쳐 보세요.'},
+ {n:'대청호 물가',par:4,p:[[0,0],[2,40],[2,88]],t:[[8.5,24,1.5],[-5,72,1.4]],s:[[6.5,82,1.9,1.6]],w:[[-6.5,48,3.4,7]],tip:'왼쪽이 온통 호수예요. 오른쪽 넉넉한 길로 가요.'},
+ {n:'청남대 큰길',par:5,p:[[0,0],[0,44],[14,76],[14,122]],t:[[7.5,36,1.7],[5,62,1.5],[20,66,1.6],[8,100,1.5]],s:[[10,116,2,1.6],[18.5,112,1.8,1.6]],w:[[18,92,2.6,3.6]],tip:'가장 긴 파5예요. 네 번에 붙이고 다섯 번에 넣는다는 마음으로!'},
+ {n:'육거리 모퉁이',par:4,p:[[0,0],[0,32],[16,46],[16,68]],t:[[6.5,28,1.8],[7.5,46,1.4],[-4,42,1.5]],s:[[12,64,1.8,1.5]],tip:'오른쪽으로 꺾여요. 모퉁이까지 먼저 보내고 돌아가요.'},
+ {n:'문의마을 마지막 홀',par:3,p:[[0,0],[-3,56]],t:[[-9,30,1.5],[5.5,42,1.5]],s:[[-7.5,52,1.9,1.6],[1.5,52,1.7,1.4]],tip:'마지막 홀이에요. 모래 두 곳 사이로 살살 굴려요.'}
+];
+var DRILL=[
+ {n:'연습 1 · 살살 굴려 넣기',par:0,p:[[0,0],[0,7]],tip:'가까운 거리예요. 조금만 끌었다가 놓아요. 공은 세게 치면 홀을 지나가요.'},
+ {n:'연습 2 · 거리 맞추기',par:0,p:[[0,0],[0,28]],tip:'점선 끝 동그라미를 깃발 근처에 맞추고 놓아요.'},
+ {n:'연습 3 · 물 피해 가기',par:0,p:[[0,0],[0,42]],w:[[0,22,3.2,2.6]],tip:'가운데 물이 있어요. 옆으로 한 번, 깃발로 한 번 나눠서 가요.'}
+];
+var RULES=[
+ '파크골프는 채 하나, 공 하나로 9홀을 돌아요.',
+ '파크골프의 벌타는 모두 2타예요. 1벌타는 없어요.',
+ '경계 밖(OB)인지는 공이 멈춘 자리로 봐요. 나간 곳 가까이, 홀에 더 가깝지 않게 놓고 쳐요.',
+ '홀에 꽂힌 깃대는 뽑지 않고 그대로 쳐요.',
+ '연습 스윙은 치기 전에 한 번만 해요.',
+ '첫 타를 친 다음부터는 홀에서 가장 먼 공부터 쳐요.',
+ '공을 잃어버리면 3분 안에 찾아요.',
+ '홀컵 안쪽 지름은 20cm예요. 공 지름은 6cm예요.',
+ '9홀은 파3 네 개, 파4 네 개, 파5 한 개로 모두 33타가 기준이에요.'
+];
+var FW=4.6, OB=10.5, GR=4.2, MAXD=62, BR=0.34, DEC=7;
+var LV={e:{dev:1.6,pow:.05,cup:.5,v:4.5,line:1},n:{dev:2.6,pow:.08,cup:.4,v:3.8,line:1},h:{dev:3.8,pow:.11,cup:.34,v:3.2,line:.35}};
+var COL=['#ff7a1a','#2f7de1','#e0408a','#8a56d8'], CNAME=['주황','파랑','분홍','보라'];
+var $=function(i){return document.getElementById(i)};
+var cv=$('pkCv'), cx=cv.getContext('2d');
+var G={on:false}, W=400,H=500,DPR=1, sound=true, lv='e', cnt=1, raf=0, last=0, timers=[];
+function later(f,ms){ var id=setTimeout(f,ms); timers.push(id); return id; }
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}} function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+/* ---------- 코스 계산 ---------- */
+function seg(px,py,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],t=((px-a[0])*dx+(py-a[1])*dy)/(dx*dx+dy*dy);t=Math.max(0,Math.min(1,t));var x=a[0]+dx*t,y=a[1]+dy*t;return{d:Math.hypot(px-x,py-y),x:x,y:y}}
+function near(h,x,y){var b=null;for(var i=0;i<h.p.length-1;i++){var s=seg(x,y,h.p[i],h.p[i+1]);if(!b||s.d<b.d)b=s}return b}
+function pin(h){return h.p[h.p.length-1]}
+function len(h){var L=0;for(var i=0;i<h.p.length-1;i++)L+=Math.hypot(h.p[i+1][0]-h.p[i][0],h.p[i+1][1]-h.p[i][1]);return L}
+function inE(o,x,y){var a=(x-o[0])/o[2],b=(y-o[1])/o[3];return a*a+b*b<=1}
+function anyE(l,x,y){return (l||[]).some(function(o){return inE(o,x,y)})}
+function surf(h,x,y){
+  if(anyE(h.w,x,y))return 'water'; if(anyE(h.s,x,y))return 'sand';
+  var q=pin(h); if(Math.hypot(x-q[0],y-q[1])<=GR)return 'green';
+  var d=near(h,x,y).d; return d>OB?'ob':d<=FW?'fair':'rough';
+}
+var FR={green:.85,fair:1,rough:1.9,sand:4,ob:2.4,water:4}, KO={green:'그린',fair:'잔디길',rough:'긴 풀',sand:'모래'};
+
+/* ---------- 진행 ---------- */
+function start(mode){
+  G={on:true,mode:mode,holes:mode==='drill'?DRILL:ROUND,i:0,ps:[],state:'card',order:[]};
+  var n=mode==='drill'?1:cnt; for(var i=0;i<n;i++)G.ps.push({id:i,sc:[],x:0,y:0,s:0,done:false,teed:false});
+  $('pk').hidden=false; document.documentElement.classList.add('pk-lock'); $('pkDlg').hidden=true; size(); hole(0); $('pkHit').focus({preventScroll:true});
+  cancelAnimationFrame(raf); last=0; raf=requestAnimationFrame(loop);
+}
+function quit(){timers.forEach(clearTimeout);timers=[];G.on=false;cancelAnimationFrame(raf);$('pk').hidden=true;$('pkDlg').hidden=true;document.documentElement.classList.remove('pk-lock');var b=$('pkGo');if(b)b.focus();showBest()}
+function hole(i){
+  G.i=i; G.h=G.holes[i]; G.state='card'; G.aim=null; G.pw=.45;
+  // 앞 홀에서 적게 친 사람부터 (첫 홀은 번호 순서)
+  G.order=G.ps.map(function(p){return p.id}); if(i>0&&G.ps.length>1){var pr=i-1;G.order.sort(function(a,b){return G.ps[a].sc[pr]-G.ps[b].sc[pr]||a-b})}
+  G.ps.forEach(function(p){p.x=0;p.y=0;p.vx=p.vy=0;p.s=0;p.done=false;p.teed=false});
+  G.c=G.order[0]; decor(G.h); cam(true); hud();
+  var h=G.h, dr=G.mode==='drill';
+  dlg('<span class="pk-chip">'+(dr?'연습장 '+(i+1)+' / 3':(i+1)+'번 홀 / 9')+'</span><h3>'+h.n+'</h3>'+(dr?'':'<p class="pk-big">파 '+h.par+' · 약 '+Math.round(len(h))+'m</p>')+'<p>💡 '+h.tip+'</p>'+(dr?'':'<p class="pk-rule"><b>규칙 한마디</b><br>'+RULES[i]+'</p>'),[['치러 가기',function(){turn(true)}]]);
+}
+function P(){return G.ps[G.c]}
+function dpin(p){var q=pin(G.h);return Math.hypot(p.x-q[0],p.y-q[1])}
+function turn(first){
+  var left=G.ps.filter(function(p){return !p.done}); if(!left.length){holeEnd();return}
+  var un=G.order.filter(function(id){return !G.ps[id].teed});
+  G.c=un.length?un[0]:left.sort(function(a,b){return dpin(b)-dpin(a)})[0].id;
+  var p=P(),q=pin(G.h),h=G.h; G.state='aim'; G.aim=null; G.drag=null;
+  var tg=q; if(p.y<2&&h.p.length>2&&!p.teed)tg=h.p[1]; // 꺾인 홀은 모퉁이를 먼저 겨눔
+  G.a=Math.atan2(tg[0]-p.x,tg[1]-p.y); G.pw=Math.min(1,powFor(Math.min(MAXD,Math.hypot(tg[0]-p.x,tg[1]-p.y)),surf(h,p.x,p.y))); if(dpin(p)>8)G.pw*=.8; /* 먼 거리는 힘을 직접 맞추게 조금 약하게 시작 */ cam(false); hud();
+  var who=G.ps.length>1?'<b style="color:'+COL[p.id]+'">'+(p.id+1)+'번('+CNAME[p.id]+')</b> 차례예요. ':'';
+  msg(who+(p.teed?'홀까지 '+fm(dpin(p))+' · 공은 '+KO[surf(h,p.x,p.y)]+'에 있어요':'공 뒤쪽으로 끌었다가 놓으세요'));
+  if(G.ps.length>1&&!first)pop((p.id+1)+'번 차례','',COL[p.id]);
+}
+function fm(d){return d<10?d.toFixed(1)+'m':Math.round(d)+'m'}
+function dFor(pw){return MAXD*Math.pow(pw,1.5)} function powFor(d){return Math.pow(d/MAXD,1/1.5)}
+function hit(a,pw){
+  if(G.state!=='aim'||pw<.05)return; var p=P(),L=LV[lv];
+  a+=(Math.random()+Math.random()-1)*L.dev*Math.PI/180; var d=dFor(pw)*(1+(Math.random()+Math.random()-1)*L.pow);
+  var v=Math.sqrt(2*DEC*d); p.vx=Math.sin(a)*v; p.vy=Math.cos(a)*v; p.s++; p.teed=true; p.px=p.x; p.py=p.y; p.ix=p.x; p.iy=p.y;
+  G.state='roll'; G.t=0; G.drag=null; tok(); hud(); msg('데굴데굴...');
+}
+function step(dt){
+  var p=P(),h=G.h,q=pin(h),v=Math.hypot(p.vx,p.vy); G.t+=dt;
+  if(near(h,p.x,p.y).d<=OB&&!anyE(h.w,p.x,p.y)){p.ix=p.x;p.iy=p.y}
+  var s=surf(h,p.x,p.y); if(s==='water'){splash();penalty('풍덩!','물에 빠졌어요 · 2벌타');return}
+  (h.h||[]).forEach(function(o){var k=1-Math.hypot(p.x-o[0],p.y-o[1])/o[2]; if(k>0&&v>1.2){p.vx+=o[3]*Math.min(1,k*2)*dt;p.vy+=o[4]*Math.min(1,k*2)*dt}});
+  v=Math.hypot(p.vx,p.vy); var nv=Math.max(0,v-DEC*FR[s]*dt); if(v>0){p.vx*=nv/v;p.vy*=nv/v}
+  p.x+=p.vx*dt;p.y+=p.vy*dt;
+  (h.t||[]).forEach(function(t){var dx=p.x-t[0],dy=p.y-t[1],d=Math.hypot(dx,dy),R=t[2]*.55+BR; if(d<R&&d>0){dx/=d;dy/=d;p.x=t[0]+dx*R;p.y=t[1]+dy*R;var dn=p.vx*dx+p.vy*dy;if(dn<0){p.vx=(p.vx-2*dn*dx)*.5;p.vy=(p.vy-2*dn*dy)*.5;tone(150,.1,'square',.1)}}});
+  var dq=Math.hypot(p.x-q[0],p.y-q[1]);
+  if(dq<LV[lv].cup&&nv<LV[lv].v){p.x=q[0];p.y=q[1];p.vx=p.vy=0;holed();return}
+  if(nv<.05||G.t>14){p.vx=p.vy=0;stop()}
+}
+function stop(){
+  var p=P(); if(near(G.h,p.x,p.y).d>OB){penalty('OB','경계 밖이에요 · 2벌타');return}
+  G.state='wait'; var d=dpin(p); if(d<2.5)pop('아까워요!',fm(d)+' 남았어요'); else if(surf(G.h,p.x,p.y)==='green')pop('굿샷!','그린에 올렸어요','#2a9d5c');
+  next();
+}
+function penalty(a,b){
+  var p=P(),h=G.h,q=pin(h); p.vx=p.vy=0; p.s+=2; G.state='wait'; tone(210,.35,'sawtooth',.07);
+  // 나간 자리 가까이, 홀에 더 가깝지 않은 안전한 곳을 찾아 놓기
+  var base=Math.hypot(p.ix-q[0],p.iy-q[1]),best=null;
+  for(var r=0;r<=9&&!best;r+=.5)for(var k=0;k<24;k++){var x=p.ix+Math.cos(k/24*6.283)*r,y=p.iy+Math.sin(k/24*6.283)*r;
+    if(Math.hypot(x-q[0],y-q[1])<base-.05||near(h,x,y).d>OB-1.2||anyE((h.w||[]).map(function(o){return[o[0],o[1],o[2]+.8,o[3]+.8]}),x,y)||(h.t||[]).some(function(t){return Math.hypot(x-t[0],y-t[1])<t[2]+.6}))continue; best=[x,y];break}
+  if(!best)best=[p.px,p.py]; p.x=best[0];p.y=best[1]; pop(a,b,'#5d6873'); hud(); next();
+}
+function next(){
+  var p=P(),cap=G.mode==='drill'?99:G.h.par*3; hud();
+  if(p.s>=cap){p.s=cap;p.done=true;later(function(){pop('여기까지!','이 홀은 '+cap+'타로 적어요','#5d6873')},900)}
+  later(function(){turn(false)},p.done?2300:1250);
+}
+var NM={'-4':'콘도르','-3':'알바트로스','-2':'이글','-1':'버디','0':'파','1':'보기','2':'더블 보기','3':'트리플 보기'};
+function nm(s,par){return s===1?'홀인원':(NM[s-par]||'+'+(s-par))}
+function holed(){
+  var p=P(); p.done=true; G.state='wait'; fan(); G.conf=conf(); hud();
+  if(G.mode==='drill')pop('잘했어요!',p.s+'번 만에 넣었어요','#2a9d5c'); else pop(nm(p.s,G.h.par)+'!',p.s+'타 만에 넣었어요',p.s<=G.h.par?'#e0561a':'#2f7de1');
+  later(function(){turn(false)},1900);
+}
+function holeEnd(){
+  G.state='card'; var lastH=G.i===G.holes.length-1;
+  if(G.mode==='drill'){ if(!lastH){hole(G.i+1);return} dlg('<h3>연습 끝! 👏</h3><p>이제 9홀을 돌아 볼까요?</p>',[['9홀 시작',function(){start('round')}],['그만하기',quit,1]]);return}
+  G.ps.forEach(function(p){p.sc[G.i]=p.s}); hud();
+  if(!lastH){dlg('<h3>'+(G.i+1)+'번 홀 끝</h3>'+card(),[['다음 홀로 ›',function(){hole(G.i+1)}]]);return}
+  var par=33,html; 
+  if(G.ps.length===1){var t=tot(G.ps[0]),k='sjs_pk_best_'+lv,b=+(load(k)||0),nb=!b||t<b;if(nb)save(k,t);
+    html='<h3>9홀 완주! 🎉</h3><p class="pk-big">'+t+'타 ('+pm(t-par)+')</p><p>'+(nb?'최고 기록이에요!':'내 최고 기록은 '+b+'타예요.')+'</p>'}
+  else{var r=G.ps.slice().sort(function(a,b){return tot(a)-tot(b)}),w=r.filter(function(p){return tot(p)===tot(r[0])});
+    html='<h3>9홀 완주! 🎉</h3><p class="pk-big">'+(w.length>1?'공동 1등: ':'1등: ')+w.map(function(p){return '<span style="color:'+COL[p.id]+'">'+(p.id+1)+'번('+CNAME[p.id]+')</span>'}).join(', ')+'</p>'}
+  fan(); dlg(html+card(),[['한 번 더',function(){start('round')}],['그만하기',quit,1]]);
+}
+function tot(p){return p.sc.reduce(function(a,b){return a+(b||0)},0)} function pm(d){return d>0?'+'+d:d===0?'이븐':''+d}
+function card(){
+  var t='<div class="pk-tw"><table class="pk-tb"><tr><th>홀</th>'+ROUND.map(function(_,i){return'<th>'+(i+1)+'</th>'}).join('')+'<th>합</th></tr><tr><td>파</td>'+ROUND.map(function(h){return'<td>'+h.par+'</td>'}).join('')+'<td>33</td></tr>';
+  G.ps.forEach(function(p){t+='<tr><td style="color:'+COL[p.id]+';font-weight:900">'+(G.ps.length>1?(p.id+1)+'번':'나')+'</td>'+ROUND.map(function(h,i){var s=p.sc[i];return'<td class="'+(s==null?'':s<h.par?'u':s>h.par?'o':'')+'">'+(s==null?'':s)+'</td>'}).join('')+'<td><b>'+(tot(p)||'')+'</b></td></tr>'});
+  return t+'</table></div>';
+}
+
+/* ---------- 화면 ---------- */
+function size(){var b=$('pkBox').getBoundingClientRect();DPR=Math.min(window.devicePixelRatio||1,2);W=Math.max(200,b.width);H=Math.max(200,b.height);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);if(G.h)cam(true)}
+function cam(now){
+  var p=P(),q=pin(G.h),dx=q[0]-p.x,dy=q[1]-p.y,d=Math.hypot(dx,dy),k=Math.min(1,58/Math.max(d,1)),tx=p.x+dx*k,ty=p.y+dy*k;
+  var top=Math.max(p.y,ty)+7,bot=Math.min(p.y,ty)-9,sp=Math.max(26,top-bot),z=Math.min(H/sp,W/Math.max(20,Math.abs(tx-p.x)+16));
+  G.cam={x:(p.x+tx)/2,y:(top+bot)/2,z:z}; if(now||!G.v)G.v={x:G.cam.x,y:G.cam.y,z:G.cam.z};
+}
+function X(x){return W/2+(x-G.v.x)*G.v.z} function Y(y){return H/2-(y-G.v.y)*G.v.z}
+function rnd(s){return function(){s=s*16807%2147483647;return(s-1)/2147483646}}
+function decor(h){var r=rnd(77+G.i*31),o=[],L=pin(h);h._d=o;for(var i=0;i<170;i++){var x=-34+r()*82,y=-22+r()*(L[1]+46),d=near(h,x,y).d;if(d>OB+2.2)o.push([x,y,1.3+r()*1.3,r()])}o.sort(function(a,b){return b[1]-a[1]});h._f=[];for(i=0;i<130;i++){x=-14+r()*42;y=-8+r()*(L[1]+16);d=near(h,x,y).d;if(d>FW+.6&&d<OB-.4&&!anyE(h.w,x,y)&&!anyE(h.s,x,y))h._f.push([x,y,r()])}}
+function road(w,c){cx.lineCap='round';cx.lineJoin='round';cx.lineWidth=w*G.v.z;cx.strokeStyle=c;cx.beginPath();G.h.p.forEach(function(p,i){i?cx.lineTo(X(p[0]),Y(p[1])):cx.moveTo(X(p[0]),Y(p[1]))});cx.stroke()}
+function el(x,y,rx,ry,c){cx.fillStyle=c;cx.beginPath();cx.ellipse(X(x),Y(y),rx*G.v.z,ry*G.v.z,0,0,7);cx.fill()}
+function tree(x,y,r,pink){var z=G.v.z;cx.fillStyle='rgba(20,50,20,.28)';cx.beginPath();cx.ellipse(X(x)+r*z*.35,Y(y)+r*z*.4,r*z,r*z*.9,0,0,7);cx.fill();
+  var c=pink?['#d9719c','#f19dbd','#ffd3e2']:['#23733a','#3b9c4b','#7ccb68'],px=X(x),py=Y(y);
+  cx.fillStyle=c[0];for(var i=0;i<7;i++){cx.beginPath();cx.arc(px+Math.cos(i*.9)*r*z*.55,py+Math.sin(i*.9)*r*z*.55,r*z*.52,0,7);cx.fill()}
+  cx.fillStyle=c[1];for(i=0;i<5;i++){cx.beginPath();cx.arc(px-r*z*.1+Math.cos(i*1.26)*r*z*.36,py-r*z*.12+Math.sin(i*1.26)*r*z*.36,r*z*.42,0,7);cx.fill()}
+  cx.fillStyle=c[2];cx.beginPath();cx.arc(px-r*z*.3,py-r*z*.36,r*z*.3,0,7);cx.fill()}
+function draw(t){
+  var h=G.h,z=G.v.z,q=pin(h); cx.setTransform(DPR,0,0,DPR,0,0); cx.fillStyle='#3f8f45';cx.fillRect(0,0,W,H);
+  road(OB*2+.5,'rgba(255,255,255,.85)'); road(OB*2,'#63b04f'); h._f.forEach(function(f){cx.fillStyle=f[2]<.1?'#ffe06b':f[2]<.2?'#ffb7d0':'rgba(40,110,45,.35)';cx.fillRect(X(f[0]),Y(f[1]),Math.max(2,z*.22),Math.max(2,z*(f[2]<.2?.22:.42)))});
+  road(FW*2+.5,'#7cc75e'); road(FW*2,'#97d973');
+  // 잔디 깎은 줄무늬
+  cx.save();cx.beginPath();var i,a,b;for(i=0;i<h.p.length-1;i++){a=h.p[i];b=h.p[i+1];var L=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uy=(b[1]-a[1])/L;for(var s=0;s<L-2;s+=6){cx.moveTo(X(a[0]+ux*s-uy*FW),Y(a[1]+uy*s+ux*FW));cx.lineTo(X(a[0]+ux*s+uy*FW),Y(a[1]+uy*s-ux*FW));cx.lineTo(X(a[0]+ux*(s+3)+uy*FW),Y(a[1]+uy*(s+3)-ux*FW));cx.lineTo(X(a[0]+ux*(s+3)-uy*FW),Y(a[1]+uy*(s+3)+ux*FW));cx.closePath()}}cx.fillStyle='rgba(255,255,255,.13)';cx.fill();cx.restore();
+  (h.h||[]).forEach(function(o){el(o[0],o[1],o[2],o[2],'rgba(90,120,30,.16)');cx.strokeStyle='rgba(255,255,255,.8)';cx.lineWidth=Math.max(2,z*.22);var m=Math.hypot(o[3],o[4]),ax=o[3]/m,ay=o[4]/m;for(var k=-1;k<=1;k++){var ox=o[0]-ay*k*o[2]*.5,oy=o[1]+ax*k*o[2]*.5;cx.beginPath();cx.moveTo(X(ox-ax*1.1-ay*.8),Y(oy-ay*1.1+ax*.8));cx.lineTo(X(ox+ax*.5),Y(oy+ay*.5));cx.lineTo(X(ox-ax*1.1+ay*.8),Y(oy-ay*1.1-ax*.8));cx.stroke()}});
+  el(q[0],q[1],GR+.35,GR+.35,'#a8e282');el(q[0],q[1],GR,GR,'#c5f29f');
+  (h.w||[]).forEach(function(o){el(o[0],o[1],o[2]+.35,o[3]+.35,'#dff0c4');el(o[0],o[1],o[2],o[3],'#3fa4dd');el(o[0]-o[2]*.15,o[1]+o[3]*.15,o[2]*.72,o[3]*.72,'#69c1ee');cx.strokeStyle='rgba(255,255,255,.75)';cx.lineWidth=2;for(var k=0;k<3;k++){cx.beginPath();cx.arc(X(o[0]+(k-1)*o[2]*.45),Y(o[1]+Math.sin(k*2+t/900)*o[3]*.3),z*.5,3.5,5.9);cx.stroke()}});
+  (h.s||[]).forEach(function(o){el(o[0],o[1],o[2]+.2,o[3]+.2,'#cfae68');el(o[0],o[1],o[2],o[3],'#f3dda3');el(o[0]+o[2]*.15,o[1]-o[3]*.15,o[2]*.7,o[3]*.65,'#f9eac2')});
+  // OB 말뚝
+  for(i=0;i<h.p.length-1;i++){a=h.p[i];b=h.p[i+1];L=Math.hypot(b[0]-a[0],b[1]-a[1]);ux=(b[0]-a[0])/L;uy=(b[1]-a[1])/L;for(s=0;s<=L;s+=8)[-1,1].forEach(function(d){var x=a[0]+ux*s-uy*d*OB,y=a[1]+uy*s+ux*d*OB;if(near(h,x,y).d>OB-.15){cx.fillStyle='rgba(0,0,0,.25)';cx.fillRect(X(x)-1,Y(y)-1,z*.35+3,z*.35+3);cx.fillStyle='#fff';cx.fillRect(X(x)-z*.18-1,Y(y)-z*.9,z*.36+2,z*.9+1)}})}
+  // 티
+  cx.fillStyle='#2c7a55';cx.fillRect(X(-1.6),Y(1),3.2*z,2*z);cx.strokeStyle='#fff';cx.lineWidth=2;cx.strokeRect(X(-1.6),Y(1),3.2*z,2*z);
+  h._d.forEach(function(o){if(X(o[0])>-40&&X(o[0])<W+40&&Y(o[1])>-40&&Y(o[1])<H+40)tree(o[0],o[1],o[2],o[3]<.16)});
+  (h.t||[]).forEach(function(o){tree(o[0],o[1],o[2],false)});
+  if(G.state==='aim')guide();
+  // 홀과 깃발
+  var cr=Math.max(5,z*.5),fx=X(q[0]),fy=Y(q[1]),fh=Math.max(34,z*3.2);cx.fillStyle='#fff';cx.beginPath();cx.arc(fx,fy,cr+1.5,0,7);cx.fill();cx.fillStyle='#24302a';cx.beginPath();cx.arc(fx,fy,cr,0,7);cx.fill();
+  G.ps.forEach(function(p){if(p.id!==G.c&&!p.done&&p.teed)ball(p)}); if(!P().done)ball(P());
+  cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.moveTo(fx,fy);cx.lineTo(fx,fy-fh);cx.stroke();var wv=Math.sin(t/300)*2;cx.fillStyle='#e8352c';cx.beginPath();cx.moveTo(fx,fy-fh);cx.quadraticCurveTo(fx+fh*.3,fy-fh+fh*.05+wv,fx+fh*.58,fy-fh*.8+wv);cx.lineTo(fx,fy-fh*.58);cx.fill();
+  if(G.conf){G.conf=G.conf.filter(function(c){c.x+=c.vx;c.y+=c.vy;c.vy+=.12;cx.fillStyle=c.c;cx.fillRect(c.x,c.y,7,10);return c.y<H+20});if(!G.conf.length)G.conf=null}
+}
+function ball(p){var r=Math.max(6.5,BR*G.v.z*1.3),x=X(p.x),y=Y(p.y);cx.fillStyle='rgba(0,0,0,.3)';cx.beginPath();cx.ellipse(x+r*.35,y+r*.5,r,r*.75,0,0,7);cx.fill();cx.fillStyle=COL[p.id];cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.stroke();cx.fillStyle='rgba(255,255,255,.75)';cx.beginPath();cx.arc(x-r*.32,y-r*.36,r*.3,0,7);cx.fill()}
+function guide(){
+  var p=P(),g=G.drag&&G.drag.pw?G.drag:{a:G.a,pw:G.pw,idle:!G.key},h=G.h,x=p.x,y=p.y,sx=Math.sin(g.a),sy=Math.cos(g.a),v=Math.sqrt(2*DEC*dFor(g.pw)),bad=false,k=0,dt=.02,full=dFor(g.pw)*LV[lv].line,go=0;
+  if(g.idle){cx.globalAlpha=.55} cx.fillStyle='#fff';
+  while(v>.1&&k<900){var s=surf(h,x,y);if(s==='water'){bad=true;break}v-=DEC*FR[s]*dt;if(v<=0)break;x+=sx*v*dt;y+=sy*v*dt;go+=v*dt;k++;if(LV[lv].line<1&&go>full)break;if(k%4===0){cx.beginPath();cx.arc(X(x),Y(y),2.6,0,7);cx.fill()}}
+  if(LV[lv].line===1){bad=bad||near(h,x,y).d>OB;cx.lineWidth=3;cx.strokeStyle=bad?'#ff3b30':'#fff';cx.fillStyle=bad?'rgba(255,59,48,.25)':'rgba(255,255,255,.22)';cx.beginPath();cx.arc(X(x),Y(y),Math.max(9,(.6+dFor(g.pw)*.035)*G.v.z),0,7);cx.fill();cx.stroke()}
+  cx.globalAlpha=1;
+  if(G.drag&&G.drag.pw){var bx=X(p.x),by=Y(p.y),l=30+g.pw*70;cx.strokeStyle='rgba(120,70,20,.95)';cx.lineWidth=7;cx.lineCap='round';cx.beginPath();cx.moveTo(bx-sx*(14+l*.35),by+sy*(14+l*.35));cx.lineTo(bx-sx*(14+l),by+sy*(14+l));cx.stroke();cx.save();cx.translate(bx-sx*(14+l*.3),by+sy*(14+l*.3));cx.rotate(g.a);cx.fillStyle='#8b5227';cx.fillRect(-15,-6,30,13);cx.fillStyle='#d9a066';cx.fillRect(-15,-6,30,4);cx.restore()}
+}
+function loop(t){
+  if(!G.on)return; raf=requestAnimationFrame(loop); var dt=Math.min(.05,last?(t-last)/1000:0); last=t;
+  if(G.state==='roll'){var n=Math.max(1,Math.ceil(dt/.004));for(var i=0;i<n&&G.state==='roll';i++)step(dt/n);var p=P();if(X(p.x)<30||X(p.x)>W-30||Y(p.y)<50||Y(p.y)>H-30){G.cam.x+=(p.x-G.cam.x)*.08;G.cam.y+=(p.y-G.cam.y)*.08}}
+  var e=1-Math.pow(.002,dt);G.v.x+=(G.cam.x-G.v.x)*e;G.v.y+=(G.cam.y-G.v.y)*e;G.v.z+=(G.cam.z-G.v.z)*e; draw(t);
+}
+function hud(){var p=P(),dr=G.mode==='drill';$('pkH').textContent=dr?'연습 '+(G.i+1):(G.i+1)+'번 홀';$('pkP').textContent=dr?'-':'파 '+G.h.par;$('pkS').textContent=p.s+'타';$('pkD').textContent=p.done?'들어감':fm(dpin(p));$('pkT').textContent=dr?'-':(tot(p)-(p.sc[G.i]||0)+p.s)+'타';bar(G.state==='aim'?G.pw:0)}
+function bar(v){$('pkF').style.width=Math.round(v*100)+'%'}
+function msg(m){$('pkM').innerHTML=m}
+var pt=0;function pop(a,b,c){var e=$('pkPop');e.style.background=c||'#e0561a';e.innerHTML=a+(b?'<small>'+b+'</small>':'');e.classList.add('on');clearTimeout(pt);pt=setTimeout(function(){e.classList.remove('on')},1200)}
+function dlg(html,btns){var d=$('pkDlg');d.innerHTML='<div class="pk-in" role="dialog" aria-modal="true">'+html+'<div class="pk-bs"></div></div>';btns.forEach(function(b){var e=document.createElement('button');e.type='button';e.className='pk-b'+(b[2]?' w':'');e.textContent=b[0];e.onclick=function(){d.hidden=true;b[1]()};d.querySelector('.pk-bs').appendChild(e)});d.hidden=false;d.querySelector('.pk-b').focus({preventScroll:true})}
+function conf(){var o=[];for(var i=0;i<60;i++)o.push({x:W/2+(Math.random()-.5)*80,y:H*.4,vx:(Math.random()-.5)*8,vy:-3-Math.random()*5,c:['#ffd23d','#ff7a1a','#2fbf71','#2f7de1','#e0408a'][i%5]});return o}
+
+/* ---------- 소리 ---------- */
+var AC=null;function tone(f,d,ty,vol,at){if(!sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+(at||0);o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(vol||.12,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
+function tok(){tone(420,.07,'triangle',.3);tone(190,.12,'sine',.25)} function fan(){[523,659,784,1047].forEach(function(f,i){tone(f,.25,'triangle',.14,i*.11)})} function splash(){[700,500,340].forEach(function(f,i){tone(f,.12,'sine',.1,i*.06)})}
+
+/* ---------- 조작 ---------- */
+function mv(e){if(!G.drag)return;var dx=G.drag.x-e.clientX,dy=G.drag.y-e.clientY,l=Math.hypot(dx,dy),mx=Math.min(170,H*.38);if(l<14){G.drag.pw=0;bar(0);return}G.drag.a=Math.atan2(dx,-dy);G.drag.pw=Math.min(1,(l-14)/(mx-14)+.05);bar(G.drag.pw);G.pw=G.drag.pw;G.a=G.drag.a}
+cv.addEventListener('pointerdown',function(e){if(G.state!=='aim'||G.drag)return;e.preventDefault();G.drag={id:e.pointerId,x:e.clientX,y:e.clientY,pw:0};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',function(e){if(G.drag&&G.drag.id===e.pointerId)mv(e)});
+cv.addEventListener('pointerup',function(e){if(!G.drag||G.drag.id!==e.pointerId)return;mv(e);var d=G.drag;G.drag=null;if(d.pw)hit(d.a,d.pw);else msg('조금 더 길게 끌었다가 놓아 주세요')});
+cv.addEventListener('pointercancel',function(){G.drag=null});
+function adj(a,p){if(G.state!=='aim')return;G.key=true;G.a+=a*Math.PI/180;G.pw=Math.max(.06,Math.min(1,G.pw+p));bar(G.pw)}
+[['pkL',-1.5,0],['pkR',1.5,0],['pkDn',0,-.02],['pkUp',0,.02]].forEach(function(o){var b=$(o[0]),t=0,held=false;function end(){clearTimeout(t);clearInterval(t)}
+  b.addEventListener('pointerdown',function(){held=false;end();t=setTimeout(function(){held=true;t=setInterval(function(){adj(o[1],o[2])},70)},350)});['pointerup','pointerleave','pointercancel'].forEach(function(n){b.addEventListener(n,end)});b.addEventListener('click',function(){if(!held)adj(o[1],o[2]);held=false})});
+$('pkHit').onclick=function(){if(G.state==='aim')hit(G.a,G.pw)};
+document.addEventListener('keydown',function(e){if(!G.on||!$('pkDlg').hidden)return;var k=e.key;if(k==='ArrowLeft')adj(-1,0);else if(k==='ArrowRight')adj(1,0);else if(k==='ArrowUp')adj(0,.02);else if(k==='ArrowDown')adj(0,-.02);else return;e.preventDefault()});
+$('pkSnd').onclick=function(){sound=!sound;this.textContent=sound?'🔊 소리 켬':'🔇 소리 끔'};
+$('pkQuit').onclick=function(){if(!$('pkDlg').hidden)return;if(G.state==='roll'||G.state==='wait'){return}dlg('<h3>그만할까요?</h3><p>지금 라운드 점수는 사라져요.</p>',[['계속 칠래요',function(){}],['그만하기',quit,1]])};
+function pick(sel,f){var bs=[].slice.call(document.querySelectorAll(sel));bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});f(b.dataset.v)}})}
+var LT={e:'쉬움: 도움선이 끝까지 보이고 공이 비교적 똑바로 가요.',n:'보통: 도움선은 보이지만 공이 더 흔들려요.',h:'어려움: 도움선이 짧고 공이 많이 흔들려요.'};
+function showBest(){var b=load('sjs_pk_best_'+lv);$('pkBest').textContent=LT[lv]+(b?' 내 최고 기록 '+b+'타':'')}
+pick('[data-pk=lv] button',function(v){lv=v;showBest()});pick('[data-pk=n] button',function(v){cnt=+v});
+$('pkGo').onclick=function(){start('round')};$('pkDr').onclick=function(){start('drill')};
+window.addEventListener('resize',function(){if(G.on)size()});showBest();
+window.__pk={get:function(){return G},hit:hit,len:len,surf:surf,near:near,powFor:powFor,ROUND:ROUND};
+})();
+
+
+</script>
+</body>
+</html>
