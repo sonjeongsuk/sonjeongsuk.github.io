@@ -204,7 +204,7 @@ function init(){
  conf=new T.InstancedMesh(new T.PlaneGeometry(.12,.18),new T.MeshBasicMaterial({side:T.DoubleSide}),90);conf.frustumCulled=false;conf.visible=false;for(let i=0;i<90;i++)conf.setColorAt(i,new T.Color(['#ffd23d','#ff7a1a','#2fbf71','#2f7de1','#e0408a'][i%5]));S.add(conf);
  new ResizeObserver(size).observe($('fgCv'));size();build(HOLES[0],0);menuScene();requestAnimationFrame(loop);
 }
-function size(){const cv=$('fgCv');W=Math.max(200,cv.clientWidth);Hh=Math.max(200,cv.clientHeight);R.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));R.setSize(W,Hh,false);C.aspect=W/Hh;C.fov=C.aspect<.8?60:C.aspect<1.3?52:44;C.updateProjectionMatrix()}
+function size(){const cv=$('fgCv');W=Math.max(200,cv.clientWidth);Hh=Math.max(200,cv.clientHeight);R.setPixelRatio(low?1:Math.min(window.devicePixelRatio||1,1.8));R.setSize(W,Hh,false);C.aspect=W/Hh;C.fov=C.aspect<.8?60:C.aspect<1.3?52:44;C.updateProjectionMatrix()}
 function build(h,idx){
  if(hole){S.remove(hole);hole.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}})}
  hole=new T.Group();S.add(hole);const L=pin(h)[1],r=rng(77+idx*31),xs=h.p.map(p=>p[0]),x0=(Math.min(...xs)+Math.max(...xs))/2-130,gw=260,y0=-45,gl=L+165;h._m={x0,y0,gw,gl};
@@ -232,9 +232,9 @@ function build(h,idx){
  const tr=[];for(let y=-34;y<L+100;y+=7)for(const sd of[-1,1])for(let k=0;k<2;k++){const ce=along(h,clamp(y,0,len(h))),a=ce[0]+sd*(h.fw+OBW+3+k*17+r()*13),b=y+(r()-.5)*7;if(near(h,a,b).d>h.fw+OBW+1.5&&!inn(h.w,a,b,1.25)&&Math.abs(a-x0-130)<122)tr.push([a,b,.85+r()*.75,r()])}
  for(let i=0;i<34;i++){const a=q[0]+(i/33-.5)*130,b=q[1]+h.fw+OBW+3+r()*24;if(near(h,a,b).d>h.fw+OBW+1)tr.push([a,b,1+r()*.8,r()])}
  h._t=(h.t||[]).map(t=>[t[0],t[1],1.05,.3]);tr.push(...h._t);
- const pine=tr.filter(t=>t[3]>.86),rd=tr.filter(t=>t[3]<=.86),M=new T.Matrix4(),Q=new T.Quaternion(),mk=(geo,mat,n)=>{const m=new T.InstancedMesh(geo,mat,Math.max(1,n));m.count=n;m.castShadow=true;m.frustumCulled=false;hole.add(m);return m};
+ const pine=tr.filter(t=>t[3]>.86),rd=tr.filter(t=>t[3]<=.86),M=new T.Matrix4(),Q=new T.Quaternion(),mk=(geo,mat,n)=>{const m=new T.InstancedMesh(geo,mat,Math.max(1,n));m.count=n;m.frustumCulled=false;hole.add(m);return m};
  const tk=mk(new T.CylinderGeometry(.16,.27,2.4,7),new T.MeshLambertMaterial({color:'#7d5636'}),tr.length);tr.forEach((t,i)=>{M.compose(V(t[0],ht(h,t[0],t[1])+1.1*t[2],t[1]),Q,new T.Vector3(t[2],t[2],t[2]));tk.setMatrixAt(i,M)});
- const lg=new T.IcosahedronGeometry(1,3),lp=lg.attributes.position;for(let i=0;i<lp.count;i++){const v=new T.Vector3().fromBufferAttribute(lp,i),n=1+.09*Math.sin(v.x*7+v.y*4)*Math.cos(v.z*6-v.y*5);lp.setXYZ(i,v.x*n,v.y*n,v.z*n);const b=.35*Math.sin(v.x*9+v.y*5)*Math.cos(v.z*8);v.x+=b;v.y+=b*.6;v.normalize();lg.attributes.normal.setXYZ(i,v.x,v.y,v.z)}
+ const lg=new T.IcosahedronGeometry(1,2),lp=lg.attributes.position;for(let i=0;i<lp.count;i++){const v=new T.Vector3().fromBufferAttribute(lp,i),n=1+.09*Math.sin(v.x*7+v.y*4)*Math.cos(v.z*6-v.y*5);lp.setXYZ(i,v.x*n,v.y*n,v.z*n);const b=.35*Math.sin(v.x*9+v.y*5)*Math.cos(v.z*8);v.x+=b;v.y+=b*.6;v.normalize();lg.attributes.normal.setXYZ(i,v.x,v.y,v.z)}
  const pal=sun?['#c98a4b','#b5713d','#d79f55','#8d9a4a']:['#4f9f3f','#63b04a','#3f8d3a','#79bd55'],pk=['#f2a3bf','#ee8fb0','#f8bfd2'],lf=mk(lg,new T.MeshLambertMaterial({color:'#fff'}),rd.length*4),co=new T.Color();
  rd.forEach((t,i)=>{const z=ht(h,t[0],t[1]),s=t[2],pc=t[3]<.24;[[0,3.7,0,1.55],[-.95,3,.3,1.15],[.95,3.1,-.2,1.2],[.1,2.8,.85,1.1]].forEach((o,k)=>{M.compose(V(t[0]+o[0]*s,z+o[1]*s,t[1]+o[2]*s),Q,new T.Vector3(o[3]*s,o[3]*s*.9,o[3]*s));lf.setMatrixAt(i*4+k,M);const l=pc?pk:pal;co.set(l[(i+(k?1:0))%l.length]);co.multiplyScalar(.93+.12*((i*7+k*3)%5)/4);lf.setColorAt(i*4+k,co)})});
  const pn=mk(new T.ConeGeometry(1,1.9,10),new T.MeshLambertMaterial({color:sun?'#5e7048':'#2f7a48'}),pine.length*3);pine.forEach((t,i)=>{const z=ht(h,t[0],t[1]);[[2.3,1.6],[3.4,1.25],[4.4,.85]].forEach((o,k)=>{M.compose(V(t[0],z+o[0]*t[2],t[1]),Q,new T.Vector3(o[1]*t[2],t[2],o[1]*t[2]));pn.setMatrixAt(i*3+k,M)})});
@@ -317,9 +317,11 @@ function card(){return'<div class="fg-tw"><table class="fg-tb"><tr><th>홀</th>'
 
 /* ---------- 매 순간 그리기 ---------- */
 let last=0;const tmp={};
+// 느린 기기에서는 화질을 두 단계까지 낮춤
+let pa=0,pn=0,low=0;function pace(dt){if(low>1||!R||document.hidden)return;pa+=dt;if(++pn<45)return;if(pa/pn>.038){low++;if(low===1){size()}else{R.shadowMap.enabled=false;S.traverse(o=>{if(o.material)o.material.needsUpdate=true});tufts.visible=false}}pa=pn=0}
 function loop(t){
- requestAnimationFrame(loop);const dt=Math.min(.05,last?(t-last)/1000:0);last=t;
- if(G.state==='fly'){const k=G.pt?1.25:1.55,n=Math.ceil(dt*k/.008);for(let i=0;i<n&&G.state==='fly';i++)step(dt*k/n);if(G.state==='fly')$('fgD').textContent=fm(dpin(P()));const p=P(),z=ht(G.h,p.x,p.y)+p.z;if(G.state==='fly'){G.tr.push([p.x,z,p.y]);if(G.tr.length>46)G.tr.shift();const s=Math.sin(G.a),c=Math.cos(G.a);
+ requestAnimationFrame(loop);const dt=Math.min(.1,last?(t-last)/1000:0);last=t;if(!window.__fgFast)pace(dt);
+ if(G.state==='fly'){const k=G.pt?1.35:2,n=Math.ceil(dt*k/.008);for(let i=0;i<n&&G.state==='fly';i++)step(dt*k/n);if(G.state==='fly')$('fgD').textContent=fm(dpin(P()));const p=P(),z=ht(G.h,p.x,p.y)+p.z;if(G.state==='fly'){G.tr.push([p.x,z,p.y]);if(G.tr.length>46)G.tr.shift();const s=Math.sin(G.a),c=Math.cos(G.a);
    if(G.pt){const D=4.6;camTo(p.x-s*D,ht(G.h,p.x,p.y)+2.1,p.y-c*D,p.x+s*3,ht(G.h,p.x,p.y)+.3,p.y+c*3)}else if(G.t>.35){const D=7+Math.min(9,p.z*.35),bx=p.x-s*D,by=p.y-c*D;camTo(bx,Math.max(z+2.2+p.z*.12,ht(G.h,bx,by)+1.6),by,p.x+s*6,z-p.z*.12+.4,p.y+c*6)}}}
  if(window.__fgFast)return;if(!R)return;const r=box.getBoundingClientRect();if(!box.classList.contains('play')&&(r.bottom<0||r.top>innerHeight))return;
  if(G.gauge){G.gt+=dt/(lv==='e'?1.9:1.4);const k=G.gt%2;G.pw=k<1?k:2-k;bar(G.pw)}
