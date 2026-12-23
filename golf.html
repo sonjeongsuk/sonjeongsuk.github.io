@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방구석 스크린골프 · 무료 골프 게임 | 손정숙 디지털세상</title>
+<meta name="description" content="스크린골프장에 가지 않아도 휴대폰·컴퓨터로 즐기는 골프 게임. 내 눈높이 화면으로 치는 3홀 스크린골프와, 인터넷에서 찾은 무료 골프 게임 4가지를 소개해요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="손정숙 디지털세상">
+<meta property="og:title" content="방구석 스크린골프 | 손정숙 디지털세상">
+<meta property="og:description" content="설치 없이 바로! 내 눈높이로 치는 3홀 스크린골프와 무료 골프 게임 4가지.">
+<meta property="og:url" content="https://sonjs.com/golf">
+<meta property="og:image" content="https://sonjs.com/golf-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sonjs.com/golf-og.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="/site.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/golf-hero.webp"><link rel="preload" as="image" href="/golf-sky.webp">
+<style>
+.sg-hero{position:relative;min-height:440px;display:flex;align-items:center;background:#cfe9ff url(/golf-hero.webp) center right/cover no-repeat;color:#fff}
+.sg-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,50,40,.82) 0%,rgba(10,50,40,.55) 40%,rgba(10,50,40,0) 70%)}
+.sg-hero .wrap{position:relative;width:100%}
+.sg-hero-in{max-width:520px;padding:40px 0}
+.sg-tag{display:inline-block;background:rgba(255,255,255,.95);color:#16755a;font-weight:800;font-size:17px;border-radius:999px;padding:6px 14px}
+.sg-hero h1{font-family:'Jua',Pretendard,sans-serif;font-weight:400;font-size:56px;line-height:1.1;margin:12px 0 8px;text-shadow:0 3px 0 #0f5a45,0 8px 20px rgba(0,0,0,.35)}
+.sg-sub{font-size:21px;font-weight:700;line-height:1.55;margin:0 0 20px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.sg-hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.sg-btn{display:inline-block;background:#ff8a2b;color:#fff;font-weight:900;font-size:20px;border-radius:16px;padding:14px 22px;text-decoration:none;box-shadow:0 5px 0 #c7621a}
+.sg-btn.w{background:#fff;color:#16755a;box-shadow:0 5px 0 #cfd8d4}
+.sg-sec{padding:44px 0;background:#f4faf6}
+.sg-sec.sg-alt{background:#fff}
+.sg-wrap{max-width:920px}
+.sg-head{text-align:center;margin-bottom:18px}
+.sg-head h2{font-family:'Jua',Pretendard,sans-serif;font-weight:400;font-size:34px;margin:0 0 6px;color:#17324d}
+.sg-head p{font-size:19px;color:#565e68;margin:0}
+.sg-game{background:#fff;border-radius:26px;padding:14px;box-shadow:0 16px 40px -22px rgba(20,60,40,.5);border:2px solid #e2efe7}
+.sg-hud{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+.sg-hud div{background:#17324d;color:#fff;border-radius:14px;padding:6px 4px;text-align:center}
+.sg-hud small{display:block;font-size:14px;opacity:.8;font-weight:700}
+.sg-hud b{font-size:21px;font-weight:900;white-space:nowrap}
+.sg-screen{position:relative;border-radius:18px;overflow:hidden;background:#8fd0ff;border:4px solid #17324d}
+#sgCv{display:block;width:100%;height:auto;touch-action:manipulation}
+.sg-pop{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;font-family:'Jua',Pretendard,sans-serif;font-size:46px;color:#fff;text-align:center;line-height:1.15;background:linear-gradient(180deg,#ffa23d,#ff5a2a);border:5px solid #fff;border-radius:26px;padding:10px 28px;box-shadow:0 8px 0 #c9361a,0 18px 36px rgba(0,0,0,.3);text-shadow:0 3px 0 #c9361a;white-space:nowrap;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .25s}
+.sg-pop small{display:block;font-size:22px}
+.sg-pop.on{transform:translate(-50%,-50%) scale(1);opacity:1}
+.sg-pop.blue{background:linear-gradient(180deg,#4fb6ff,#1e7ad6);box-shadow:0 8px 0 #135aa3,0 18px 36px rgba(0,0,0,.3);text-shadow:0 3px 0 #135aa3}
+.sg-pop.gray{background:linear-gradient(180deg,#8a96a3,#5d6873);box-shadow:0 8px 0 #3e4851,0 18px 36px rgba(0,0,0,.3);text-shadow:0 3px 0 #3e4851}
+.sg-ctl{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:8px;margin-top:12px}
+.sg-k,.sg-club,.sg-swing,.sg-tools button{font:inherit;cursor:pointer;border:0}
+.sg-k{background:#e5f4ee;color:#0f5a45;border-radius:18px;font-size:28px;font-weight:900;padding:12px 6px;box-shadow:0 5px 0 #b9dccb;display:flex;align-items:center;justify-content:center;gap:6px}
+.sg-k span{font-size:19px}
+.sg-k:active,.sg-club:active,.sg-swing:active{transform:translateY(3px);box-shadow:none}
+.sg-club{background:#fff6e9;border:3px solid #f0d9b5;border-radius:18px;padding:6px;box-shadow:0 5px 0 #ead0a6;color:#6b4300}
+.sg-club small{display:block;font-size:14px;font-weight:700;color:#9a7a4a}
+.sg-club b{display:block;font-size:24px;font-weight:900;margin:2px 0}
+.sg-gauge{position:relative;height:34px;border-radius:999px;background:linear-gradient(90deg,#e8eef3 0%,#e8eef3 90.9%,#ffd9d9 90.9%);margin:14px 2px 10px;overflow:hidden;border:3px solid #17324d}
+.sg-gauge i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#2fbf71,#ffd23d 70%,#ff5a2a)}
+.sg-gauge em{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:#fff;border:2px solid #17324d;border-radius:3px;display:none}
+.sg-100{position:absolute;left:90.9%;top:0;bottom:0;border-left:3px dashed #d63c3c;font-size:13px;font-weight:900;color:#d63c3c;padding-left:3px;line-height:28px}
+.sg-swing{display:block;width:100%;background:linear-gradient(180deg,#2fbf71,#16955a);color:#fff;font-family:'Jua',Pretendard,sans-serif;font-size:32px;border-radius:20px;padding:16px;box-shadow:0 7px 0 #0f6b40}
+.sg-swing.go{background:linear-gradient(180deg,#ff8a2b,#e0601a);box-shadow:0 7px 0 #a8460f;animation:sgpulse .7s ease-in-out infinite alternate}
+.sg-swing:disabled{opacity:.55;cursor:default;animation:none}
+@keyframes sgpulse{to{transform:scale(1.02)}}
+.sg-msg{min-height:58px;font-size:19px;line-height:1.5;margin:12px 4px 6px;color:#24303d;font-weight:600;text-align:center;word-break:keep-all}
+.sg-tools{display:flex;gap:8px;justify-content:center;margin:4px 0 10px}
+.sg-tools button{background:#f1f4f7;color:#4a5562;border-radius:999px;padding:8px 16px;font-size:16px;font-weight:800}
+.sg-card{width:100%;border-collapse:collapse;font-size:18px;text-align:center}
+.sg-card th,.sg-card td{border:1px solid #dfe6ea;padding:6px 4px}
+.sg-card th{background:#17324d;color:#fff;font-weight:800}
+.sg-card td.u{color:#d63c3c;font-weight:900}.sg-card td.d{color:#1e7ad6;font-weight:900}
+.sg-how{margin-top:18px;background:#fff;border-radius:22px;padding:18px 20px;border:2px solid #e2efe7}
+.sg-how h3{font-family:'Jua',Pretendard,sans-serif;font-weight:400;font-size:26px;margin:0 0 8px;color:#16755a}
+.sg-how ol{margin:0;padding-left:24px;font-size:19px;line-height:1.7}
+.sg-note{font-size:17px;color:#565e68;margin:10px 0 0}
+.sg-list{display:grid;gap:14px}
+.sg-item{display:flex;gap:14px;background:#f8fbff;border:2px solid #dbe9f7;border-radius:22px;padding:16px 18px}
+.sg-no{flex:none;width:46px;height:46px;border-radius:50%;background:#1e7ad6;color:#fff;font-family:'Jua',sans-serif;font-size:26px;display:flex;align-items:center;justify-content:center}
+.sg-item h3{margin:2px 0 6px;font-size:22px;color:#17324d;line-height:1.35}
+.sg-item p{margin:0 0 6px;font-size:18.5px;line-height:1.6;word-break:keep-all}
+.sg-s{color:#16755a;font-weight:700;font-size:17px!important}
+.sg-b{display:inline-block;font-size:14px;font-weight:800;background:#eef1f4;color:#4a5562;border-radius:999px;padding:2px 10px;vertical-align:middle}
+.sg-b.ko{background:#e5f4ee;color:#16755a}
+.sg-go{display:inline-block;margin-top:4px;background:#1e7ad6;color:#fff;font-weight:900;font-size:19px;border-radius:14px;padding:11px 18px;text-decoration:none;box-shadow:0 4px 0 #135aa3}
+.sg-warn{margin-top:18px;background:#fff6e9;border:2px solid #f0d9b5;border-radius:20px;padding:14px 18px;font-size:18px;line-height:1.6}
+.sg-warn ul{margin:6px 0 0;padding-left:22px}
+.sg-back{text-align:center;font-size:18px;margin:18px 0 0}
+@media (max-width:640px){.sg-hero{min-height:420px;background-position:68% center}.sg-hero:before{background:linear-gradient(180deg,rgba(10,50,40,.25) 0%,rgba(10,50,40,.85) 75%)}.sg-hero{align-items:flex-end}.sg-hero h1{font-size:42px}.sg-sub{font-size:18px}.sg-hud{grid-template-columns:repeat(5,1fr);gap:4px}.sg-hud b{font-size:16px}.sg-hud small{font-size:12px}.sg-k span{display:none}.sg-club b{font-size:20px}.sg-swing{font-size:27px}.sg-pop{font-size:32px;padding:8px 18px}.sg-item{flex-direction:column;gap:8px}.sg-head h2{font-size:28px}}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class='logo' href='/'><span class="mark">📱</span><span><b>손정숙 디지털세상</b><small>청주 스마트폰·AI 교육</small></span></a>
+    <ul class="menu">
+      <li><a href='/courses'><span class="i" style="background:#e3f5ec">🎓</span>교육과정</a></li>
+      <li><a href='/learn'><span class="i" style="background:#fdeaea">📚</span>혼자 배우기</a></li>
+      <li><a class='on' href='/game'><span class="i" style="background:#e4f6d6">🎮</span>배움 놀이터</a></li>
+      <li><a href='/books'><span class="i" style="background:#fff3cf">📖</span>북인사이트</a></li>
+      <li><a href='/news'><span class="i" style="background:#fff0dd">📰</span>강의 소식</a></li>
+      <li><a href='/files'><span class="i" style="background:#efe8fb">📄</span>자료실</a></li>
+      <li><a href='/about'><span class="i" style="background:#e3f1fb">👩‍🏫</span>강사 소개</a></li>
+    </ul>
+    <div class="cta-top">
+      <a class="btn line" href="tel:010-4424-0974">☎ 전화</a>
+      <a class='btn green' href='/contact'>강의 문의</a>
+    </div>
+    <a class="admin-link" href="/admin" target="_blank" rel="nofollow noopener" title="관리자 게시판 (정숙님 계정으로만 열려요)">🔒 관리자</a>
+  </div>
+  <nav class="mnav"><a href='/'>🏠 홈</a><a href='/courses'>🎓 교육과정</a><a href='/learn'>📚 혼자 배우기</a><a class='on' href='/game'>🎮 배움 놀이터</a><a href='/books'>📖 북인사이트</a><a href='/news'>📰 강의 소식</a><a href='/files'>📄 자료실</a><a href='/about'>👩‍🏫 강사 소개</a><a href='/contact'>✉️ 강의 문의</a></nav>
+</header>
+
+<main>
+<section class="sg-hero"><div class="wrap">
+  <div class="sg-hero-in">
+    <span class="sg-tag">⛳ 배움 놀이터 · 새 게임</span>
+    <h1>방구석 스크린골프</h1>
+    <p class="sg-sub">스크린골프장에 가지 않아도, 휴대폰과 컴퓨터로<br>내 눈높이에서 치는 골프를 즐겨요.</p>
+    <div class="sg-hero-btns"><a class="sg-btn" href="#sg-play">🏌️ 바로 치기</a><a class="sg-btn w" href="#sg-more">🌐 다른 골프 게임 보기</a></div>
+  </div>
+</div></section>
+
+<section class="sg-sec" id="sg-play"><div class="wrap sg-wrap">
+  <div class="sg-head"><h2>손정숙 디지털세상 컨트리클럽 (3홀)</h2><p>방향을 맞추고, 스윙 버튼을 두 번 눌러 힘을 정해요. 설치도 가입도 필요 없어요.</p></div>
+  <div class="sg-game" id="sgGame">
+    <div class="sg-hud">
+      <div><small>홀</small><b id="sgHole">1번 홀</b></div>
+      <div><small>파</small><b id="sgPar">3</b></div>
+      <div><small>홀까지</small><b id="sgDist">-</b></div>
+      <div><small>타수</small><b id="sgStroke">0</b></div>
+      <div><small>바람</small><b id="sgWind">-</b></div>
+    </div>
+    <div class="sg-screen"><canvas id="sgCv" aria-label="골프 코스 화면"></canvas><div class="sg-pop" id="sgPop"></div></div>
+    <div class="sg-ctl">
+      <button type="button" class="sg-k" id="sgLeft" aria-label="왼쪽으로 조준">◀<span>왼쪽</span></button>
+      <button type="button" class="sg-club" id="sgClub"><small>클럽 (눌러서 바꾸기)</small><b id="sgClubName">드라이버</b><small id="sgClubTip"></small></button>
+      <button type="button" class="sg-k" id="sgRight" aria-label="오른쪽으로 조준"><span>오른쪽</span>▶</button>
+    </div>
+    <div class="sg-gauge" id="sgGauge"><i id="sgFill"></i><em id="sgTick" title="추천 힘"></em><span class="sg-100">100</span></div>
+    <button type="button" class="sg-swing" id="sgSwing">① 스윙 시작</button>
+    <p class="sg-msg" id="sgMsg">파란 화살표 방향으로 공이 날아가요. 노란 동그라미는 이 클럽으로 쳤을 때 떨어질 곳이에요.</p>
+    <div class="sg-tools"><button type="button" id="sgSound">🔊 소리 켜짐</button><button type="button" id="sgRestart">↺ 처음부터</button></div>
+    <table class="sg-card" id="sgCard"></table>
+  </div>
+  <div class="sg-how">
+    <h3>이렇게 쳐요</h3>
+    <ol>
+      <li><b>방향</b>: ◀ ▶ 버튼으로 파란 화살표를 깃발 쪽으로 맞춰요. 바람이 불면 바람 반대쪽으로 살짝!</li>
+      <li><b>클럽</b>: 거리에 맞는 클럽을 자동으로 골라 드려요. 바꾸고 싶으면 클럽 버튼을 눌러요.</li>
+      <li><b>스윙</b>: <b>스윙 시작</b>을 누르면 힘 막대가 오르내려요. 원하는 힘에서 <b>한 번 더</b> 누르면 공이 날아가요.</li>
+      <li><b>힘 막대의 하얀 줄</b>이 깃발까지 딱 맞는 힘이에요. 100을 넘기면 멀리 가지만 방향이 크게 흔들려요.</li>
+      <li>그린(깃발 둘레 동그란 잔디)에서는 <b>퍼터</b>로 굴려요. 홀에서 1m 안에 붙이면 <b>OK</b>로 한 타 만에 넣은 걸로 쳐 줘요.</li>
+    </ol>
+    <p class="sg-note">💡 컴퓨터에서는 <b>스페이스바</b>로 스윙, <b>← →</b>로 방향, <b>↑ ↓</b>로 클럽을 바꿀 수 있어요. 최고 기록은 이 휴대폰(브라우저)에만 저장돼요.</p>
+  </div>
+</div></section>
+
+<section class="sg-sec sg-alt" id="sg-more"><div class="wrap sg-wrap">
+  <div class="sg-head"><h2>인터넷에서 찾은 무료 골프 게임 4가지</h2><p>설치 없이 인터넷 창에서 바로 하는 골프 게임을 찾아 직접 열어 보고 골랐어요. 누르면 새 창으로 열려요.</p></div>
+  <div class="sg-list">
+    <article class="sg-item"><div class="sg-no">1</div><div>
+      <h3>골프 심 랩 프로 (Golf Sim Lab Pro) <span class="sg-b ko">한국어 화면</span></h3>
+      <p><b>휴대폰을 골프채처럼 휘둘러서</b> 치는 게임이에요. 스크린골프처럼 위에서 본 코스와 내 눈높이 화면이 같이 나오고, 캐디가 홀마다 설명해 줘요. 코스 12개, 180홀.</p>
+      <p class="sg-s">추천: 스크린골프 느낌을 제일 비슷하게 원하실 때 · 가입 없이 바로 시작</p>
+      <a class="sg-go" href="https://golfsimlab.app/play" target="_blank" rel="noopener">▶ 골프 심 랩 열기</a></div></article>
+    <article class="sg-item"><div class="sg-no">2</div><div>
+      <h3>원 페어웨이 골프 (One Fairway Golf) <span class="sg-b">영어 화면</span></h3>
+      <p>실제 골프장 같은 <b>18홀 코스 3곳</b>과 <b>클럽 14개</b>. 바람·경사·공이 놓인 자리까지 계산하는 진짜 같은 골프예요. 오늘의 홀에 하루 한 번 도전할 수도 있어요.</p>
+      <p class="sg-s">추천: 경치 좋은 코스에서 제대로 한 라운드 · 처음 열 때 25초쯤 걸려요</p>
+      <a class="sg-go" href="https://onefairwaygolf.com/play/" target="_blank" rel="noopener">▶ 원 페어웨이 열기</a></div></article>
+    <article class="sg-item"><div class="sg-no">3</div><div>
+      <h3>버추얼 피치 앤 퍼트 (Virtual Pitch &amp; Putt) <span class="sg-b">영어 화면</span></h3>
+      <p><b>내 눈높이(1인칭) 화면</b>으로 치는 짧은 파3 골프예요. 클럽은 9번 아이언·웨지·퍼터 3개뿐이라 쉬워요. <b>한 화면에서 친구와 번갈아</b> 칠 수 있어요.</p>
+      <p class="sg-s">추천: 수업이나 모임에서 여럿이 돌아가며 칠 때</p>
+      <a class="sg-go" href="https://virtualpitchandputt.co.uk/" target="_blank" rel="noopener">▶ 피치 앤 퍼트 열기</a></div></article>
+    <article class="sg-item"><div class="sg-no">4</div><div>
+      <h3>모시 링크스 (Mossy Links) <span class="sg-b">영어 화면</span></h3>
+      <p>동글동글 귀여운 3D 골프장에서 편안하게 치는 게임이에요. <b>광고가 없고</b> 잔잔한 소리가 나와요. 휴대폰 홈 화면에 추가해 앱처럼 쓸 수도 있어요.</p>
+      <p class="sg-s">추천: 복잡한 것 없이 쉬엄쉬엄 즐길 때</p>
+      <a class="sg-go" href="https://mossylinks.com/" target="_blank" rel="noopener">▶ 모시 링크스 열기</a></div></article>
+  </div>
+  <div class="sg-warn"><b>꼭 알아 두세요</b>
+    <ul>
+      <li>2~4번은 다른 회사가 운영하는 외국 사이트예요. 손정숙 디지털세상과 관계없고, 내용이 바뀔 수 있어요. (2026년 12월 확인)</li>
+      <li>무료로 즐길 수 있지만 게임 안에서 아이템을 파는 곳도 있어요. <b>카드번호·결제 창이 뜨면 누르지 마세요.</b></li>
+      <li>휴대폰을 휘두를 때는 손목에 힘을 꼭 주고, 주변에 사람·물건이 없는지 먼저 살펴요.</li>
+      <li>영어 화면이 어려우면 크롬에서 오른쪽 위 ⋮ → <b>번역</b>을 눌러 보세요.</li>
+    </ul>
+  </div>
+  <p class="sg-back">다른 게임도 해 볼까요? <a href="/game">🎮 척척 용어 놀이터</a> · <a href="/maeum">🌿 마음 산책</a> · <a href="/learn">📚 혼자 배우기</a></p>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>손정숙 디지털세상</b> · 청주 스마트폰·AI 교육 · 강사 손정숙 · ☎ <a href="tel:010-4424-0974">010-4424-0974</a><br>
+    <a href='/courses'>교육과정</a> · <a href='/learn'>혼자 배우기</a> · <a href='/game'>배움 놀이터</a> · <a href='/books'>북인사이트</a> · <a href='/news'>강의 소식</a> · <a href='/files'>자료실</a> · <a href='/about'>강사 소개</a> · <a href='/contact'>강의 문의</a><br>
+    <div class="sns">
+      <a class="sns-blog" href="https://blog.naver.com/jskamsa017" target="_blank" rel="noopener" aria-label="네이버 블로그 새 창 열기"><span class="ic">N</span>블로그</a>
+      <a class="sns-yt" href="https://www.youtube.com/@%EA%B0%90%EC%82%AC017" target="_blank" rel="noopener" aria-label="유튜브 새 창 열기"><span class="ic">▶</span>유튜브</a>
+      <a class="sns-ig" href="https://www.instagram.com/sonjs_digital/" target="_blank" rel="noopener" aria-label="인스타그램 새 창 열기"><span class="ic">◎</span>인스타그램</a>
+    </div>
+    © 2026 손정숙 디지털세상
+  </div>
+</footer>
+
+<div class="mobile-bar"><a href="tel:010-4424-0974">☎ 전화하기</a><a href='/contact'>✉️ 강의 문의</a></div>
+<script>
+(function(){
+'use strict';
+var HOLES=[
+ {name:'1번 홀',nick:'무심천 벚꽃 홀',par:3,L:135,px:5,bunk:[[-12,128,6,4],[13,141,6,4]],water:null},
+ {name:'2번 홀',nick:'상당산성 언덕 홀',par:4,L:310,px:-14,bunk:[[15,215,9,5],[-14,300,6,4]],water:null},
+ {name:'3번 홀',nick:'대청호 호숫가 홀',par:5,L:440,px:12,bunk:[[22,330,8,5],[-13,430,7,4]],water:[-90,245,90,268]}
+];
+var CLUBS=[['드라이버',210],['우드',185],['유틸리티',165],['7번 아이언',135],['9번 아이언',110],['피칭 웨지',90],['샌드 웨지',65],['어프로치',40],['퍼터',0]];
+var FW=16, GR=13, OB=45, OKR=1.0;
+var $=function(id){return document.getElementById(id)};
+var cv=$('sgCv'), cx=cv.getContext('2d');
+var sky=new Image(); sky.src='/golf-sky.webp'; sky.onload=function(){draw()};
+var W=800,H=500,HY=250,F=760,CAMB=6,CAMH=1.5;
+var S={}; var sound=true; var best=0; try{best=+(localStorage.getItem('sjs_golf_best')||0)}catch(e){}
+
+function rnd(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}}
+function cxAt(h,y){return h.px*Math.max(0,Math.min(y,h.L))/h.L}
+function dist(a,b,c,d){return Math.hypot(c-a,d-b)}
+
+function resize(){
+  var w=cv.parentNode.clientWidth||800, r=Math.min(window.devicePixelRatio||1,2);
+  W=Math.round(w*r); H=Math.round(Math.max(300,Math.min(w*0.62,560))*r);
+  cv.width=W; cv.height=H; cv.style.height=(H/r)+'px';
+  HY=H*0.5; F=W*0.95; draw();
+}
+
+function newRound(){
+  S={hole:0,scores:[],busy:false,phase:0};
+  startHole(0);
+}
+function startHole(i){
+  var h=HOLES[i]; var R=rnd(1234+i*77+Math.floor(Math.random()*1000));
+  S.hole=i; S.h=h; S.bx=0; S.by=0; S.prev=[0,0]; S.stroke=0; S.lie='티';
+  S.wind={s:Math.round(R()*40)/10, d:R()*Math.PI*2};
+  S.trees=[]; var tr=rnd(99+i*13);
+  for(var y=-10;y<h.L+60;y+=18){ for(var sd=-1;sd<=1;sd+=2){ var lat=sd*(26+tr()*34); S.trees.push([cxAt(h,y)+lat,y+tr()*10,6+tr()*5]); } }
+  for(var k=0;k<9;k++){ var a=(0.12+k/8*0.76)*Math.PI; S.trees.push([h.px+Math.cos(a)*(30+tr()*16), h.L+28+Math.sin(a)*(18+tr()*10), 7+tr()*4]); }
+  aimPin(); autoClub(); updHud(); renderCard();
+  msg(h.name+' · '+h.nick+' (파 '+h.par+', '+h.L+'m). 깃발을 향해 쳐 보세요!');
+  draw();
+}
+function aimPin(){ S.ang=Math.atan2(S.h.px-S.bx, S.h.L-S.by); }
+function toPin(){ return dist(S.bx,S.by,S.h.px,S.h.L); }
+function onGreen(){ return toPin()<=GR+2; }
+function autoClub(){
+  var d=toPin(); if(onGreen()){S.club=8;return}
+  var c=0; for(var i=0;i<8;i++){ if(CLUBS[i][1]*lieMul()>=d*0.97) c=i; }
+  if(S.lie!=='티' && c===0 && d<230) c=0;
+  S.club=c;
+}
+function lieMul(){ return S.lie==='러프'?0.85:S.lie==='벙커'?0.6:1; }
+function lieOf(x,y){
+  var h=S.h; if(dist(x,y,h.px,h.L)<=GR) return '그린';
+  for(var i=0;i<h.bunk.length;i++){var b=h.bunk[i]; if(((x-b[0])/b[2])*((x-b[0])/b[2])+((y-b[1])/b[3])*((y-b[1])/b[3])<=1) return '벙커';}
+  if(h.water && x>h.water[0]&&x<h.water[2]&&y>h.water[1]&&y<h.water[3]) return '물';
+  var lat=Math.abs(x-cxAt(h,y)); if(lat>OB||y>h.L+60||y<-15) return 'OB';
+  if(y<=4&&y>=-4&&lat<6) return '티';
+  if(lat<=FW&&y<=h.L+20) return '페어웨이';
+  return '러프';
+}
+function recPower(){
+  var c=CLUBS[S.club], d=toPin();
+  if(S.club===8) return 50;
+  var p=d/(c[1]*lieMul())*100; return p<=100?p:null;
+}
+function carry(){ var c=CLUBS[S.club]; return S.club===8? toPin() : c[1]*lieMul()*0.95; }
+
+/* ---------- 3D projection ---------- */
+function cam(){ return {x:S.bx-Math.sin(S.ang)*CAMB, y:S.by-Math.cos(S.ang)*CAMB, a:S.ang}; }
+function tc(C,x,y){ var dx=x-C.x,dy=y-C.y,s=Math.sin(C.a),c=Math.cos(C.a); return [dx*c-dy*s, dx*s+dy*c]; }
+function pj(l,f,z){ return [W/2+l/f*F, HY+(CAMH-(z||0))/f*F]; }
+function poly(C,pts,fill,stroke){
+  var P=pts.map(function(p){return tc(C,p[0],p[1])}), out=[], N=0.6;
+  for(var i=0;i<P.length;i++){ var a=P[i], b=P[(i+1)%P.length];
+    if(a[1]>=N) out.push(a);
+    if((a[1]>=N)!==(b[1]>=N)){ var t=(N-a[1])/(b[1]-a[1]); out.push([a[0]+(b[0]-a[0])*t,N]); } }
+  if(out.length<3) return;
+  cx.beginPath(); out.forEach(function(p,i){var s=pj(p[0],p[1]); i?cx.lineTo(s[0],s[1]):cx.moveTo(s[0],s[1])}); cx.closePath();
+  cx.fillStyle=fill; cx.fill(); if(stroke){cx.strokeStyle=stroke; cx.lineWidth=Math.max(1,W/500); cx.stroke();}
+}
+function ell(x,y,rx,ry,n){ var a=[]; for(var i=0;i<n;i++){var t=i/n*Math.PI*2; a.push([x+Math.cos(t)*rx,y+Math.sin(t)*ry])} return a; }
+
+function draw(ball){
+  if(!S.h) return; var h=S.h, C=cam();
+  // sky backdrop (ChatGPT 3D 배경)
+  cx.fillStyle='#6fc0f5'; cx.fillRect(0,0,W,H);
+  if(sky.complete&&sky.naturalWidth){ var iw=W*1.35, ih=iw*sky.naturalHeight/sky.naturalWidth, y0=HY-ih*0.55, off=((C.a/Math.PI*0.5)%1)*W*0.35;
+    cx.drawImage(sky,-W*0.175-off,y0,iw,ih); if(y0+ih<H){cx.fillStyle='#7bd645';cx.fillRect(0,y0+ih,W,H)} }
+  else { cx.fillStyle='#7bd645'; cx.fillRect(0,HY,W,H-HY); }
+  // OB 바깥 어둡게
+  // fairway stripes
+  for(var y=-4;y<h.L+20;y+=12){ var y2=y+12;
+    poly(C,[[cxAt(h,y)-FW,y],[cxAt(h,y)+FW,y],[cxAt(h,y2)+FW,y2],[cxAt(h,y2)-FW,y2]], (Math.floor(y/12)%2?'#9be86c':'#8fdf60')); }
+  poly(C,[[-6,-4],[6,-4],[6,4],[-6,4]],'#a8f07a','#6cbf45');
+  if(h.water) poly(C,[[h.water[0],h.water[1]],[h.water[2],h.water[1]],[h.water[2],h.water[3]],[h.water[0],h.water[3]]],'#45aee6','#2b86bf');
+  poly(C,ell(h.px,h.L,GR+3,GR+3,40),'#86d957');
+  poly(C,ell(h.px,h.L,GR,GR,40),'#b4f28a','#7fcc55');
+  h.bunk.forEach(function(b){poly(C,ell(b[0],b[1],b[2],b[3],24),'#f3e0a8','#d9c27e')});
+  // 조준선 + 떨어질 곳
+  if(!ball){ var cr=carry(); for(var d=8;d<cr;d+=Math.max(4,cr/14)){ var p=tc(C,S.bx+Math.sin(S.ang)*d,S.by+Math.cos(S.ang)*d); if(p[1]>0.6){var s=pj(p[0],p[1]); cx.fillStyle='rgba(30,122,214,.85)'; cx.beginPath(); cx.arc(s[0],s[1],Math.max(2,W/260),0,7); cx.fill();} }
+    var lx=S.bx+Math.sin(S.ang)*cr, ly=S.by+Math.cos(S.ang)*cr; poly(C,ell(lx,ly,Math.max(2.5,cr*0.05),Math.max(2.5,cr*0.05),24),'rgba(255,220,60,.55)','#ffb400'); }
+  // sprites: trees, OB stakes, flag
+  var sp=[];
+  S.trees.forEach(function(t){var p=tc(C,t[0],t[1]); if(p[1]>1) sp.push({f:p[1],k:'t',p:p,s:t[2]})});
+  for(var y=0;y<h.L+60;y+=30){ [-1,1].forEach(function(sd){var p=tc(C,cxAt(h,y)+sd*OB,y); if(p[1]>1) sp.push({f:p[1],k:'o',p:p})}); }
+  var fp=tc(C,h.px,h.L); if(fp[1]>0.8) sp.push({f:fp[1],k:'f',p:fp});
+  sp.sort(function(a,b){return b.f-a.f});
+  sp.forEach(function(o){ var b=pj(o.p[0],o.p[1],0);
+    if(o.k==='t'){ var top=pj(o.p[0],o.p[1],o.s*1.25), hgt=b[1]-top[1], r=hgt*0.38;
+      cx.fillStyle='#7a5230'; cx.fillRect(b[0]-r*0.12,b[1]-hgt*0.45,r*0.24,hgt*0.45);
+      cx.fillStyle='#2f9a3e'; cx.beginPath(); cx.arc(b[0],b[1]-hgt*0.62,r,0,7); cx.fill();
+      cx.fillStyle='#45b84f'; cx.beginPath(); cx.arc(b[0]-r*0.3,b[1]-hgt*0.72,r*0.6,0,7); cx.fill(); }
+    else if(o.k==='o'){ var t2=pj(o.p[0],o.p[1],1.2); cx.strokeStyle='#fff'; cx.lineWidth=Math.max(1.5,(b[1]-t2[1])*0.12); cx.beginPath(); cx.moveTo(b[0],b[1]); cx.lineTo(t2[0],t2[1]); cx.stroke(); }
+    else { var t3=pj(o.p[0],o.p[1],2.6), hh=Math.max(b[1]-t3[1],H*0.1); t3=[b[0],b[1]-hh];
+      cx.fillStyle='rgba(0,0,0,.35)'; cx.beginPath(); cx.ellipse(b[0],b[1],Math.max(2,hh*0.12),Math.max(1,hh*0.04),0,0,7); cx.fill();
+      cx.strokeStyle='#fff'; cx.lineWidth=Math.max(1.5,hh*0.04); cx.beginPath(); cx.moveTo(b[0],b[1]); cx.lineTo(t3[0],t3[1]); cx.stroke();
+      cx.fillStyle='#ff3b30'; cx.beginPath(); cx.moveTo(t3[0],t3[1]); cx.lineTo(t3[0]+hh*0.42,t3[1]+hh*0.13); cx.lineTo(t3[0],t3[1]+hh*0.27); cx.fill();
+      var fs=Math.max(13,W/48); cx.font='900 '+fs+'px Pretendard,sans-serif'; cx.textAlign='center'; cx.lineWidth=4; cx.strokeStyle='rgba(0,0,0,.55)';
+      var lab=Math.round(toPin())+'m'; cx.strokeText(lab,t3[0],t3[1]-fs*0.5); cx.fillStyle='#fff'; cx.fillText(lab,t3[0],t3[1]-fs*0.5); }
+  });
+  // ball
+  var bp = ball? tc(C,ball.x,ball.y) : tc(C,S.bx,S.by), bz=ball?ball.z:0;
+  if(bp[1]>0.6){ var g=pj(bp[0],bp[1],0), s2=pj(bp[0],bp[1],bz), r2=Math.max(W/300,0.12*F/bp[1]);
+    cx.fillStyle='rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(g[0],g[1],r2,r2*0.35,0,0,7); cx.fill();
+    var gr=cx.createRadialGradient(s2[0]-r2*0.35,s2[1]-r2*0.35,r2*0.1,s2[0],s2[1],r2); gr.addColorStop(0,'#fff'); gr.addColorStop(1,'#cfd6dd');
+    cx.fillStyle=gr; cx.beginPath(); cx.arc(s2[0],s2[1]-r2*(ball?0:1),r2,0,7); cx.fill(); }
+  // aim arrow
+  if(!ball){ var ax=W/2, ay=H*0.93, as=W/40; cx.fillStyle='rgba(30,122,214,.9)'; cx.beginPath(); cx.moveTo(ax,ay-as*1.6); cx.lineTo(ax+as,ay-as*0.4); cx.lineTo(ax-as,ay-as*0.4); cx.fill(); }
+  // wind badge
+  var wa=S.wind.d-C.a, wb=W/14, wx=wb*0.9, wy=wb*0.9;
+  cx.fillStyle='rgba(23,50,77,.78)'; cx.beginPath(); cx.arc(wx,wy,wb*0.75,0,7); cx.fill();
+  cx.save(); cx.translate(wx,wy); cx.rotate(wa); cx.fillStyle='#ffd23d'; cx.beginPath(); cx.moveTo(0,-wb*0.5); cx.lineTo(wb*0.25,wb*0.05); cx.lineTo(wb*0.09,wb*0.05); cx.lineTo(wb*0.09,wb*0.45); cx.lineTo(-wb*0.09,wb*0.45); cx.lineTo(-wb*0.09,wb*0.05); cx.lineTo(-wb*0.25,wb*0.05); cx.fill(); cx.restore();
+  cx.font='800 '+Math.max(11,W/60)+'px Pretendard,sans-serif'; cx.fillStyle='#fff'; cx.textAlign='center'; cx.fillText('바람',wx,wy+wb*1.05);
+  minimap(ball);
+}
+function minimap(ball){
+  var h=S.h, mw=W*0.13, mh=W*0.2, mx=W-mw-W*0.02, my=W*0.02, top=h.L+25, bot=-8, sx=mw/110, sy=mh/(top-bot);
+  var X=function(x){return mx+mw/2+x*sx*1.0}, Y=function(y){return my+mh-(y-bot)*sy};
+  cx.fillStyle='rgba(23,50,77,.75)'; cx.fillRect(mx-4,my-4,mw+8,mh+8);
+  cx.fillStyle='#4fa83a'; cx.fillRect(mx,my,mw,mh);
+  cx.fillStyle='#8fdf60'; cx.beginPath(); cx.moveTo(X(-FW),Y(0)); cx.lineTo(X(FW),Y(0)); cx.lineTo(X(h.px+FW),Y(h.L+20)); cx.lineTo(X(h.px-FW),Y(h.L+20)); cx.fill();
+  if(h.water){cx.fillStyle='#45aee6'; cx.fillRect(mx,Y(h.water[3]),mw,(h.water[3]-h.water[1])*sy)}
+  cx.fillStyle='#b4f28a'; cx.beginPath(); cx.ellipse(X(h.px),Y(h.L),GR*sx,GR*sy,0,0,7); cx.fill();
+  cx.fillStyle='#f3e0a8'; h.bunk.forEach(function(b){cx.beginPath(); cx.ellipse(X(b[0]),Y(b[1]),b[2]*sx,b[3]*sy,0,0,7); cx.fill()});
+  cx.fillStyle='#ff3b30'; cx.beginPath(); cx.arc(X(h.px),Y(h.L),Math.max(2.5,W/220),0,7); cx.fill();
+  var bx=ball?ball.x:S.bx, by=ball?ball.y:S.by;
+  if(!ball){ cx.strokeStyle='#ffd23d'; cx.lineWidth=Math.max(1,W/500); cx.beginPath(); cx.moveTo(X(bx),Y(by)); var cr=carry(); cx.lineTo(X(bx+Math.sin(S.ang)*cr),Y(by+Math.cos(S.ang)*cr)); cx.stroke(); }
+  cx.fillStyle='#fff'; cx.strokeStyle='#17324d'; cx.lineWidth=1.5; cx.beginPath(); cx.arc(X(bx),Math.max(my,Math.min(my+mh,Y(by))),Math.max(3,W/180),0,7); cx.fill(); cx.stroke();
+}
+
+/* ---------- 스윙 ---------- */
+var gT0=0, gRAF=0, gP=0;
+function gauge(){ var t=(performance.now()-gT0)/2400; var ph=t%1; gP=(ph<0.5?ph*2:(1-ph)*2)*110; $('sgFill').style.width=(gP/110*100)+'%'; gRAF=requestAnimationFrame(gauge); }
+function swing(){
+  if(S.busy||S.done) return;
+  var b=$('sgSwing');
+  if(S.phase===0){ S.phase=1; gT0=performance.now(); gauge(); b.textContent='② 지금! (힘 정하기)'; b.classList.add('go'); beep(520,.05); return; }
+  cancelAnimationFrame(gRAF); S.phase=0; b.classList.remove('go'); b.textContent='① 스윙 시작'; shoot(gP);
+}
+function shoot(pw){
+  var h=S.h, c=CLUBS[S.club], putt=S.club===8, over=pw>100;
+  S.stroke++; S.prev=[S.bx,S.by]; S.busy=true; $('sgSwing').disabled=true;
+  var d, dev;
+  if(putt){ d=pw/100*Math.max(3,toPin()*2); dev=(Math.random()-.5)*2*1.0; }
+  else { d=c[1]*(pw/100)*lieMul()*(over?1.04:1); dev=(Math.random()-.5)*2*(2.2+(over?7:0)+(S.lie==='러프'?1.5:0)+(S.lie==='벙커'?3:0)); }
+  var a=S.ang+dev*Math.PI/180, ws=putt?0:S.wind.s, wa=S.wind.d;
+  var along=ws*Math.cos(wa-a)*0.012*d, cross=ws*Math.sin(wa-a)*0.02*d;
+  var tot=d+along, ex=S.bx+Math.sin(a)*tot+Math.cos(a)*cross, ey=S.by+Math.cos(a)*tot-Math.sin(a)*cross;
+  hit(putt);
+  var apex=putt?0:Math.min(38,tot*0.17), dur=putt?1100+tot*40:1500+tot*6, t0=performance.now(), sx=S.bx, sy=S.by;
+  (function fly(){ var t=Math.min(1,(performance.now()-t0)/dur), tt=putt?1-Math.pow(1-t,2):t, tc2=Math.min(1,tt/0.82);
+    var bx=sx+(ex-sx)*tt+Math.cos(a)*cross*0*(tt), by=sy+(ey-sy)*tt, bz=putt?0:apex*4*tc2*(1-tc2);
+    draw({x:bx,y:by,z:bz});
+    if(t<1) requestAnimationFrame(fly); else land(ex,ey,tot,putt);
+  })();
+}
+function land(x,y,tot,putt){
+  var h=S.h, L=lieOf(x,y), dp=dist(x,y,h.px,h.L), txt='', cls='', sub='';
+  var holed=false;
+  if(dp<0.45 && (putt||dp<0.3||true)){ holed=true; }
+  else if(dp<=OKR && L!=='물'){ S.stroke++; holed=true; txt='OK!'; sub='컨시드 1타 추가'; cls='blue'; }
+  if(holed){ S.bx=h.px; S.by=h.L; finishHole(txt,sub,cls); return; }
+  if(L==='물'){ S.stroke++; S.by=h.water[1]-8; S.bx=cxAt(h,S.by); S.lie='페어웨이'; pop('해저드','물에 빠졌어요 · 1벌타','gray'); say('물에 빠졌어요. 벌타 한 타예요.'); boo(); }
+  else if(L==='OB'){ S.stroke++; S.bx=S.prev[0]; S.by=S.prev[1]; S.lie=lieOf(S.bx,S.by); pop('OB','경계 밖 · 1벌타, 그 자리에서 다시','gray'); say('오비예요. 벌타 받고 다시 쳐요.'); boo(); }
+  else { S.bx=x; S.by=y; S.lie=L;
+    var good = putt? dp<3 : (L==='페어웨이'||L==='그린');
+    pop(putt?(dp<3?'아까워요!':'퍼팅'):(good?'나이스 샷!':(L==='벙커'?'벙커':'러프')), Math.round(tot)+'m · 남은 거리 '+(dp<10?dp.toFixed(1):Math.round(dp))+'m', good?'':'gray');
+    if(good){ cheer(); say(putt?'아까워요!':'나이스 샷!'); } }
+  if(S.stroke>=h.par*2){ S.stroke=h.par*2; setTimeout(function(){finishHole('더블파','여기까지! 다음 홀로 가요','gray')},1300); return; }
+  setTimeout(function(){ aimPin(); autoClub(); S.busy=false; $('sgSwing').disabled=false; updHud(); draw();
+    msg('공이 '+S.lie+'에 있어요. 홀까지 '+(toPin()<10?toPin().toFixed(1):Math.round(toPin()))+'m. '+(S.club===8?'퍼터: 하얀 줄(절반)이 홀까지 딱 맞는 힘이에요.':'추천 클럽은 '+CLUBS[S.club][0]+'이에요.'));
+  },1500);
+}
+var NAMES={'-3':'알바트로스','-2':'이글','-1':'버디','0':'파','1':'보기','2':'더블 보기','3':'트리플 보기'};
+function finishHole(txt,sub,cls){
+  var h=S.h, d=S.stroke-h.par, nm=S.stroke===1?'홀인원':(NAMES[d]||('+'+d));
+  S.scores[S.hole]=S.stroke; updHud(); renderCard();
+  if(!txt){ txt=nm+'!'; sub=S.stroke+'타 만에 들어갔어요'; cls=d<=0?'':'blue'; }
+  else sub=(sub?sub+' · ':'')+nm+' ('+S.stroke+'타)';
+  pop(txt,sub,cls); if(d<=0) {cheer(); setTimeout(cheer,300);} say(nm+'!');
+  var last=S.hole===HOLES.length-1;
+  setTimeout(function(){
+    if(!last){ S.busy=false; $('sgSwing').disabled=false; startHole(S.hole+1); }
+    else { var tot=S.scores.reduce(function(a,b){return a+b},0), par=HOLES.reduce(function(a,b){return a+b.par},0), df=tot-par;
+      S.done=true; $('sgSwing').disabled=false; $('sgSwing').textContent='↺ 한 바퀴 더 치기';
+      var isBest=!best||tot<best; if(isBest){best=tot; try{localStorage.setItem('sjs_golf_best',tot)}catch(e){}} renderCard();
+      pop('라운드 끝!',tot+'타 ('+(df>0?'+'+df:df===0?'이븐':df)+')'+(isBest?' · 최고 기록!':''),'');
+      msg('수고하셨어요! 3홀 '+tot+'타, 파보다 '+(df>0?df+'타 많아요':df<0?(-df)+'타 적어요':'딱 맞췄어요')+'. 최고 기록 '+best+'타. 아래 다른 골프 게임도 구경해 보세요.'); say('라운드가 끝났어요. 수고하셨어요!'); }
+  },2600);
+}
+
+/* ---------- 화면 표시 ---------- */
+var popT=0;
+function pop(t,s,cls){ var p=$('sgPop'); p.className='sg-pop '+(cls||''); p.innerHTML=t+(s?'<small>'+s+'</small>':''); void p.offsetWidth; p.classList.add('on'); clearTimeout(popT); popT=setTimeout(function(){p.classList.remove('on')},1400); }
+function msg(t){ $('sgMsg').textContent=t; }
+function updHud(){
+  var h=S.h; $('sgHole').textContent=h.name; $('sgPar').textContent=h.par; $('sgDist').textContent=(toPin()<10?toPin().toFixed(1):Math.round(toPin()))+'m';
+  $('sgStroke').textContent=S.stroke; $('sgWind').textContent=S.wind.s.toFixed(1)+'m/s';
+  $('sgClubName').textContent=CLUBS[S.club][0];
+  var rp=recPower(), tk=$('sgTick');
+  $('sgClubTip').textContent=S.club===8?'굴리기':('최대 약 '+Math.round(CLUBS[S.club][1]*lieMul())+'m');
+  if(rp!=null){ tk.style.display='block'; tk.style.left=(rp/110*100)+'%'; } else tk.style.display='none';
+}
+function renderCard(){
+  var t='<tr><th>홀</th>'+HOLES.map(function(h){return '<th>'+(HOLES.indexOf(h)+1)+'</th>'}).join('')+'<th>합계</th></tr>';
+  t+='<tr><td>파</td>'+HOLES.map(function(h){return '<td>'+h.par+'</td>'}).join('')+'<td>'+HOLES.reduce(function(a,b){return a+b.par},0)+'</td></tr>';
+  var sum=0; t+='<tr><td>내 타수</td>'+HOLES.map(function(h,i){var s=S.scores[i]; if(s==null) return '<td>-</td>'; sum+=s; return '<td class="'+(s<h.par?'u':s>h.par?'d':'')+'">'+s+'</td>'}).join('')+'<td><b>'+(sum||'-')+'</b></td></tr>';
+  t+='<tr><td>최고 기록</td><td colspan="'+(HOLES.length+1)+'">'+(best?best+'타':'아직 없어요')+'</td></tr>';
+  $('sgCard').innerHTML=t;
+}
+
+/* ---------- 소리 ---------- */
+var AC=null; function ac(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){} } return AC; }
+function beep(f,d,type,vol){ if(!sound) return; var a=ac(); if(!a) return; var o=a.createOscillator(), g=a.createGain(); o.type=type||'sine'; o.frequency.value=f; g.gain.setValueAtTime(vol||.15,a.currentTime); g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d); o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime+d); }
+function hit(putt){ if(putt){beep(900,.08,'triangle',.2)} else { beep(180,.12,'square',.18); beep(1200,.05,'triangle',.12);} }
+function cheer(){ [660,880,1100].forEach(function(f,i){setTimeout(function(){beep(f,.18,'triangle',.12)},i*110)}); }
+function boo(){ beep(220,.35,'sawtooth',.08); }
+var koV=null; function say(t){ if(!sound||!window.speechSynthesis) return; try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang='ko-KR'; u.rate=1.05; if(!koV){koV=speechSynthesis.getVoices().filter(function(v){return /ko/i.test(v.lang)})[0]} if(koV) u.voice=koV; speechSynthesis.speak(u);}catch(e){} }
+
+/* ---------- 버튼 ---------- */
+function turn(d){ if(S.busy||S.phase) return; S.ang+=d*Math.PI/180; draw(); }
+$('sgLeft').onclick=function(){turn(-2)}; $('sgRight').onclick=function(){turn(2)};
+$('sgClub').onclick=function(){ if(S.busy||S.phase) return; S.club=(S.club+1)%CLUBS.length; if(S.club===8&&!onGreen()) S.club=0; if(S.club!==8&&onGreen()) S.club=8; updHud(); draw(); };
+$('sgSwing').onclick=function(){ ac(); if(S.done){ S.done=false; $('sgSwing').textContent='① 스윙 시작'; newRound(); return; } swing(); };
+$('sgSound').onclick=function(){ sound=!sound; this.textContent=sound?'🔊 소리 켜짐':'🔇 소리 꺼짐'; if(!sound&&window.speechSynthesis) speechSynthesis.cancel(); };
+$('sgRestart').onclick=function(){ if(S.busy) return; cancelAnimationFrame(gRAF); S.phase=0; $('sgSwing').classList.remove('go'); $('sgSwing').textContent='① 스윙 시작'; $('sgSwing').disabled=false; newRound(); };
+var holdT=0; ['sgLeft','sgRight'].forEach(function(id){ var b=$(id), d=id==='sgLeft'?-1:1; b.addEventListener('pointerdown',function(){ clearInterval(holdT); holdT=setInterval(function(){turn(d)},140) }); ['pointerup','pointerleave','pointercancel'].forEach(function(e){b.addEventListener(e,function(){clearInterval(holdT)})}); });
+document.addEventListener('keydown',function(e){ var r=$('sgGame').getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if(e.code==='Space'||e.key==='Enter'){ if(document.activeElement&&document.activeElement.id&&document.activeElement.id!=='sgSwing'&&e.key==='Enter') return; e.preventDefault(); $('sgSwing').click(); }
+  else if(e.key==='ArrowLeft'){e.preventDefault();turn(-1)} else if(e.key==='ArrowRight'){e.preventDefault();turn(1)}
+  else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault(); $('sgClub').click();} });
+window.addEventListener('resize',resize);
+newRound(); resize();
+})();
+
+</script>
+</body>
+</html>
