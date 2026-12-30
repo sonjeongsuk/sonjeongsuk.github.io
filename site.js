@@ -77,7 +77,7 @@
 
 /* 12월 1~26일: 크리스마스 배경 + 눈 / 12월 27일~1월 7일: 새해 인사 (2026-12-30 날짜 구분) */
 (function(){function xmasInit(){var h=document.querySelector('.hero');if(!h)return;var d=new Date(),mo=d.getMonth(),da=d.getDate();
-if((mo===11&&da>26)||(mo===0&&da<8)){var kk=h.querySelector('.kicker');if(kk){var g=document.createElement('span');g.className='greet';g.textContent='🌅 '+(d.getFullYear()+(mo===11?1:0))+'년 새해 복 많이 받으세요';kk.appendChild(g);}return;}
+if((mo===11&&da>26)||(mo===0&&da<8)){var kk=h.querySelector('.kicker');if(kk&&!kk.querySelector('.greet')){var g=document.createElement('span');g.className='greet';g.textContent='🌅 '+(d.getFullYear()+(mo===11?1:0))+'년 새해 복 많이 받으세요';kk.appendChild(g);}return;}
 if(mo!==11)return;h.classList.add('xmas');
 var k=h.querySelector('.kicker');if(k&&!k.querySelector('.xmas-hi')){var s=document.createElement('span');s.className='xmas-hi';s.textContent='🎄 Merry Christmas';k.appendChild(s);}
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
