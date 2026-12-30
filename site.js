@@ -45,7 +45,8 @@
     }
     lessons.forEach(function(l){ var d=l.querySelector('.did'); if(d) d.onclick=function(){ if(done[l.id]) delete done[l.id]; else done[l.id]=1; try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){} paint(); }; });
     paint();
-    if(location.hash){ var t=document.getElementById(location.hash.slice(1)); if(t && t.classList.contains('lesson')) t.open=true; }
+    function openHash(){ if(!location.hash) return; var t=document.getElementById(decodeURIComponent(location.hash.slice(1))); if(t && t.classList.contains('lesson')){ t.open=true; t.scrollIntoView(); } }
+    openHash(); window.addEventListener('hashchange',openHash);
 
     // 분류 버튼
     var fb=[].slice.call(document.querySelectorAll('.lfilters button'));
@@ -74,26 +75,15 @@
 })();
 
 
-/* 12월이면 첫 화면을 크리스마스 배경 + 내리는 눈으로 */
-(function(){function xmasInit(){var h=document.querySelector('.hero');if(!h)return;var d=new Date();if(d.getMonth()!==11)return;h.classList.add('xmas');
+/* 12월 1~26일: 크리스마스 배경 + 눈 / 12월 27일~1월 7일: 새해 인사 (2026-12-30 날짜 구분) */
+(function(){function xmasInit(){var h=document.querySelector('.hero');if(!h)return;var d=new Date(),mo=d.getMonth(),da=d.getDate();
+if((mo===11&&da>26)||(mo===0&&da<8)){var kk=h.querySelector('.kicker');if(kk){var g=document.createElement('span');g.className='greet';g.textContent='🌅 '+(d.getFullYear()+(mo===11?1:0))+'년 새해 복 많이 받으세요';kk.appendChild(g);}return;}
+if(mo!==11)return;h.classList.add('xmas');
 var k=h.querySelector('.kicker');if(k&&!k.querySelector('.xmas-hi')){var s=document.createElement('span');s.className='xmas-hi';s.textContent='🎄 Merry Christmas';k.appendChild(s);}
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var box=document.createElement('div');box.className='snow';box.setAttribute('aria-hidden','true');var n=window.innerWidth<700?28:55;
 for(var i=0;i<n;i++){var f=document.createElement('i');var z=2+Math.random()*5;f.style.width=f.style.height=z+'px';f.style.left=(Math.random()*100)+'%';f.style.opacity=(.45+Math.random()*.5).toFixed(2);f.style.animationDuration=(7+Math.random()*9).toFixed(1)+'s';f.style.animationDelay=(-Math.random()*14).toFixed(1)+'s';box.appendChild(f);}
 h.insertBefore(box,h.firstChild);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',xmasInit);else xmasInit();})();
 
-/* 개인 서재: 접근 권한은 Google 웹 앱에서 확인합니다. */
-(function(){
-  function addShelf(){
-    var admin=document.querySelector('header .admin-link');
-    if(!admin||document.querySelector('.shelf-link'))return;
-    var style=document.createElement('style');
-    style.textContent='.private-nav{display:grid;gap:3px;flex:none}.private-nav a{display:flex;align-items:center;justify-content:center;gap:4px;padding:3px 9px;min-height:27px;line-height:1.25;font-size:13px;font-weight:700;white-space:nowrap;border-radius:20px;text-decoration:none}.private-nav .shelf-link{background:#164e43;color:white;border:1px solid #164e43;font-size:14px}.private-nav .shelf-link:hover,.private-nav .shelf-link:focus-visible{background:#0c372f;outline:2px solid #dfa84b}.shelf-link svg{width:14px;height:14px}@media(max-width:1100px){header .wrap.nav{padding-inline:14px;gap:6px}header .menu a{padding-inline:4px}}@media(max-width:540px){header .cta-top{display:none}}@media(max-width:355px){header .logo .mark{display:none}header .logo b{font-size:17px}}';
-    document.head.appendChild(style);
-    var group=document.createElement('div'),a=document.createElement('a');group.className='private-nav';
-    a.className='shelf-link';a.href='https://script.google.com/macros/s/AKfycbx4L3oPzn8cyep23KUan52ByvRjTO4aTcCQ7df-UEL70JU9PYb52z_0tninDzdnWU2K0g/exec';a.rel='noreferrer noopener nofollow';a.target='_blank';a.title='나의서재 (본인 전용, 새 창)';
-    a.innerHTML='<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2M10 12v3"/></svg>나의서재';
-    admin.parentNode.insertBefore(group,admin);group.appendChild(a);group.appendChild(admin);
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addShelf);else addShelf();
-})();
+/* 휴대폰 위쪽 메뉴: 지금 보는 메뉴가 화면 안에 보이도록 (2026-12-30) */
+(function(){function mv(){var n=document.querySelector('.mnav'),a=n&&n.querySelector('.on');if(!a||!n.offsetWidth)return;n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.offsetWidth-a.offsetWidth)/2;}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mv);else mv();window.addEventListener('load',mv);})();

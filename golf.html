@@ -15,10 +15,18 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sonjs.com/golf-og.jpg">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="style.css">
-<script src="/site.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://sonjs.com/golf">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://sonjs.com/"},{"@type":"ListItem","position":2,"name":"방구석 스크린골프 · 무료 골프 게임","item":"https://sonjs.com/golf"}]}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#16755a">
+<link rel="preload" href="/gmarket-medium-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/gmarket-bold-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=20261230">
+<script>try{if(localStorage.getItem('bigText')==='1')document.documentElement.classList.add('big')}catch(e){}</script>
+<script src="/site.js?v=20261230" defer></script>
 <link rel="preload" as="image" href="/golf-hero.webp"><link rel="preload" as="image" href="/golf-sky.webp">
 <style>
 .sg-hero{position:relative;min-height:440px;display:flex;align-items:center;background:#cfe9ff url(/golf-hero.webp) center right/cover no-repeat;color:#fff}
@@ -26,7 +34,7 @@
 .sg-hero .wrap{position:relative;width:100%}
 .sg-hero-in{max-width:520px;padding:40px 0}
 .sg-tag{display:inline-block;background:rgba(255,255,255,.95);color:#16755a;font-weight:800;font-size:17px;border-radius:999px;padding:6px 14px}
-.sg-hero h1{font-family:'Jua',Pretendard,sans-serif;font-weight:400;font-size:56px;line-height:1.1;margin:12px 0 8px;text-shadow:0 3px 0 #0f5a45,0 8px 20px rgba(0,0,0,.35)}
+.sg-hero h1{font-family:'Gmarket Display',sans-serif;font-weight:400;font-size:56px;line-height:1.1;margin:12px 0 8px;text-shadow:0 3px 0 #0f5a45,0 8px 20px rgba(0,0,0,.35)}
 .sg-sub{font-size:21px;font-weight:700;line-height:1.55;margin:0 0 20px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
 .sg-hero-btns{display:flex;gap:10px;flex-wrap:wrap}
 .sg-btn{display:inline-block;background:#ff8a2b;color:#fff;font-weight:900;font-size:20px;border-radius:16px;padding:14px 22px;text-decoration:none;box-shadow:0 5px 0 #c7621a}
@@ -35,7 +43,7 @@
 .sg-sec.sg-alt{background:#fff}
 .sg-wrap{max-width:920px}
 .sg-head{text-align:center;margin-bottom:18px}
-.sg-head h2{font-family:'Jua',Pretendard,sans-serif;font-weight:400;font-size:34px;margin:0 0 6px;color:#17324d}
+.sg-head h2{font-family:'Gmarket Display',sans-serif;font-weight:400;font-size:34px;margin:0 0 6px;color:#17324d}
 .sg-head p{font-size:19px;color:#565e68;margin:0}
 .sg-game{background:#fff;border-radius:26px;padding:14px;box-shadow:0 16px 40px -22px rgba(20,60,40,.5);border:2px solid #e2efe7}
 .sg-hud{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
@@ -44,7 +52,7 @@
 .sg-hud b{font-size:21px;font-weight:900;white-space:nowrap}
 .sg-screen{position:relative;border-radius:18px;overflow:hidden;background:#8fd0ff;border:4px solid #17324d}
 #sgCv{display:block;width:100%;height:auto;touch-action:manipulation}
-.sg-pop{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;font-family:'Jua',Pretendard,sans-serif;font-size:46px;color:#fff;text-align:center;line-height:1.15;background:linear-gradient(180deg,#ffa23d,#ff5a2a);border:5px solid #fff;border-radius:26px;padding:10px 28px;box-shadow:0 8px 0 #c9361a,0 18px 36px rgba(0,0,0,.3);text-shadow:0 3px 0 #c9361a;white-space:nowrap;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .25s}
+.sg-pop{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;font-family:'Gmarket Display',sans-serif;font-size:46px;color:#fff;text-align:center;line-height:1.15;background:linear-gradient(180deg,#ffa23d,#ff5a2a);border:5px solid #fff;border-radius:26px;padding:10px 28px;box-shadow:0 8px 0 #c9361a,0 18px 36px rgba(0,0,0,.3);text-shadow:0 3px 0 #c9361a;white-space:nowrap;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .25s}
 .sg-pop small{display:block;font-size:22px}
 .sg-pop.on{transform:translate(-50%,-50%) scale(1);opacity:1}
 .sg-pop.blue{background:linear-gradient(180deg,#4fb6ff,#1e7ad6);box-shadow:0 8px 0 #135aa3,0 18px 36px rgba(0,0,0,.3);text-shadow:0 3px 0 #135aa3}
@@ -61,7 +69,7 @@
 .sg-gauge i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#2fbf71,#ffd23d 70%,#ff5a2a)}
 .sg-gauge em{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:#fff;border:2px solid #17324d;border-radius:3px;display:none}
 .sg-100{position:absolute;left:90.9%;top:0;bottom:0;border-left:3px dashed #d63c3c;font-size:13px;font-weight:900;color:#d63c3c;padding-left:3px;line-height:28px}
-.sg-swing{display:block;width:100%;background:linear-gradient(180deg,#2fbf71,#16955a);color:#fff;font-family:'Jua',Pretendard,sans-serif;font-size:32px;border-radius:20px;padding:16px;box-shadow:0 7px 0 #0f6b40}
+.sg-swing{display:block;width:100%;background:linear-gradient(180deg,#2fbf71,#16955a);color:#fff;font-family:'Gmarket Display',sans-serif;font-size:32px;border-radius:20px;padding:16px;box-shadow:0 7px 0 #0f6b40}
 .sg-swing.go{background:linear-gradient(180deg,#ff8a2b,#e0601a);box-shadow:0 7px 0 #a8460f;animation:sgpulse .7s ease-in-out infinite alternate}
 .sg-swing:disabled{opacity:.55;cursor:default;animation:none}
 @keyframes sgpulse{to{transform:scale(1.02)}}
@@ -73,12 +81,12 @@
 .sg-card th{background:#17324d;color:#fff;font-weight:800}
 .sg-card td.u{color:#d63c3c;font-weight:900}.sg-card td.d{color:#1e7ad6;font-weight:900}
 .sg-how{margin-top:18px;background:#fff;border-radius:22px;padding:18px 20px;border:2px solid #e2efe7}
-.sg-how h3{font-family:'Jua',Pretendard,sans-serif;font-weight:400;font-size:26px;margin:0 0 8px;color:#16755a}
+.sg-how h3{font-family:'Gmarket Display',sans-serif;font-weight:400;font-size:26px;margin:0 0 8px;color:#16755a}
 .sg-how ol{margin:0;padding-left:24px;font-size:19px;line-height:1.7}
 .sg-note{font-size:17px;color:#565e68;margin:10px 0 0}
 .sg-list{display:grid;gap:14px}
 .sg-item{display:flex;gap:14px;background:#f8fbff;border:2px solid #dbe9f7;border-radius:22px;padding:16px 18px}
-.sg-no{flex:none;width:46px;height:46px;border-radius:50%;background:#1e7ad6;color:#fff;font-family:'Jua',sans-serif;font-size:26px;display:flex;align-items:center;justify-content:center}
+.sg-no{flex:none;width:46px;height:46px;border-radius:50%;background:#1e7ad6;color:#fff;font-family:'Gmarket Display',sans-serif;font-size:26px;display:flex;align-items:center;justify-content:center}
 .sg-item h3{margin:2px 0 6px;font-size:22px;color:#17324d;line-height:1.35}
 .sg-item p{margin:0 0 6px;font-size:18.5px;line-height:1.6;word-break:keep-all}
 .sg-s{color:#16755a;font-weight:700;font-size:17px!important}
@@ -93,6 +101,7 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
 
 <header>
   <div class="wrap nav">
@@ -100,7 +109,7 @@
     <ul class="menu">
       <li><a href='/courses'><span class="i" style="background:#e3f5ec">🎓</span>교육과정</a></li>
       <li><a href='/learn'><span class="i" style="background:#fdeaea">📚</span>혼자 배우기</a></li>
-      <li><a class='on' href='/game'><span class="i" style="background:#e4f6d6">🎮</span>배움 놀이터</a></li>
+      <li><a class='on' aria-current='page' href='/game'><span class="i" style="background:#e4f6d6">🎮</span>배움 놀이터</a></li>
       <li><a href='/books'><span class="i" style="background:#fff3cf">📖</span>북인사이트</a></li>
       <li><a href='/news'><span class="i" style="background:#fff0dd">📰</span>강의 소식</a></li>
       <li><a href='/files'><span class="i" style="background:#efe8fb">📄</span>자료실</a></li>
@@ -110,12 +119,12 @@
       <a class="btn line" href="tel:010-4424-0974">☎ 전화</a>
       <a class='btn green' href='/contact'>강의 문의</a>
     </div>
-    <a class="admin-link" href="/admin" target="_blank" rel="nofollow noopener" title="관리자 게시판 (정숙님 계정으로만 열려요)">🔒 관리자</a>
+    <div class="private-nav"><a class="shelf-link" href="https://script.google.com/macros/s/AKfycbx4L3oPzn8cyep23KUan52ByvRjTO4aTcCQ7df-UEL70JU9PYb52z_0tninDzdnWU2K0g/exec" target="_blank" rel="noreferrer noopener nofollow" title="나의서재 (본인 전용, 새 창)"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2M10 12v3"/></svg>나의서재</a><a class="admin-link" href="/admin" target="_blank" rel="nofollow noopener" title="관리자 게시판 (정숙님 계정으로만 열려요)">🔒 관리자</a></div>
   </div>
-  <nav class="mnav"><a href='/'>🏠 홈</a><a href='/courses'>🎓 교육과정</a><a href='/learn'>📚 혼자 배우기</a><a class='on' href='/game'>🎮 배움 놀이터</a><a href='/books'>📖 북인사이트</a><a href='/news'>📰 강의 소식</a><a href='/files'>📄 자료실</a><a href='/about'>👩‍🏫 강사 소개</a><a href='/contact'>✉️ 강의 문의</a></nav>
+  <nav class="mnav" aria-label="메뉴"><a href='/'>🏠 홈</a><a href='/courses'>🎓 교육과정</a><a href='/learn'>📚 혼자 배우기</a><a class='on' aria-current='page' href='/game'>🎮 배움 놀이터</a><a href='/books'>📖 북인사이트</a><a href='/news'>📰 강의 소식</a><a href='/files'>📄 자료실</a><a href='/about'>👩‍🏫 강사 소개</a><a href='/contact'>✉️ 강의 문의</a></nav>
 </header>
 
-<main>
+<main id="main">
 <section class="sg-hero"><div class="wrap">
   <div class="sg-hero-in">
     <span class="sg-tag">⛳ 배움 놀이터 · 새 게임</span>
@@ -328,7 +337,7 @@ function draw(ball){
       cx.fillStyle='rgba(0,0,0,.35)'; cx.beginPath(); cx.ellipse(b[0],b[1],Math.max(2,hh*0.12),Math.max(1,hh*0.04),0,0,7); cx.fill();
       cx.strokeStyle='#fff'; cx.lineWidth=Math.max(1.5,hh*0.04); cx.beginPath(); cx.moveTo(b[0],b[1]); cx.lineTo(t3[0],t3[1]); cx.stroke();
       cx.fillStyle='#ff3b30'; cx.beginPath(); cx.moveTo(t3[0],t3[1]); cx.lineTo(t3[0]+hh*0.42,t3[1]+hh*0.13); cx.lineTo(t3[0],t3[1]+hh*0.27); cx.fill();
-      var fs=Math.max(13,W/48); cx.font='900 '+fs+'px Pretendard,sans-serif'; cx.textAlign='center'; cx.lineWidth=4; cx.strokeStyle='rgba(0,0,0,.55)';
+      var fs=Math.max(13,W/48); cx.font='900 '+fs+'px "Gmarket Sans",sans-serif'; cx.textAlign='center'; cx.lineWidth=4; cx.strokeStyle='rgba(0,0,0,.55)';
       var lab=Math.round(toPin())+'m'; cx.strokeText(lab,t3[0],t3[1]-fs*0.5); cx.fillStyle='#fff'; cx.fillText(lab,t3[0],t3[1]-fs*0.5); }
   });
   // ball
@@ -343,7 +352,7 @@ function draw(ball){
   var wa=S.wind.d-C.a, wb=W/14, wx=wb*0.9, wy=wb*0.9;
   cx.fillStyle='rgba(23,50,77,.78)'; cx.beginPath(); cx.arc(wx,wy,wb*0.75,0,7); cx.fill();
   cx.save(); cx.translate(wx,wy); cx.rotate(wa); cx.fillStyle='#ffd23d'; cx.beginPath(); cx.moveTo(0,-wb*0.5); cx.lineTo(wb*0.25,wb*0.05); cx.lineTo(wb*0.09,wb*0.05); cx.lineTo(wb*0.09,wb*0.45); cx.lineTo(-wb*0.09,wb*0.45); cx.lineTo(-wb*0.09,wb*0.05); cx.lineTo(-wb*0.25,wb*0.05); cx.fill(); cx.restore();
-  cx.font='800 '+Math.max(11,W/60)+'px Pretendard,sans-serif'; cx.fillStyle='#fff'; cx.textAlign='center'; cx.fillText('바람',wx,wy+wb*1.05);
+  cx.font='800 '+Math.max(11,W/60)+'px "Gmarket Sans",sans-serif'; cx.fillStyle='#fff'; cx.textAlign='center'; cx.fillText('바람',wx,wy+wb*1.05);
   minimap(ball);
 }
 function minimap(ball){

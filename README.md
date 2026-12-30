@@ -19,3 +19,14 @@
 | contact.html | 강의 문의 |
 | admin.html | 관리자(로그인 필요) |
 | CNAME | 도메인 sonjs.com 연결 |
+
+## 고칠 때 알아 둘 점 (2026-12-30 최적화)
+
+- 글꼴: 지마켓 산스를 홈페이지에 직접 둠(gmarket-*.woff2). `core`에 홈페이지에서 쓰는 글자, `ks`·`rest`에 나머지 글자가 있어 새 글을 써도 그대로 나옴
+- style.css, site.js, books.css를 고치면 각 html의 `?v=20261230` 숫자를 새 날짜로 바꿀 것
+- 강사 사진을 바꾸면 profile.jpg(공유용)와 profile-s.webp(폭 400, 홈), profile-m.webp(폭 720, 강사 소개) 세 개를 함께 바꿀 것
+- 수업 사진: `이름.jpg`(크게 보기)와 `이름-t.webp`(폭 480 미리보기)를 짝으로 올릴 것
+- 새 페이지를 만들면 canonical 주소를 넣고 sitemap.xml에 한 줄 추가할 것
+- google*.html, naver*.html은 검색엔진 소유확인 파일이라 지우면 안 됨
+- 첫 화면 배경: 12월 1~26일 크리스마스, 12월 27일~1월 7일 새해 인사 (site.js, index.html)
+- quiz.html은 아직 공개 메뉴에 넣지 않은 시안(noindex)

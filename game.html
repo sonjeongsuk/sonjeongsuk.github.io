@@ -18,17 +18,25 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sonjs.com/og-image.jpg">
 <!-- /공유 썸네일 -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="style.css">
-<script src="/site.js"></script>
+<link rel="canonical" href="https://sonjs.com/game">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://sonjs.com/"},{"@type":"ListItem","position":2,"name":"척척 용어 놀이터 · 게임으로 배우는 스마트폰·AI","item":"https://sonjs.com/game"}]}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#16755a">
+<link rel="preload" href="/gmarket-medium-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/gmarket-bold-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=20261230">
+<script>try{if(localStorage.getItem('bigText')==='1')document.documentElement.classList.add('big')}catch(e){}</script>
+<script src="/site.js?v=20261230" defer></script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/gm-hero.webp"><link rel="preload" as="image" href="/gm-bg-kakao.webp"><link rel="preload" as="image" href="/gm-mascot.webp">
 <style>
 .gx-page{background:radial-gradient(circle at 20% 0,#e6f4ff 0,transparent 45%),radial-gradient(circle at 90% 30%,#fff4d9 0,transparent 40%),linear-gradient(180deg,#f3f8ff 0%,#fbf7ef 100%);padding:18px 0 56px;min-height:80vh}
-.gx{max-width:640px;margin:0 auto;padding:0 14px;color:#24303d;font-family:Pretendard,system-ui,sans-serif}
+.gx{max-width:640px;margin:0 auto;padding:0 14px;color:#24303d;font-family:'Gmarket Sans',system-ui,sans-serif}
 .gx *{box-sizing:border-box}
-.gx .jua,.gx h1,.gx h2,.gx h3{font-family:'Jua',Pretendard,sans-serif;font-weight:400;letter-spacing:-.3px}
+.gx .jua,.gx h1,.gx h2,.gx h3{font-family:'Gmarket Display',sans-serif;font-weight:400;letter-spacing:-.3px}
 /* hero */
 .gx-hero{position:relative;border-radius:30px;overflow:hidden;min-height:300px;background:#7cc6f5 url(/gm-hero.webp) center 62%/cover no-repeat;box-shadow:0 18px 40px -18px rgba(23,60,110,.45);border:4px solid #fff}
 .gx-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(14,52,110,.72) 0%,rgba(14,52,110,.45) 38%,rgba(14,52,110,0) 62%),linear-gradient(180deg,rgba(0,0,0,0) 70%,rgba(10,40,30,.3) 100%)}
@@ -42,14 +50,14 @@
 /* stats */
 .gx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .gx-stat{background:#fff;border-radius:20px;padding:10px 8px;text-align:center;box-shadow:0 2px 0 #e6e9ef,0 8px 18px -12px rgba(30,50,80,.35);border:2px solid #eef1f6}
-.gx-stat .v{font-family:'Jua',sans-serif;font-size:26px;line-height:1.1;color:#24303d}
+.gx-stat .v{font-family:'Gmarket Display',sans-serif;font-size:26px;line-height:1.1;color:#24303d}
 .gx-stat .l{font-size:14px;font-weight:800;color:#7a8594;margin-top:2px}
 /* continue */
 .gx-cont{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#2fbf71,#1c9a5a);border-radius:26px;padding:16px;color:#fff;box-shadow:0 6px 0 #147a46,0 16px 30px -14px rgba(20,122,70,.7);cursor:pointer;border:0;width:100%;text-align:left;font:inherit}
 .gx-cont:active{transform:translateY(4px);box-shadow:0 2px 0 #147a46}
 .gx-cont img{width:72px;height:72px;object-fit:contain;flex:none;background:rgba(255,255,255,.22);border-radius:20px;padding:6px}
 .gx-cont small{display:block;font-weight:800;font-size:15px;opacity:.9}
-.gx-cont b{display:block;font-family:'Jua',sans-serif;font-weight:400;font-size:25px;line-height:1.2;margin-top:2px}
+.gx-cont b{display:block;font-family:'Gmarket Display',sans-serif;font-weight:400;font-size:25px;line-height:1.2;margin-top:2px}
 .gx-cont .go{margin-left:auto;flex:none;background:#fff;color:#1c9a5a;border-radius:999px;padding:12px 16px;font-weight:900;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
 .gx-h{display:flex;align-items:center;justify-content:space-between;margin:22px 4px 10px}
 .gx-h h2{margin:0;font-size:25px;color:#24303d}
@@ -60,7 +68,7 @@
 .gx-tile:active{transform:translateY(4px);box-shadow:0 2px 0 var(--d)}
 .gx-tile:before{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.16)}
 .gx-tile img{position:relative;width:86px;height:86px;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(0,0,0,.2));display:block;margin:0 0 6px auto}
-.gx-tile b{display:block;font-family:'Jua',sans-serif;font-weight:400;font-size:24px;line-height:1.15;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.gx-tile b{display:block;font-family:'Gmarket Display',sans-serif;font-weight:400;font-size:24px;line-height:1.15;text-shadow:0 2px 0 rgba(0,0,0,.12)}
 .gx-tile .gx-pr{margin-top:8px;height:12px;border-radius:999px;background:rgba(0,0,0,.18);overflow:hidden}
 .gx-tile .gx-pr i{display:block;height:100%;background:#fff;border-radius:999px}
 .gx-tile small{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-top:6px;opacity:.95}
@@ -69,7 +77,7 @@
 .gx-card{display:flex;align-items:center;gap:10px;border:2px solid #eef1f6;background:#fff;border-radius:22px;padding:12px;font:inherit;text-align:left;cursor:pointer;box-shadow:0 4px 0 #e2e6ee;color:#24303d}
 .gx-card:active{transform:translateY(3px);box-shadow:0 1px 0 #e2e6ee}
 .gx-card .ic{flex:none;width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--bg)}
-.gx-card b{display:block;font-family:'Jua',sans-serif;font-weight:400;font-size:21px}.gx-card small{font-weight:800;color:#7a8594;font-size:14px}
+.gx-card b{display:block;font-family:'Gmarket Display',sans-serif;font-weight:400;font-size:21px}.gx-card small{font-weight:800;color:#7a8594;font-size:14px}
 .gx-pills{display:flex;gap:10px;justify-content:center;margin:16px 0 4px;flex-wrap:wrap}
 .gx-pill{font:inherit;font-weight:800;font-size:16px;color:#4a5562;background:#fff;border:2px solid #e6e9ef;border-radius:999px;padding:9px 16px;cursor:pointer;box-shadow:0 3px 0 #e2e6ee}
 .gx-foot{text-align:center;color:#7a8594;font-size:15px;font-weight:700;margin-top:10px;line-height:1.6}
@@ -85,7 +93,7 @@
 .gx-band .gx-pr{margin-top:8px;height:12px;border-radius:999px;background:rgba(0,0,0,.18);overflow:hidden;width:min(240px,100%)}.gx-band .gx-pr i{display:block;height:100%;background:#fff}
 .gx-path{position:relative;padding:26px 0 10px;display:flex;flex-direction:column;align-items:center}
 .gx-node-w{position:relative;display:flex;flex-direction:column;align-items:center;margin:6px 0 18px}
-.gx-node{position:relative;width:96px;height:90px;border-radius:50%;border:0;cursor:pointer;font-size:38px;color:#fff;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),transparent 45%),var(--c1);box-shadow:0 9px 0 var(--d),0 16px 22px -10px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-family:'Jua',sans-serif}
+.gx-node{position:relative;width:96px;height:90px;border-radius:50%;border:0;cursor:pointer;font-size:38px;color:#fff;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),transparent 45%),var(--c1);box-shadow:0 9px 0 var(--d),0 16px 22px -10px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-family:'Gmarket Display',sans-serif}
 .gx-node:active{transform:translateY(6px);box-shadow:0 3px 0 var(--d)}
 .gx-node.done{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.45),transparent 45%),#ffc83d;box-shadow:0 9px 0 #d99a00,0 16px 22px -10px rgba(0,0,0,.35)}
 .gx-node.lock{background:#e5e8ee;color:#a9b1bd;box-shadow:0 9px 0 #c7ccd6;cursor:not-allowed}
@@ -104,9 +112,9 @@
 .gx-sheet>p{text-align:center;font-size:17px;color:#7a8594;font-weight:700;margin:0 0 12px}
 .gx-lc{display:flex;gap:12px;align-items:center;padding:12px;border-radius:20px;background:var(--bg);margin-bottom:10px;border:2px solid rgba(0,0,0,.04)}
 .gx-lc .e{flex:none;width:60px;height:60px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 3px 0 rgba(0,0,0,.06)}
-.gx-lc b{font-family:'Jua',sans-serif;font-weight:400;font-size:23px;color:var(--d)}.gx-lc p{margin:2px 0 0;font-size:18px;line-height:1.5;color:#33404d}
+.gx-lc b{font-family:'Gmarket Display',sans-serif;font-weight:400;font-size:23px;color:var(--d)}.gx-lc p{margin:2px 0 0;font-size:18px;line-height:1.5;color:#33404d}
 .gx-say{flex:none;margin-left:auto;width:46px;height:46px;border-radius:50%;border:2px solid #e6e9ef;background:#fff;font-size:20px;cursor:pointer}
-.gx-btn{display:block;width:100%;font:inherit;font-family:'Jua',sans-serif;font-size:26px;color:#fff;border:0;border-radius:20px;padding:16px;margin-top:14px;cursor:pointer;background:#2fbf71;box-shadow:0 6px 0 #1c8f52}
+.gx-btn{display:block;width:100%;font:inherit;font-family:'Gmarket Display',sans-serif;font-size:26px;color:#fff;border:0;border-radius:20px;padding:16px;margin-top:14px;cursor:pointer;background:#2fbf71;box-shadow:0 6px 0 #1c8f52}
 .gx-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #1c8f52}
 .gx-btn.w{background:#fff;color:#4a5562;border:2px solid #e6e9ef;box-shadow:0 5px 0 #e2e6ee}
 .gx-btn.r{background:#ff5b5b;box-shadow:0 6px 0 #d63c3c}
@@ -120,8 +128,8 @@
 .gx-bub{position:relative;flex:1;background:#fff;border:2px solid #e6e9ef;border-radius:22px;padding:14px 16px;box-shadow:0 4px 0 #e2e6ee;margin-bottom:18px}
 .gx-bub:before{content:"";position:absolute;left:-12px;bottom:18px;border:10px solid transparent;border-right-color:#e6e9ef}
 .gx-bub .pic{font-size:54px;line-height:1.1}
-.gx-bub .qt{font-family:'Jua',sans-serif;font-size:27px;line-height:1.4;color:#24303d;word-break:keep-all}
-.gx-bub .qt small{display:block;font-family:Pretendard,sans-serif;font-size:17px;font-weight:800;color:#7a8594}
+.gx-bub .qt{font-family:'Gmarket Display',sans-serif;font-size:27px;line-height:1.4;color:#24303d;word-break:keep-all}
+.gx-bub .qt small{display:block;font-family:'Gmarket Sans',sans-serif;font-size:17px;font-weight:800;color:#7a8594}
 .gx-bub .say2{position:absolute;right:10px;top:10px;width:42px;height:42px}
 .gx-ops{display:grid;gap:12px;margin-top:6px}
 .gx-op{display:flex;align-items:center;gap:12px;width:100%;font:inherit;text-align:left;cursor:pointer;background:#fff;border:2px solid #e3e7ee;border-bottom-width:5px;border-radius:20px;padding:14px;color:#24303d;font-size:23px;font-weight:800;line-height:1.4;word-break:keep-all;transition:transform .05s}
@@ -135,7 +143,7 @@
 .gx-fb .in{max-width:600px;margin:0 auto;display:flex;gap:12px;align-items:flex-start}
 .gx-fb.ok{background:#d7ffb8;border-top:3px solid #b5f08a}.gx-fb.no{background:#ffdfe0;border-top:3px solid #ffb3b5}
 .gx-fb img{width:74px;flex:none}
-.gx-fb .t{font-family:'Jua',sans-serif;font-size:28px;line-height:1.2}
+.gx-fb .t{font-family:'Gmarket Display',sans-serif;font-size:28px;line-height:1.2}
 .gx-fb.ok .t{color:#3a8a00}.gx-fb.no .t{color:#d63c3c}
 .gx-fb p{margin:4px 0 0;font-size:18px;line-height:1.5;color:#33404d}
 .gx-fb .gx-btn{max-width:600px;margin:12px auto 0}
@@ -155,11 +163,11 @@
 .gx-boxes div:nth-child(1){border-color:#ffc83d}.gx-boxes div:nth-child(2){border-color:#58cc02}.gx-boxes div:nth-child(3){border-color:#1cb0f6}
 .gx-boxes small{display:block;font-weight:900;font-size:14px;color:#fff;border-radius:10px;padding:2px;margin:-2px -0 6px}
 .gx-boxes div:nth-child(1) small{background:#ffc83d}.gx-boxes div:nth-child(2) small{background:#58cc02}.gx-boxes div:nth-child(3) small{background:#1cb0f6}
-.gx-boxes b{font-family:'Jua',sans-serif;font-weight:400;font-size:28px}
+.gx-boxes b{font-family:'Gmarket Display',sans-serif;font-weight:400;font-size:28px}
 .gx-rankbar{background:#fff;border-radius:18px;border:2px solid #eef1f6;padding:12px 14px;text-align:left;font-weight:800;font-size:16px;color:#4a5562}
 .gx-rankbar .gx-rb{height:14px;border-radius:999px;background:#e5e8ee;overflow:hidden;margin-top:8px}.gx-rankbar .gx-rb i{display:block;height:100%;background:linear-gradient(90deg,#ffc83d,#ff9600)}
 /* dex */
-.gx-dexh{display:flex;align-items:center;gap:8px;font-family:'Jua',sans-serif;font-size:23px;margin:18px 0 8px}
+.gx-dexh{display:flex;align-items:center;gap:8px;font-family:'Gmarket Display',sans-serif;font-size:23px;margin:18px 0 8px}
 .gx-dexh img{width:36px}
 .gx-dex{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .gx-dx{background:#fff;border:2px solid #e6e9ef;border-bottom-width:4px;border-radius:18px;padding:8px 4px;text-align:center;font:inherit;cursor:pointer;color:#24303d}
@@ -170,7 +178,7 @@
 @keyframes gxfade{from{opacity:0}}
 .gx-pop .in{background:#fff;border-radius:28px;max-width:440px;width:100%;padding:20px;text-align:center;animation:gxpop .35s cubic-bezier(.3,1.6,.5,1)}
 .gx-pop .e{font-size:70px;line-height:1.2}.gx-pop img{width:120px}
-.gx-pop b{display:block;font-family:'Jua',sans-serif;font-weight:400;font-size:29px;margin:6px 0;color:#24303d}.gx-pop p{font-size:19px;line-height:1.6;margin:0;color:#4a5562}
+.gx-pop b{display:block;font-family:'Gmarket Display',sans-serif;font-weight:400;font-size:29px;margin:6px 0;color:#24303d}.gx-pop p{font-size:19px;line-height:1.6;margin:0;color:#4a5562}
 .gx-confetti{position:fixed;top:-40px;width:12px;height:18px;border-radius:3px;z-index:96;pointer-events:none;animation:gxfall 1.8s linear forwards}
 @keyframes gxfall{to{transform:translateY(110vh) rotate(720deg)}}
 .gx-shake{animation:gxshake .35s}@keyframes gxshake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
@@ -204,11 +212,11 @@ html.big .gx-bub .qt{font-size:31px}html.big .gx-op{font-size:26px}html.big .gx-
 .gx-flag{position:absolute;right:-6px;top:-18px;font-size:24px}
 /* 점수판 */
 .gx-hud{display:flex;gap:8px;align-items:center;margin:4px 0 10px;flex-wrap:wrap}
-.gx-score{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#ffe27a,#ffc83d);color:#7a4b00;border-radius:999px;padding:6px 14px;font-family:'Jua',sans-serif;font-size:22px;box-shadow:0 4px 0 #e0a400}
+.gx-score{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#ffe27a,#ffc83d);color:#7a4b00;border-radius:999px;padding:6px 14px;font-family:'Gmarket Display',sans-serif;font-size:22px;box-shadow:0 4px 0 #e0a400}
 .gx-score.bump{animation:gxbump .45s}
 @keyframes gxbump{40%{transform:scale(1.25)}}
-.gx-combo{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(180deg,#ff8a4c,#ff4f2e);color:#fff;border-radius:999px;padding:6px 14px;font-family:'Jua',sans-serif;font-size:20px;box-shadow:0 4px 0 #c9361a;animation:gxpop .4s cubic-bezier(.3,1.6,.5,1)}
-.gx-gold{display:flex;align-items:center;gap:8px;justify-content:center;background:linear-gradient(90deg,#fff3c4,#ffd75e,#fff3c4);background-size:200% 100%;animation:gxshine 2s linear infinite;border:2px solid #f0b400;color:#7a4b00;border-radius:16px;padding:8px 12px;font-family:'Jua',sans-serif;font-size:21px;margin:0 0 8px}
+.gx-combo{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(180deg,#ff8a4c,#ff4f2e);color:#fff;border-radius:999px;padding:6px 14px;font-family:'Gmarket Display',sans-serif;font-size:20px;box-shadow:0 4px 0 #c9361a;animation:gxpop .4s cubic-bezier(.3,1.6,.5,1)}
+.gx-gold{display:flex;align-items:center;gap:8px;justify-content:center;background:linear-gradient(90deg,#fff3c4,#ffd75e,#fff3c4);background-size:200% 100%;animation:gxshine 2s linear infinite;border:2px solid #f0b400;color:#7a4b00;border-radius:16px;padding:8px 12px;font-family:'Gmarket Display',sans-serif;font-size:21px;margin:0 0 8px}
 @keyframes gxshine{to{background-position:-200% 0}}
 .gx-bub.gold{border-color:#f0b400;box-shadow:0 4px 0 #f0b400,0 0 0 6px rgba(255,200,61,.35)}
 .gx-qbox .m.jump{animation:gxjump .7s cubic-bezier(.3,1.6,.5,1)}
@@ -216,9 +224,9 @@ html.big .gx-bub .qt{font-size:31px}html.big .gx-op{font-size:26px}html.big .gx-
 .gx-qbox .m.sad{animation:gxshake .4s 2;filter:grayscale(.5)}
 .gx-op.ok{animation:gxpop2 .45s}
 @keyframes gxpop2{40%{transform:scale(1.05)}}
-.gx-fly{position:fixed;z-index:99;font-family:'Jua',sans-serif;font-size:34px;color:#ff9600;text-shadow:0 3px 0 #fff,0 0 10px #fff;pointer-events:none;transition:transform .9s cubic-bezier(.5,-.3,.6,1),opacity .9s}
+.gx-fly{position:fixed;z-index:99;font-family:'Gmarket Display',sans-serif;font-size:34px;color:#ff9600;text-shadow:0 3px 0 #fff,0 0 10px #fff;pointer-events:none;transition:transform .9s cubic-bezier(.5,-.3,.6,1),opacity .9s}
 .gx-spark{position:fixed;z-index:98;font-size:26px;pointer-events:none;transition:transform .7s ease-out,opacity .7s}
-.gx-toast{position:fixed;left:50%;top:38%;z-index:97;transform:translate(-50%,-50%);font-family:'Jua',sans-serif;font-size:42px;color:#fff;text-align:center;line-height:1.2;background:linear-gradient(180deg,#ff9a3c,#ff5a2a);border:5px solid #fff;border-radius:30px;padding:14px 30px;box-shadow:0 10px 0 #c9361a,0 20px 40px rgba(0,0,0,.3);text-shadow:0 3px 0 #c9361a;pointer-events:none;animation:gxtoast 1.4s ease-out forwards;white-space:nowrap}
+.gx-toast{position:fixed;left:50%;top:38%;z-index:97;transform:translate(-50%,-50%);font-family:'Gmarket Display',sans-serif;font-size:42px;color:#fff;text-align:center;line-height:1.2;background:linear-gradient(180deg,#ff9a3c,#ff5a2a);border:5px solid #fff;border-radius:30px;padding:14px 30px;box-shadow:0 10px 0 #c9361a,0 20px 40px rgba(0,0,0,.3);text-shadow:0 3px 0 #c9361a;pointer-events:none;animation:gxtoast 1.4s ease-out forwards;white-space:nowrap}
 .gx-toast small{display:block;font-size:24px;text-shadow:0 2px 0 #c9361a}
 @keyframes gxtoast{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}20%{transform:translate(-50%,-50%) scale(1.15);opacity:1}35%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-90%) scale(1);opacity:0}}
 .gx-fb .pts{display:inline-block;margin-left:6px;background:#fff;border-radius:999px;padding:0 10px;font-size:20px;color:#ff9600;vertical-align:middle}
@@ -233,8 +241,8 @@ html.big .gx-bub .qt{font-size:31px}html.big .gx-op{font-size:26px}html.big .gx-
 @keyframes gxglow{50%{transform:translate(-50%,-50%) scale(1.15);opacity:.7}}
 .gx-chest.open img{animation:gxopen .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes gxopen{0%{transform:scale(.8)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
-.gx-tap{display:inline-block;margin-top:6px;background:#ff9600;color:#fff;border-radius:999px;padding:10px 22px;font-family:'Jua',sans-serif;font-size:24px;box-shadow:0 5px 0 #d97a00;animation:gxbob 1.2s ease-in-out infinite}
-.gx-big{font-family:'Jua',sans-serif;font-size:64px;line-height:1;color:#ff9600;text-shadow:0 4px 0 #ffe1a8;margin:4px 0}
+.gx-tap{display:inline-block;margin-top:6px;background:#ff9600;color:#fff;border-radius:999px;padding:10px 22px;font-family:'Gmarket Display',sans-serif;font-size:24px;box-shadow:0 5px 0 #d97a00;animation:gxbob 1.2s ease-in-out infinite}
+.gx-big{font-family:'Gmarket Display',sans-serif;font-size:64px;line-height:1;color:#ff9600;text-shadow:0 4px 0 #ffe1a8;margin:4px 0}
 .gx-big small{font-size:24px;color:#7a8594;text-shadow:none}
 .gx-best{display:inline-block;background:#ff4b4b;color:#fff;border-radius:999px;padding:4px 14px;font-weight:900;font-size:16px;animation:gxpop .5s .6s both cubic-bezier(.3,1.6,.5,1)}
 .gx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
@@ -261,13 +269,14 @@ html.big .gx-bub .qt{font-size:31px}html.big .gx-op{font-size:26px}html.big .gx-
 </style>
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
 <header>
   <div class="wrap nav">
     <a class='logo' href='/'><span class="mark">📱</span><span><b>손정숙 디지털세상</b><small>청주 스마트폰·AI 교육</small></span></a>
     <ul class="menu">
       <li><a href='/courses'><span class="i" style="background:#e3f5ec">🎓</span>교육과정</a></li>
       <li><a href='/learn'><span class="i" style="background:#fdeaea">📚</span>혼자 배우기</a></li>
-      <li><a class='on' href='/game'><span class="i" style="background:#e4f6d6">🎮</span>배움 놀이터</a></li>
+      <li><a class='on' aria-current='page' href='/game'><span class="i" style="background:#e4f6d6">🎮</span>배움 놀이터</a></li>
       <li><a href='/books'><span class="i" style="background:#fff3cf">📖</span>북인사이트</a></li>
       <li><a href='/news'><span class="i" style="background:#fff0dd">📰</span>강의 소식</a></li>
       <li><a href='/files'><span class="i" style="background:#efe8fb">📄</span>자료실</a></li>
@@ -277,12 +286,12 @@ html.big .gx-bub .qt{font-size:31px}html.big .gx-op{font-size:26px}html.big .gx-
       <a class="btn line" href="tel:010-4424-0974">☎ 전화</a>
       <a class='btn green' href='/contact'>강의 문의</a>
     </div>
-    <a class="admin-link" href="/admin" target="_blank" rel="nofollow noopener" title="관리자 게시판 (정숙님 계정으로만 열려요)">🔒 관리자</a>
+    <div class="private-nav"><a class="shelf-link" href="https://script.google.com/macros/s/AKfycbx4L3oPzn8cyep23KUan52ByvRjTO4aTcCQ7df-UEL70JU9PYb52z_0tninDzdnWU2K0g/exec" target="_blank" rel="noreferrer noopener nofollow" title="나의서재 (본인 전용, 새 창)"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2M10 12v3"/></svg>나의서재</a><a class="admin-link" href="/admin" target="_blank" rel="nofollow noopener" title="관리자 게시판 (정숙님 계정으로만 열려요)">🔒 관리자</a></div>
   </div>
-  <nav class="mnav"><a href='/'>🏠 홈</a><a href='/courses'>🎓 교육과정</a><a href='/learn'>📚 혼자 배우기</a><a class='on' href='/game'>🎮 배움 놀이터</a><a href='/books'>📖 북인사이트</a><a href='/news'>📰 강의 소식</a><a href='/files'>📄 자료실</a><a href='/about'>👩‍🏫 강사 소개</a><a href='/contact'>✉️ 강의 문의</a></nav>
+  <nav class="mnav" aria-label="메뉴"><a href='/'>🏠 홈</a><a href='/courses'>🎓 교육과정</a><a href='/learn'>📚 혼자 배우기</a><a class='on' aria-current='page' href='/game'>🎮 배움 놀이터</a><a href='/books'>📖 북인사이트</a><a href='/news'>📰 강의 소식</a><a href='/files'>📄 자료실</a><a href='/about'>👩‍🏫 강사 소개</a><a href='/contact'>✉️ 강의 문의</a></nav>
 </header>
 
-<main>
+<main id="main">
 <div class="gx-page" data-bg="home" data-scr="home"><div class="gx-deco" aria-hidden="true"><b style="top:9%;animation-duration:70s"></b><b style="top:34%;animation-duration:95s;animation-delay:-40s;transform:scale(.7)"></b><b style="top:62%;animation-duration:85s;animation-delay:-20s"></b><i style="left:6%;top:18%">✦</i><i style="left:90%;top:12%;animation-delay:.8s;font-size:22px">✦</i><i style="left:12%;top:55%;animation-delay:1.6s">✧</i><i style="left:86%;top:48%;animation-delay:2.2s;font-size:26px">✦</i><i style="left:48%;top:4%;animation-delay:1.1s">✧</i></div><div class="gx" id="gm"><noscript><p style="background:#fff;padding:16px;border-radius:16px;font-size:20px">이 게임은 자바스크립트가 켜져 있어야 해요.</p></noscript></div></div>
 <section class="white"><div class="wrap" style="max-width:860px">
   <div class="head"><div class="en">PLAY &amp; LEARN</div><h2>놀면서 배우는 디지털 말 120개</h2><p>스마트폰·카톡·AI·사기 예방에서 꼭 알아야 할 말을 4가지 주제, 20단계로 나눴어요.</p></div>
@@ -293,18 +302,18 @@ html.big .gx-bub .qt{font-size:31px}html.big .gx-op{font-size:26px}html.big .gx-
     <div style="background:#eaf8ef;border-radius:18px;padding:16px"><b style="font-size:20px">🛡️ 안전·사기 예방</b><br>스미싱, 112·118·1332, 지급 정지</div>
   </div>
   <a href="/fieldgolf" class="golf-bn" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:16px;background:linear-gradient(135deg,#1f6fd0,#134a94);color:#fff;border-radius:22px;padding:14px 18px;text-decoration:none;box-shadow:0 6px 0 #0d3569">
-    <img src="/fg-icon.webp" alt="" width="96" height="96" style="flex:none;width:96px;height:96px;border-radius:18px;background:#fff">
-    <span style="flex:1"><small style="display:block;font-size:15px;font-weight:800">⛳ 새 게임 · 3D</small><b style="display:block;font-family:'Jua',sans-serif;font-weight:400;font-size:28px;line-height:1.2">청주 한 바퀴 필드골프</b><span style="font-size:17px;line-height:1.5">캐릭터 6명 가운데 골라 치는 3D 골프 9홀. 네 명까지 함께 쳐요</span></span>
+    <img decoding="async" src="/fg-icon.webp" alt="" width="96" height="96" style="flex:none;width:96px;height:96px;border-radius:18px;background:#fff">
+    <span style="flex:1"><small style="display:block;font-size:15px;font-weight:800">⛳ 새 게임 · 3D</small><b style="display:block;font-family:'Gmarket Display',sans-serif;font-weight:400;font-size:28px;line-height:1.2">청주 한 바퀴 필드골프</b><span style="font-size:17px;line-height:1.5">캐릭터 6명 가운데 골라 치는 3D 골프 9홀. 네 명까지 함께 쳐요</span></span>
     <span style="flex:none;background:#fff;color:#134a94;border-radius:999px;padding:10px 16px;font-weight:900;font-size:18px">치러 가기 ›</span>
   </a>
   <a href="/parkgolf" class="golf-bn" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:16px;background:linear-gradient(135deg,#d9480f,#a83f06);color:#fff;border-radius:22px;padding:14px 18px;text-decoration:none;box-shadow:0 6px 0 #7a2d03">
-    <img src="/pk-icon.webp" alt="" width="96" height="96" style="flex:none;width:96px;height:96px;border-radius:18px;background:#fff">
-    <span style="flex:1"><small style="display:block;font-size:15px;font-weight:800">⛳ 새 게임</small><b style="display:block;font-family:'Jua',sans-serif;font-weight:400;font-size:28px;line-height:1.2">청주 한 바퀴 파크골프</b><span style="font-size:17px;line-height:1.5">끌었다 놓으면 굴러가는 9홀 파크골프. 네 명까지 함께 쳐요</span></span>
+    <img decoding="async" src="/pk-icon.webp" alt="" width="96" height="96" style="flex:none;width:96px;height:96px;border-radius:18px;background:#fff">
+    <span style="flex:1"><small style="display:block;font-size:15px;font-weight:800">⛳ 새 게임</small><b style="display:block;font-family:'Gmarket Display',sans-serif;font-weight:400;font-size:28px;line-height:1.2">청주 한 바퀴 파크골프</b><span style="font-size:17px;line-height:1.5">끌었다 놓으면 굴러가는 9홀 파크골프. 네 명까지 함께 쳐요</span></span>
     <span style="flex:none;background:#fff;color:#a83f06;border-radius:999px;padding:10px 16px;font-weight:900;font-size:18px">치러 가기 ›</span>
   </a>
   <a href="/golf" class="golf-bn" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:16px;background:linear-gradient(135deg,#1e9b61,#16755a);color:#fff;border-radius:22px;padding:14px 18px;text-decoration:none;box-shadow:0 6px 0 #0f5a45">
-    <img src="/golf-icon.webp" alt="" width="96" height="96" style="flex:none;width:96px;height:96px;border-radius:18px;background:#fff">
-    <span style="flex:1"><small style="display:block;font-size:15px;font-weight:800;opacity:.9">⛳ 새 게임</small><b style="display:block;font-family:'Jua',sans-serif;font-weight:400;font-size:28px;line-height:1.2">방구석 스크린골프</b><span style="font-size:17px;line-height:1.5">스크린골프장에 안 가도 내 눈높이로 치는 3홀 골프 + 무료 골프 게임 4가지</span></span>
+    <img decoding="async" src="/golf-icon.webp" alt="" width="96" height="96" style="flex:none;width:96px;height:96px;border-radius:18px;background:#fff">
+    <span style="flex:1"><small style="display:block;font-size:15px;font-weight:800;opacity:.9">⛳ 새 게임</small><b style="display:block;font-family:'Gmarket Display',sans-serif;font-weight:400;font-size:28px;line-height:1.2">방구석 스크린골프</b><span style="font-size:17px;line-height:1.5">스크린골프장에 안 가도 내 눈높이로 치는 3홀 골프 + 무료 골프 게임 4가지</span></span>
     <span style="flex:none;background:#fff;color:#16755a;border-radius:999px;padding:10px 16px;font-weight:900;font-size:18px">치러 가기 ›</span>
   </a>
   <p style="font-size:17px;color:#555;margin-top:14px">💡 수업 시간에 함께 하거나, 집에서 혼자 복습해 보세요. 기록은 이 휴대폰(브라우저)에만 저장되고 따로 모으지 않아요. 따라 하기는 <a href="/learn">혼자 배우기</a>, AI 사진 실습은 <a href="/ai-image">AI 사진 실습 교실</a>에서!</p>
@@ -446,7 +455,7 @@ function toast(a,b){var t=document.createElement('div');t.className='gx-toast';t
 function countUp(el,to){var st=Date.now();(function f(){var p=Math.min(1,(Date.now()-st)/900);el.firstChild.nodeValue=Math.round(to*p);if(p<1)requestAnimationFrame(f)})()}
 function result(R){S.best=S.best||{};
  if(R.rev){sfx('win');confetti();var left=revList().length;H('<div class="gx-sheet gx-res"><img class="tro" src="'+TRO+'" alt=""><h2>복습 끝!</h2><div class="gx-big">'+(R.score||0)+'<small> 점</small></div><p style="font-size:19px;color:#4a5562">틀린 횟수 '+R.miss+'번 · 복습 상자에 남은 낱말 <b>'+left+'개</b></p><button class="gx-btn" data-h>🏠 처음으로</button>'+(left?'<button class="gx-btn w" data-r>🔁 한 번 더 복습</button>':'')+'</div>');G.querySelector('[data-h]').onclick=home;var rr=G.querySelector('[data-r]');if(rr)rr.onclick=review;return}
- H('<div class="gx-sheet gx-chestw"><h2>🎁 보물상자 도착!</h2><p>'+(R.si+1)+'단계를 끝까지 풀었어요.<br>상자를 눌러 열어 보세요!</p><button class="gx-chest" aria-label="보물상자 열기"><img src="/gm-chest.webp" alt="보물상자"></button><span class="gx-tap">👆 눌러서 열기</span></div>');
+ H('<div class="gx-sheet gx-chestw"><h2>🎁 보물상자 도착!</h2><p>'+(R.si+1)+'단계를 끝까지 풀었어요.<br>상자를 눌러 열어 보세요!</p><button class="gx-chest" aria-label="보물상자 열기"><img decoding="async" src="/gm-chest.webp" alt="보물상자"></button><span class="gx-tap">👆 눌러서 열기</span></div>');
  var opened=false;var c=G.querySelector('.gx-chest'),tap=G.querySelector('.gx-tap');
  function open(){if(opened)return;opened=true;c.classList.add('open');c.querySelector('img').src='/gm-chest-open.webp';if(tap)tap.remove();sfx('win');confetti();burst(c);setTimeout(function(){showResult(R)},1100)}
  c.onclick=open;if(tap)tap.onclick=open;
@@ -457,7 +466,7 @@ function showResult(R){var star=R.miss===0?3:R.miss<=2?2:1,id=R.tp.id+R.si,old=S
  h+='<div class="gx-big"><span id="gxCnt">0</span><small> 점</small></div>'+(isBest&&best?'<span class="gx-best">🏆 최고 기록 경신!</span>':isBest?'<span class="gx-best">🏆 첫 기록!</span>':'<p style="margin:0;color:#7a8594;font-weight:800">최고 기록 '+best+'점</p>');
  h+='<p style="font-size:19px;color:#4a5562;margin:8px 0 0">'+(star===3?'하나도 안 틀렸어요! 정말 대단해요 👏':star===2?'아주 잘했어요! 조금만 더 하면 별 3개!':'끝까지 해냈어요! 다시 하면 별을 더 받을 수 있어요.')+'</p>';
  h+='<div class="gx-boxes"><div><small>받은 별</small><b>⭐ '+star+'</b></div><div><small>최고 연속</small><b>🔥 '+R.maxc+'</b></div><div><small>정답률</small><b>'+acc+'%</b></div></div>';
- if(R.newT.length){h+='<div style="font-family:Jua,sans-serif;font-size:22px;margin-top:6px">📒 새로 모은 낱말 카드 '+R.newT.length+'장</div><div class="gx-cards">';R.newT.forEach(function(x,i){h+='<div class="gx-fc"><div class="f" style="animation-delay:'+(0.4+i*.18)+'s"><div class="a">❓</div><div class="z"><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div></div></div>'});h+='</div>'}
+ if(R.newT.length){h+='<div style="font-family:Gmarket Display,sans-serif;font-size:22px;margin-top:6px">📒 새로 모은 낱말 카드 '+R.newT.length+'장</div><div class="gx-cards">';R.newT.forEach(function(x,i){h+='<div class="gx-fc"><div class="f" style="animation-delay:'+(0.4+i*.18)+'s"><div class="a">❓</div><div class="z"><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div></div></div>'});h+='</div>'}
  h+='<div class="gx-rankbar">'+Rk.r[1]+' 지금 등급: <b>'+Rk.r[2]+'</b>'+(Rk.nx?' · 다음 '+Rk.nx[1]+' '+Rk.nx[2]+'까지 별 '+(Rk.nx[0]-Rk.s)+'개':' · 최고 등급이에요!')+'<div class="gx-rb"><i style="width:'+(Rk.nx?Math.round((Rk.s-Rk.r[0])/(Rk.nx[0]-Rk.r[0])*100):100)+'%"></i></div></div>';
  var nx=R.si+1<5;h+=(nx?'<button class="gx-btn" data-nx>▶ '+(R.si+2)+'단계 가기</button>':'<button class="gx-btn" data-h>🏆 다른 주제 도전</button>')+'<button class="gx-btn w" data-again>🔁 다시 해서 점수 올리기</button><button class="gx-btn w" data-m>단계 지도 보기</button></div>';
  H(h);countUp(document.getElementById('gxCnt'),R.score);

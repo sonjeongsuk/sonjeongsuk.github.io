@@ -15,10 +15,18 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sonjs.com/fg-og.jpg">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="style.css">
-<script src="/site.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://sonjs.com/fieldgolf">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://sonjs.com/"},{"@type":"ListItem","position":2,"name":"청주 한 바퀴 필드골프 · 무료 3D 골프 게임","item":"https://sonjs.com/fieldgolf"}]}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#16755a">
+<link rel="preload" href="/gmarket-medium-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/gmarket-bold-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=20261230">
+<script>try{if(localStorage.getItem('bigText')==='1')document.documentElement.classList.add('big')}catch(e){}</script>
+<script src="/site.js?v=20261230" defer></script>
 <link rel="preload" as="image" href="/golf-friends.webp">
 <style>
 #fgStage{position:relative;height:calc(100vh - 76px);height:calc(100svh - 76px);min-height:620px;overflow:hidden;background:linear-gradient(#5fb0f2,#cfeafb 45%,#6fb84d 46%,#4c9238)}
@@ -29,7 +37,7 @@ html.fg-lock,html.fg-lock body{overflow:hidden}
 #fgStage [hidden]{display:none!important}
 #fgMenu{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding:20px max(24px,calc((100vw - 1120px)/2));pointer-events:none}
 .fg-pan{pointer-events:auto;width:430px;background:rgba(255,253,244,.95);border-radius:26px;padding:20px;box-shadow:0 20px 50px -18px rgba(10,50,30,.6);box-sizing:border-box}
-.fg-pan h1{font-family:'Jua',Pretendard,sans-serif;font-weight:400;font-size:42px;line-height:1.1;margin:0 0 4px;color:#14532d}
+.fg-pan h1{font-family:'Gmarket Display',sans-serif;font-weight:400;font-size:42px;line-height:1.1;margin:0 0 4px;color:#14532d}
 .fg-sub{font-size:18px;font-weight:700;color:#3f4852;margin:0 0 14px}
 .fg-lb{font-size:17px;font-weight:800;margin:0 0 6px;color:#24303d}
 #fgFr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}
@@ -51,7 +59,7 @@ html.fg-lock,html.fg-lock body{overflow:hidden}
 .fg-hud .m{flex:1.35}.fg-hud .m b{color:#c92a2a;font-size:24px;line-height:1.2}
 #fgWa{display:inline-block;color:#1a62b8;font-weight:900}
 #fgMini{position:absolute;right:8px;top:72px;width:84px;height:176px;border:3px solid #fff;border-radius:16px;box-sizing:border-box}
-#fgPop{position:absolute;left:50%;top:27%;transform:translate(-50%,-50%) scale(.5);opacity:0;color:#fff;font-family:'Jua',Pretendard,sans-serif;font-size:42px;line-height:1.2;text-align:center;border:4px solid #fff;border-radius:24px;padding:9px 26px;white-space:nowrap;background:#e0561a;transition:transform .25s,opacity .2s}
+#fgPop{position:absolute;left:50%;top:27%;transform:translate(-50%,-50%) scale(.5);opacity:0;color:#fff;font-family:'Gmarket Display',sans-serif;font-size:42px;line-height:1.2;text-align:center;border:4px solid #fff;border-radius:24px;padding:9px 26px;white-space:nowrap;background:#e0561a;transition:transform .25s,opacity .2s}
 #fgPop small{display:block;font-size:19px}#fgPop.on{transform:translate(-50%,-50%) scale(1);opacity:1}#fgPop.b{background:#2368c4}#fgPop.g{background:#525d68}
 .fg-ctl{position:absolute;left:0;right:0;bottom:0;padding:0 8px 10px}.fg-ctl>*{max-width:720px;margin:0 auto 7px;pointer-events:auto}
 #fgM{pointer-events:none;width:fit-content;max-width:94%;background:rgba(20,45,70,.9);color:#fff;font-size:18px;font-weight:700;line-height:1.4;border-radius:14px;padding:7px 14px;text-align:center;word-break:keep-all}
@@ -65,7 +73,7 @@ html.fg-lock,html.fg-lock body{overflow:hidden}
 #fgStage button:focus-visible{outline:4px solid #1e6fd6;outline-offset:2px}
 #fgDlg{position:absolute;inset:0;background:rgba(10,35,25,.45);display:flex;align-items:center;justify-content:center;padding:14px;z-index:3;pointer-events:auto}
 .fg-in{background:#fffdf4;border-radius:26px;padding:22px 20px;max-width:540px;width:100%;box-sizing:border-box;max-height:100%;overflow:auto;text-align:center}
-.fg-in h3{font-family:'Jua',Pretendard,sans-serif;font-weight:400;font-size:33px;margin:8px 0;color:#14532d}.fg-in p{font-size:19px;line-height:1.55;margin:0 0 12px;word-break:keep-all}.fg-in .fg-big{font-size:21px;font-weight:900}
+.fg-in h3{font-family:'Gmarket Display',sans-serif;font-weight:400;font-size:33px;margin:8px 0;color:#14532d}.fg-in p{font-size:19px;line-height:1.55;margin:0 0 12px;word-break:keep-all}.fg-in .fg-big{font-size:21px;font-weight:900}
 .fg-chip{background:#e1f1e3;color:#14532d;font-weight:800;font-size:17px;border-radius:99px;padding:5px 14px}.fg-in .fg-term{background:#eaf3ff;border-radius:16px;padding:12px 14px;font-size:18px}
 .fg-bs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;padding-bottom:6px}
 .fg-tw{overflow-x:auto}.fg-tb{border-collapse:collapse;width:100%;font-size:17px}.fg-tb th,.fg-tb td{border:1px solid #d5e2d2;padding:5px 3px;text-align:center;min-width:22px}.fg-tb th{background:#14532d;color:#fff}.fg-tb .u{color:#c92a2a;font-weight:900}.fg-tb .o{color:#1a62b8}
@@ -73,7 +81,7 @@ html.fg-lock,html.fg-lock body{overflow:hidden}
 @media(max-height:560px){#fgMini{height:110px;width:56px}#fgM{display:none}.fg-k button{padding:7px 0}#fgClubs button{padding:3px 0}}
 .pg-sec{padding:42px 0;background:#f3faee}.pg-sec.alt{background:#fff}
 .pg-w{max-width:860px}
-.pg-sec h2{font-family:'Jua',Pretendard,sans-serif;font-weight:400;font-size:34px;margin:0 0 8px;color:#175c36;text-align:center}
+.pg-sec h2{font-family:'Gmarket Display',sans-serif;font-weight:400;font-size:34px;margin:0 0 8px;color:#175c36;text-align:center}
 .pg-lead{text-align:center;font-size:19px;color:#4c5661;margin:0 0 20px;word-break:keep-all}
 .pg-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0;padding:0;list-style:none}
 .pg-steps li{background:#f8fbf4;border:2px solid #dcebd3;border-radius:20px;padding:16px 18px;font-size:18.5px;line-height:1.6;word-break:keep-all}
@@ -85,6 +93,7 @@ html.fg-lock,html.fg-lock body{overflow:hidden}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
 
 <header>
   <div class="wrap nav">
@@ -92,7 +101,7 @@ html.fg-lock,html.fg-lock body{overflow:hidden}
     <ul class="menu">
       <li><a href='/courses'><span class="i" style="background:#e3f5ec">🎓</span>교육과정</a></li>
       <li><a href='/learn'><span class="i" style="background:#fdeaea">📚</span>혼자 배우기</a></li>
-      <li><a class='on' href='/game'><span class="i" style="background:#e4f6d6">🎮</span>배움 놀이터</a></li>
+      <li><a class='on' aria-current='page' href='/game'><span class="i" style="background:#e4f6d6">🎮</span>배움 놀이터</a></li>
       <li><a href='/books'><span class="i" style="background:#fff3cf">📖</span>북인사이트</a></li>
       <li><a href='/news'><span class="i" style="background:#fff0dd">📰</span>강의 소식</a></li>
       <li><a href='/files'><span class="i" style="background:#efe8fb">📄</span>자료실</a></li>
@@ -102,12 +111,12 @@ html.fg-lock,html.fg-lock body{overflow:hidden}
       <a class="btn line" href="tel:010-4424-0974">☎ 전화</a>
       <a class='btn green' href='/contact'>강의 문의</a>
     </div>
-    <a class="admin-link" href="/admin" target="_blank" rel="nofollow noopener" title="관리자 게시판 (정숙님 계정으로만 열려요)">🔒 관리자</a>
+    <div class="private-nav"><a class="shelf-link" href="https://script.google.com/macros/s/AKfycbx4L3oPzn8cyep23KUan52ByvRjTO4aTcCQ7df-UEL70JU9PYb52z_0tninDzdnWU2K0g/exec" target="_blank" rel="noreferrer noopener nofollow" title="나의서재 (본인 전용, 새 창)"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2M10 12v3"/></svg>나의서재</a><a class="admin-link" href="/admin" target="_blank" rel="nofollow noopener" title="관리자 게시판 (정숙님 계정으로만 열려요)">🔒 관리자</a></div>
   </div>
-  <nav class="mnav"><a href='/'>🏠 홈</a><a href='/courses'>🎓 교육과정</a><a href='/learn'>📚 혼자 배우기</a><a class='on' href='/game'>🎮 배움 놀이터</a><a href='/books'>📖 북인사이트</a><a href='/news'>📰 강의 소식</a><a href='/files'>📄 자료실</a><a href='/about'>👩‍🏫 강사 소개</a><a href='/contact'>✉️ 강의 문의</a></nav>
+  <nav class="mnav" aria-label="메뉴"><a href='/'>🏠 홈</a><a href='/courses'>🎓 교육과정</a><a href='/learn'>📚 혼자 배우기</a><a class='on' aria-current='page' href='/game'>🎮 배움 놀이터</a><a href='/books'>📖 북인사이트</a><a href='/news'>📰 강의 소식</a><a href='/files'>📄 자료실</a><a href='/about'>👩‍🏫 강사 소개</a><a href='/contact'>✉️ 강의 문의</a></nav>
 </header>
 
-<main>
+<main id="main">
 <section id="fgStage" aria-label="3D 필드골프 게임"><canvas id="fgCv" role="img" aria-label="3D 골프장과 골프 치는 캐릭터"></canvas>
 <div id="fgMenu"><div class="fg-pan"><h1>청주 한 바퀴 필드골프</h1><p class="fg-sub">9홀 · 파 36 · 가입 없이 무료</p>
 <p class="fg-lb">몇 명이 칠까요?</p><div class="fg-seg" data-fg="n" role="group" aria-label="사람 수"><button type="button" data-v="1" aria-pressed="true">1명</button><button type="button" data-v="2" aria-pressed="false">2명</button><button type="button" data-v="3" aria-pressed="false">3명</button><button type="button" data-v="4" aria-pressed="false">4명</button></div>
