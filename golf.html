@@ -24,9 +24,9 @@
 <meta name="theme-color" content="#16755a">
 <link rel="preload" href="/gmarket-medium-core.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/gmarket-bold-core.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=20261230">
+<link rel="stylesheet" href="/style.css?v=20261231">
 <script>try{if(localStorage.getItem('bigText')==='1')document.documentElement.classList.add('big')}catch(e){}</script>
-<script src="/site.js?v=20261230" defer></script>
+<script src="/site.js?v=20261231" defer></script>
 <link rel="preload" as="image" href="/golf-hero.webp"><link rel="preload" as="image" href="/golf-sky.webp">
 <style>
 .sg-hero{position:relative;min-height:440px;display:flex;align-items:center;background:#cfe9ff url(/golf-hero.webp) center right/cover no-repeat;color:#fff}
@@ -109,6 +109,7 @@
     <ul class="menu">
       <li><a href='/courses'><span class="i" style="background:#e3f5ec">🎓</span>교육과정</a></li>
       <li><a href='/learn'><span class="i" style="background:#fdeaea">📚</span>혼자 배우기</a></li>
+      <li><a href='/quiz'><span class="i" style="background:#fdeede">🧩</span>퀴즈</a></li>
       <li><a class='on' aria-current='page' href='/game'><span class="i" style="background:#e4f6d6">🎮</span>배움 놀이터</a></li>
       <li><a href='/books'><span class="i" style="background:#fff3cf">📖</span>북인사이트</a></li>
       <li><a href='/news'><span class="i" style="background:#fff0dd">📰</span>강의 소식</a></li>
@@ -119,9 +120,8 @@
       <a class="btn line" href="tel:010-4424-0974">☎ 전화</a>
       <a class='btn green' href='/contact'>강의 문의</a>
     </div>
-    <div class="private-nav"><a class="shelf-link" href="https://script.google.com/macros/s/AKfycbx4L3oPzn8cyep23KUan52ByvRjTO4aTcCQ7df-UEL70JU9PYb52z_0tninDzdnWU2K0g/exec" target="_blank" rel="noreferrer noopener nofollow" title="나의서재 (본인 전용, 새 창)"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2M10 12v3"/></svg>나의서재</a><a class="admin-link" href="/admin" target="_blank" rel="nofollow noopener" title="관리자 게시판 (정숙님 계정으로만 열려요)">🔒 관리자</a></div>
   </div>
-  <nav class="mnav" aria-label="메뉴"><a href='/'>🏠 홈</a><a href='/courses'>🎓 교육과정</a><a href='/learn'>📚 혼자 배우기</a><a class='on' aria-current='page' href='/game'>🎮 배움 놀이터</a><a href='/books'>📖 북인사이트</a><a href='/news'>📰 강의 소식</a><a href='/files'>📄 자료실</a><a href='/about'>👩‍🏫 강사 소개</a><a href='/contact'>✉️ 강의 문의</a></nav>
+  <nav class="mnav" aria-label="메뉴"><a href='/'>🏠 홈</a><a href='/courses'>🎓 교육과정</a><a href='/learn'>📚 혼자 배우기</a><a href='/quiz'>🧩 퀴즈</a><a class='on' aria-current='page' href='/game'>🎮 배움 놀이터</a><a href='/books'>📖 북인사이트</a><a href='/news'>📰 강의 소식</a><a href='/files'>📄 자료실</a><a href='/about'>👩‍🏫 강사 소개</a><a href='/contact'>✉️ 강의 문의</a></nav>
 </header>
 
 <main id="main">
@@ -208,13 +208,14 @@
 <footer>
   <div class="wrap">
     <b>손정숙 디지털세상</b> · 청주 스마트폰·AI 교육 · 강사 손정숙 · ☎ <a href="tel:010-4424-0974">010-4424-0974</a><br>
-    <a href='/courses'>교육과정</a> · <a href='/learn'>혼자 배우기</a> · <a href='/game'>배움 놀이터</a> · <a href='/books'>북인사이트</a> · <a href='/news'>강의 소식</a> · <a href='/files'>자료실</a> · <a href='/about'>강사 소개</a> · <a href='/contact'>강의 문의</a><br>
+    <a href='/courses'>교육과정</a> · <a href='/learn'>혼자 배우기</a> · <a href='/quiz'>퀴즈</a> · <a href='/game'>배움 놀이터</a> · <a href='/books'>북인사이트</a> · <a href='/news'>강의 소식</a> · <a href='/files'>자료실</a> · <a href='/about'>강사 소개</a> · <a href='/contact'>강의 문의</a><br>
     <div class="sns">
       <a class="sns-blog" href="https://blog.naver.com/jskamsa017" target="_blank" rel="noopener" aria-label="네이버 블로그 새 창 열기"><span class="ic">N</span>블로그</a>
       <a class="sns-yt" href="https://www.youtube.com/@%EA%B0%90%EC%82%AC017" target="_blank" rel="noopener" aria-label="유튜브 새 창 열기"><span class="ic">▶</span>유튜브</a>
       <a class="sns-ig" href="https://www.instagram.com/sonjs_digital/" target="_blank" rel="noopener" aria-label="인스타그램 새 창 열기"><span class="ic">◎</span>인스타그램</a>
     </div>
     © 2026 손정숙 디지털세상
+    <div class="private-nav" aria-label="운영자 전용"><a class="shelf-link" href="https://script.google.com/macros/s/AKfycbx4L3oPzn8cyep23KUan52ByvRjTO4aTcCQ7df-UEL70JU9PYb52z_0tninDzdnWU2K0g/exec" target="_blank" rel="noreferrer noopener nofollow" title="나의서재 (본인 전용, 새 창)"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2M10 12v3"/></svg>나의서재</a><a class="admin-link" href="/admin" target="_blank" rel="nofollow noopener" title="관리자 게시판 (정숙님 계정으로만 열려요)">🔒 관리자</a></div>
   </div>
 </footer>
 

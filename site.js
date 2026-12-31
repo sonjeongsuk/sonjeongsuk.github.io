@@ -39,13 +39,14 @@
     try{ done=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){}
     var lessons=[].slice.call(document.querySelectorAll('.lesson'));
     function paint(){
-      lessons.forEach(function(l){ var on=!!done[l.id]; l.classList.toggle('done',on); var d=l.querySelector('.did'); if(d) d.textContent=on?'✔ 해 봤어요 (다시 누르면 취소)':'✅ 해 봤어요'; });
+      lessons.forEach(function(l){ var on=!!done[l.id||l.getAttribute('data-lid')]; l.classList.toggle('done',on); var d=l.querySelector('.did'); if(d) d.textContent=on?'✔ 해 봤어요 (다시 누르면 취소)':'✅ 해 봤어요'; });
+      var lc=document.querySelector('.lp-count'); if(lc){ var k=Object.keys(done).length, al=+lc.getAttribute('data-all'); lc.textContent=k?'지금까지 '+al+'가지 중 '+Math.min(k,al)+'가지를 해 봤어요':''; }
       var p=document.querySelector('.progress'); if(p){ var all=lessons.length, n=lessons.filter(function(l){return done[l.id];}).length;
         p.querySelector('.cnt').textContent=n+' / '+all; p.querySelector('.pbar i').style.width=(all?n/all*100:0)+'%'; }
     }
     lessons.forEach(function(l){ var d=l.querySelector('.did'); if(d) d.onclick=function(){ if(done[l.id]) delete done[l.id]; else done[l.id]=1; try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){} paint(); }; });
     paint();
-    function openHash(){ if(!location.hash) return; var t=document.getElementById(decodeURIComponent(location.hash.slice(1))); if(t && t.classList.contains('lesson')){ t.open=true; t.scrollIntoView(); } }
+    function openHash(){ if(!location.hash) return; var t=document.getElementById(decodeURIComponent(location.hash.slice(1))); if(t && t.tagName==='A' && t.classList.contains('lesson') && /^\/learn/.test(location.pathname)) location.replace(t.href); /* 예전 주소 /learn#이름 → 새 쪽 */ }
     openHash(); window.addEventListener('hashchange',openHash);
 
     // 분류 버튼
